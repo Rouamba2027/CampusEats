@@ -1,0 +1,11 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: campuseats-mongo
+    restart: unless-stopped
+    ports:
+      - "2018:27017"
+    volumes:
+      - campuseats-data:/data/db
+volumes:
+  campuseats-data:
