@@ -11,7 +11,7 @@ export async function registerUser(data){
         error.statusCode =409
         throw error;
     }
-    const password = await bcrypt.hash(data.password, 64);
+    const password = await bcrypt.hash(data.password, 12);
     const user =await User.create({
         firstName : data.firstName,
         lastName : data.lastName,
@@ -32,7 +32,7 @@ export async function loginUser(email, plainPassword){
     if(!user || !user.is_active){
         const error= new Error("Identifiants invalides.");
         error.statusCode =401;
-        throw error;
+        throw error;   
     }
 
     const valid = await bcrypt.compare(plainPassword, user.password);
@@ -43,7 +43,7 @@ export async function loginUser(email, plainPassword){
     }
     const token= jwt.sign(
         {
-            sub:user._id.toString(),
+            sub:user._id.toString(), 
             role: user.role
         },
         process.env.jwt_SECRET,
@@ -60,6 +60,6 @@ function publicUser(user){
         email: user.email,
         phone: user.phone,
         role: user.role
-
+        
     };
 }

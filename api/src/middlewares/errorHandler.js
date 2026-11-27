@@ -18,3 +18,4 @@ export function errorHandler(err, res, next){
         message: err.message || "Erreur interne du serveur"
     });
 };
+

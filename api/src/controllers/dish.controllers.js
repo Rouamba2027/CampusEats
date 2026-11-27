@@ -2,7 +2,7 @@ import * as service from "../modules/dishes/dish.service.js";
 export async function create(req,res,next){
     try{
         const dish = await service.createDish(req.body);
-        res.status(201).json({ success:true, data: dish});
+        res.status(200).json({ success:true, data: dish});
     }
     catch(error){
         next(error);
