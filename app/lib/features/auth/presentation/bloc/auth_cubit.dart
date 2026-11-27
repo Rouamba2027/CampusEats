@@ -1,0 +1,64 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/error/exceptions.dart';
+import '../../domain/entities/user.dart';
+import '../../domain/repositories/auth_repository.dart';
+
+part 'auth_state.dart';
+
+class AuthCubit extends Cubit<AuthState> {
+  final AuthRepository repository;
+
+  AuthCubit(this.repository) : super(const AuthState());
+
+  Future<void> checkSession() async {
+    final user = await repository.getCurrentUser();
+    if (user == null) {
+      emit(state.copyWith(status: AuthStatus.unauthenticated, clearUser: true));
+    } else {
+      emit(state.copyWith(status: AuthStatus.authenticated, user: user, clearError: true));
+    }
+  }
+
+  Future<void> loginStudent(String email, String password) async {
+    emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+    try {
+      final user = await repository.loginStudent(email: email, password: password);
+      emit(state.copyWith(status: AuthStatus.authenticated, user: user));
+    } on AuthException catch (e) {
+      emit(state.copyWith(status: AuthStatus.failure, errorMessage: e.message));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.failure, errorMessage: 'Une erreur est survenue.'));
+    }
+  }
+
+  Future<void> registerStudent(String fullName, String email, String password) async {
+    emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+    try {
+      final user = await repository.registerStudent(fullName: fullName, email: email, password: password);
+      emit(state.copyWith(status: AuthStatus.authenticated, user: user));
+    } on AuthException catch (e) {
+      emit(state.copyWith(status: AuthStatus.failure, errorMessage: e.message));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.failure, errorMessage: 'Une erreur est survenue.'));
+    }
+  }
+
+  Future<void> loginStaff(String identifier, String password) async {
+    emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+    try {
+      final user = await repository.loginStaff(identifier: identifier, password: password);
+      emit(state.copyWith(status: AuthStatus.authenticated, user: user));
+    } on AuthException catch (e) {
+      emit(state.copyWith(status: AuthStatus.failure, errorMessage: e.message));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.failure, errorMessage: 'Une erreur est survenue.'));
+    }
+  }
+
+  Future<void> logout() async {
+    await repository.logout();
+    emit(const AuthState(status: AuthStatus.unauthenticated));
+  }
+}

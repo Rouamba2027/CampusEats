@@ -1,0 +1,26 @@
+# OS & éditeurs
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+*.iml
+
+# Flutter / Dart (dans app/)
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.pub-cache/
+app/.pub/
+app/build/
+app/**/doc/api/
+app/**/ios/Flutter/.last_build_id
+app/android/app/debug
+app/android/app/profile
+app/android/app/release
+
+# Environnements & secrets éventuels
+.env
+.env.*
+!.env.example
+*.log

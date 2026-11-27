@@ -1,0 +1,13 @@
+import '../entities/user.dart';
+
+abstract class AuthRepository {
+  Future<User> loginStudent({required String email, required String password});
+  Future<User> registerStudent({
+    required String fullName,
+    required String email,
+    required String password,
+  });
+  Future<User> loginStaff({required String identifier, required String password});
+  Future<User?> getCurrentUser();
+  Future<void> logout();
+}
