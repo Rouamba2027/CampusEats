@@ -109,7 +109,7 @@ conservés près du code qu'ils vérifient, dans `api/` et `app/`.
   Ornella                             Tests, assurance qualité et
                                       intégration continue
 
-  Alima                               Maquettes UI/UX et documentation
+  Alima                              Maquette ui/ux et documentation design
   -----------------------------------------------------------------------
 
 ## 6. Prérequis
