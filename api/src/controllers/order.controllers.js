@@ -34,10 +34,20 @@ export async function staffList(req, res, next ){
 
 export async function updateStatus(req, res, next){
     try{
-        const order =await service.updateOrderStatus(req.params.is, requestAnimationFrame.body.status);
+        const order = await service.updateOrderStatus(req.params.id, req.body.status);
         res.json({success: true , data: order})
     }
     catch(error){
        next(error) 
+    }
+}
+
+export async function cancel(req, res, next){
+    try{
+        const order = await service.cancelStudentOrder(req.user.id, req.params.id);
+        res.json({success: true, data: order});
+    }
+    catch(error){
+        next(error);
     }
 }

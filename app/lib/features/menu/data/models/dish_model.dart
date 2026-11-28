@@ -13,13 +13,16 @@ class DishModel extends Dish {
   });
 
   factory DishModel.fromJson(Map<String, dynamic> json) {
+    final rawPrice = json['priceFcfa'] ?? json['price'] ?? 0;
+    final price = (rawPrice is num) ? rawPrice.toInt() : int.tryParse(rawPrice.toString()) ?? 0;
+
     return DishModel(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      description: json['description'] as String,
-      priceFcfa: json['priceFcfa'] as int,
+      id: (json['id'] ?? json['_id'] ?? '').toString(),
+      name: json['name'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      priceFcfa: price,
       imageUrl: json['imageUrl'] as String? ?? '',
-      day: json['day'] as String,
+      day: json['day'] as String? ?? '',
       isAvailable: json['isAvailable'] as bool? ?? true,
       isFavorite: json['isFavorite'] as bool? ?? false,
     );

@@ -10,14 +10,28 @@ class UserModel extends User {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
+    final id = (json['id'] ?? json['_id'] ?? '').toString();
+    final firstName = json['firstName'] as String?;
+    final lastName = json['lastName'] as String?;
+    String fullName = json['fullName'] as String? ?? '';
+    if (fullName.isEmpty && (firstName != null || lastName != null)) {
+      fullName = '${firstName ?? ''} ${lastName ?? ''}'.trim();
+    }
+    if (fullName.isEmpty) {
+      fullName = json['email'] as String? ?? '';
+    }
+
+    final roleStr = json['role'] as String?;
+    final role = UserRole.values.firstWhere(
+      (r) => r.name == roleStr,
+      orElse: () => UserRole.student,
+    );
+
     return UserModel(
-      id: json['id'] as String,
-      fullName: json['fullName'] as String,
+      id: id,
+      fullName: fullName,
       email: json['email'] as String? ?? '',
-      role: UserRole.values.firstWhere(
-        (r) => r.name == json['role'],
-        orElse: () => UserRole.student,
-      ),
+      role: role,
       identifier: json['identifier'] as String?,
     );
   }

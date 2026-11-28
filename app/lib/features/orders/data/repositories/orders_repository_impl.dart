@@ -1,25 +1,41 @@
+import '../../../../core/storage/token_storage.dart';
 import '../../../cart_and_slots/domain/entities/cart_item.dart';
 import '../../../cart_and_slots/domain/entities/time_slot.dart';
 import '../../domain/entities/order.dart';
 import '../../domain/repositories/orders_repository.dart';
-import '../datasources/orders_mock_datasource.dart';
+import '../datasources/orders_remote_datasource.dart';
 
 class OrdersRepositoryImpl implements OrdersRepository {
-  final OrdersMockDataSource dataSource;
+  final OrdersRemoteDataSource remoteDataSource;
+  final TokenStorage tokenStorage;
 
-  OrdersRepositoryImpl(this.dataSource);
-
-  @override
-  Future<List<Order>> getOrders() => dataSource.getOrders();
+  OrdersRepositoryImpl({required this.remoteDataSource, required this.tokenStorage});
 
   @override
-  Future<Order> placeOrder({required List<CartItem> items, required TimeSlot slot, required int totalFcfa}) {
-    return dataSource.placeOrder(items: items, slot: slot, totalFcfa: totalFcfa);
+  Future<List<Order>> getOrders() async {
+    final role = await tokenStorage.getRole();
+    if (role == 'staff' || role == 'admin') {
+      return remoteDataSource.getStaffOrders();
+    }
+    return remoteDataSource.getStudentOrders();
   }
 
   @override
-  Future<Order> cancelOrder(String orderId) => dataSource.cancelOrder(orderId);
+  Future<Order> placeOrder({
+    required List<CartItem> items,
+    required TimeSlot slot,
+    required int totalFcfa,
+  }) {
+    return remoteDataSource.placeOrder(items: items, slot: slot, totalFcfa: totalFcfa);
+  }
 
   @override
-  Future<Order> updateStatus(String orderId, OrderStatus status) => dataSource.updateStatus(orderId, status);
+  Future<Order> cancelOrder(String orderId) {
+    return remoteDataSource.cancelOrder(orderId);
+  }
+
+  @override
+  Future<Order> updateStatus(String orderId, OrderStatus status) {
+    return remoteDataSource.updateStatus(orderId, status);
+  }
 }

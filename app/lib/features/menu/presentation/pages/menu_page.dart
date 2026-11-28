@@ -8,8 +8,19 @@ import '../../../cart_and_slots/presentation/bloc/cart_cubit.dart';
 import '../../domain/entities/dish.dart';
 import '../bloc/menu_cubit.dart';
 
-class MenuPage extends StatelessWidget {
+class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
+
+  @override
+  State<MenuPage> createState() => _MenuPageState();
+}
+
+class _MenuPageState extends State<MenuPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<MenuCubit>().loadWeeklyMenu();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +60,8 @@ class MenuPage extends StatelessWidget {
                   SizedBox(
                     height: 52,
                     child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
                       scrollDirection: Axis.horizontal,
                       itemCount: state.menus.length,
                       separatorBuilder: (_, __) => const SizedBox(width: 8),
@@ -57,9 +69,12 @@ class MenuPage extends StatelessWidget {
                         final menu = state.menus[index];
                         final selected = index == state.selectedDayIndex;
                         return ChoiceChip(
-                          label: Text(menu.isToday ? '${menu.day} (Aujourd\'hui)' : menu.day),
+                          label: Text(menu.isToday
+                              ? '${menu.day} (Aujourd\'hui)'
+                              : menu.day),
                           selected: selected,
-                          onSelected: (_) => context.read<MenuCubit>().selectDay(index),
+                          onSelected: (_) =>
+                              context.read<MenuCubit>().selectDay(index),
                         );
                       },
                     ),
@@ -74,7 +89,8 @@ class MenuPage extends StatelessWidget {
                         : ListView.separated(
                             padding: const EdgeInsets.all(16),
                             itemCount: selectedMenu.dishes.length,
-                            separatorBuilder: (_, __) => const SizedBox(height: 12),
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(height: 12),
                             itemBuilder: (context, index) {
                               final dish = selectedMenu.dishes[index];
                               return _DishCard(dish: dish);
@@ -125,7 +141,11 @@ class _DishCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(dish.name, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                    Text(dish.name,
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 4),
                     Text(
                       dish.description,
@@ -136,7 +156,10 @@ class _DishCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       CurrencyFormatter.formatFcfa(dish.priceFcfa),
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
@@ -148,7 +171,8 @@ class _DishCard extends StatelessWidget {
                     ? () {
                         context.read<CartCubit>().addDish(dish);
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('${dish.name} ajouté au panier')),
+                          SnackBar(
+                              content: Text('${dish.name} ajouté au panier')),
                         );
                       }
                     : null,

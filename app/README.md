@@ -1,16 +1,20 @@
-# campuseats
+# CampusEats
 
-Application mobile de précommande à la cantine universitaire
+## Lancer l’application sur Linux
 
-## Getting Started
+Depuis le dossier `app/` :
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run -d linux
+```
 
-A few resources to get you started if this is your first Flutter project:
+Pour générer une version compilée :
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```bash
+flutter build linux
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Le binaire et les fichiers nécessaires sont générés dans
+`build/linux/x64/release/bundle/`. Vérifie les prérequis natifs avec
+`flutter doctor -v` si la compilation échoue.
