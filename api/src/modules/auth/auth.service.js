@@ -77,7 +77,7 @@ export async function loginUser(identifierOrEmail, plainPassword){
     if(!user || !user.is_active){
         const error = new Error("Identifiants invalides.");
         error.statusCode = 401;
-        throw error;   
+        throw error;
     }
 
     const valid = await bcrypt.compare(plainPassword, user.password);

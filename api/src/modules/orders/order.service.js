@@ -50,7 +50,7 @@ export async function createOrder(studentId, input){
         };
     });
     const total = orderItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-    
+
     // Reserver une place avec une seule operation atomique
     const slot = await TimeSlot.findOneAndUpdate(
         {

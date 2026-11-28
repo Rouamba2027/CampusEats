@@ -38,7 +38,7 @@ export async function updateStatus(req, res, next){
         res.json({success: true , data: order})
     }
     catch(error){
-       next(error) 
+       next(error)
     }
 }
 

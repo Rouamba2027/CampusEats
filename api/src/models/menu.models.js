@@ -7,7 +7,7 @@ const menuSchema =new mongoose.Schema({
         trim:true
     },
     date:{
-        type: Date, 
+        type: Date,
         required:true
     },
     description:{

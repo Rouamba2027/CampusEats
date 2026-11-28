@@ -13,12 +13,12 @@ const orderSchema = new mongoose.Schema({
         quantity:{type: Number, require:true, min:0}
     }],
     total:{
-        type:Number, 
-        require:true, 
+        type:Number,
+        require:true,
         min:0
     },
     timeSlot:{
-        type:mongoose.Schema.Types.ObjectId, 
+        type:mongoose.Schema.Types.ObjectId,
         ref:"TimeSlot",
         require:true
     },
