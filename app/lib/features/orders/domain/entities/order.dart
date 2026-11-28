@@ -44,18 +44,27 @@ class Order extends Equatable {
   });
 
   bool get canCancel {
-    if (status == OrderStatus.cancelled || status == OrderStatus.pickedUp || status == OrderStatus.ready) {
+    if (status == OrderStatus.cancelled ||
+        status == OrderStatus.pickedUp ||
+        status == OrderStatus.ready) {
       return false;
     }
-    final slotStart = _slotStartDateTime();
-    return DateTime.now().isBefore(slotStart.subtract(const Duration(hours: 1)));
-  }
+    final slotDate = slot.date?.toLocal();
+    final startTime = slot.startTime;
+    if (slotDate == null || startTime == null) return false;
 
-  DateTime _slotStartDateTime() {
-    final parts = slot.label.split('-').first.split('h');
-    final hour = int.tryParse(parts.first) ?? 0;
-    final minute = parts.length > 1 && parts[1].isNotEmpty ? int.tryParse(parts[1]) ?? 0 : 0;
-    return DateTime(createdAt.year, createdAt.month, createdAt.day, hour, minute);
+    final match = RegExp(r'^([01]?\d|2[0-3])h([0-5]\d)$').firstMatch(startTime);
+    if (match == null) return false;
+
+    final slotStart = DateTime(
+      slotDate.year,
+      slotDate.month,
+      slotDate.day,
+      int.parse(match.group(1)!),
+      int.parse(match.group(2)!),
+    );
+    final deadline = slotStart.subtract(const Duration(hours: 1));
+    return !DateTime.now().isAfter(deadline);
   }
 
   Order copyWith({OrderStatus? status}) {
@@ -72,5 +81,6 @@ class Order extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, number, createdAt, status, items, slot, totalFcfa, customerName];
+  List<Object?> get props =>
+      [id, number, createdAt, status, items, slot, totalFcfa, customerName];
 }

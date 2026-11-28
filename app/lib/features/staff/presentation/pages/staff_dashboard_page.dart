@@ -38,7 +38,7 @@ class StaffDashboardPage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: state.slotFilter ?? 'Tous',
+                initialValue: state.slotFilter ?? 'Tous',
                 decoration: const InputDecoration(labelText: 'Filtrer par créneau'),
                 items: slots.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
                 onChanged: (v) => context.read<StaffCubit>().setSlotFilter(v),
