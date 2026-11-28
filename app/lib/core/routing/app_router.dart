@@ -8,6 +8,7 @@ import '../../features/auth/presentation/pages/staff_login_page.dart';
 import '../../features/cart_and_slots/presentation/pages/cart_page.dart';
 import '../../features/cart_and_slots/presentation/pages/order_confirmation_page.dart';
 import '../../features/cart_and_slots/presentation/pages/slot_selection_page.dart';
+import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/menu/domain/repositories/menu_repository.dart';
 import '../../features/menu/presentation/pages/dish_detail_page.dart';
 import '../../features/menu/presentation/pages/menu_page.dart';
@@ -59,22 +60,27 @@ class StudentShell extends StatelessWidget {
 
 GoRouter createRouter({required AuthCubit authCubit, required MenuRepository menuRepository}) {
   return GoRouter(
-    initialLocation: '/login',
+    initialLocation: '/home',
     refreshListenable: GoRouterRefresh(authCubit),
     redirect: (context, state) {
       final auth = authCubit.state;
       final loggedIn = auth.status == AuthStatus.authenticated;
-      final loggingIn = ['/login', '/register', '/staff-login'].contains(state.matchedLocation);
+      final location = state.matchedLocation;
+      final loggingIn = ['/login', '/register', '/staff-login'].contains(location);
+
       if (!loggedIn && !loggingIn) return '/login';
       if (loggedIn && loggingIn) {
         final role = auth.user?.role.name;
         if (role == 'staff') return '/staff';
         if (role == 'admin') return '/admin';
-        return '/menu';
+        return '/home';
       }
+      if (loggedIn && location == '/') return '/home';
       return null;
     },
     routes: [
+      GoRoute(path: '/', redirect: (context, state) => '/home'),
+      GoRoute(path: '/home', builder: (context, state) => const HomePage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
       GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
       GoRoute(path: '/staff-login', builder: (context, state) => const StaffLoginPage()),

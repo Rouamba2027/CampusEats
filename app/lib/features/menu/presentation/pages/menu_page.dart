@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/app_state_widgets.dart';
+import '../../../auth/presentation/bloc/auth_cubit.dart';
 import '../../../cart_and_slots/presentation/bloc/cart_cubit.dart';
 import '../../domain/entities/dish.dart';
 import '../bloc/menu_cubit.dart';
@@ -20,6 +21,11 @@ class MenuPage extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.shopping_cart_outlined),
             onPressed: () => context.push('/cart'),
+          ),
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Se déconnecter',
+            onPressed: () => context.read<AuthCubit>().logout(),
           ),
         ],
       ),

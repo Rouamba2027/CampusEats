@@ -53,7 +53,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
                   }
                   if (state.status == AuthStatus.authenticated) {
-                    context.go('/menu');
+                    context.go('/home');
                   }
                 },
                 builder: (context, state) {

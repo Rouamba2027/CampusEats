@@ -13,13 +13,21 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit(this.repository) : super(const AuthState());
 
   Future<void> checkSession() async {
-    final user = await repository.getCurrentUser();
-    if (user == null) {
-      emit(state.copyWith(status: AuthStatus.unauthenticated, clearUser: true));
-    } else {
+    emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+    try {
+      final user = await repository.getCurrentUser();
+      if (user == null) {
+        emit(const AuthState(status: AuthStatus.unauthenticated));
+        return;
+      }
       emit(state.copyWith(status: AuthStatus.authenticated, user: user, clearError: true));
+    } catch (_) {
+      await repository.logout();
+      emit(const AuthState(status: AuthStatus.unauthenticated));
     }
   }
+
+  Future<void> appStarted() => checkSession();
 
   Future<void> loginStudent(String email, String password) async {
     emit(state.copyWith(status: AuthStatus.loading, clearError: true));

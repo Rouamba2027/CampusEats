@@ -80,6 +80,16 @@ class AuthMockDataSource {
 
   Future<UserModel?> getCurrentUser() async => _currentUser;
 
+  void restoreSession(User user) {
+    _currentUser = UserModel(
+      id: user.id,
+      fullName: user.fullName,
+      email: user.email,
+      role: user.role,
+      identifier: user.identifier,
+    );
+  }
+
   Future<void> logout() async {
     _currentUser = null;
   }

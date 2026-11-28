@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/app_state_widgets.dart';
 import '../../domain/entities/order.dart';
@@ -51,7 +52,7 @@ class OrderTrackingPage extends StatelessWidget {
                       final status = entry.value;
                       final done = order.status == OrderStatus.cancelled ? false : index <= currentIndex;
                       return ListTile(
-                        leading: Icon(done ? Icons.check_circle : Icons.radio_button_unchecked, color: done ? Colors.green : Colors.grey),
+                        leading: Icon(done ? Icons.check_circle : Icons.radio_button_unchecked, color: done ? AppColors.success : AppColors.textSecondary),
                         title: Text(status.label),
                       );
                     }).toList(),

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../auth/presentation/bloc/auth_cubit.dart';
 
 class AdminPage extends StatelessWidget {
   const AdminPage({super.key});
@@ -10,6 +13,13 @@ class AdminPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Administration'),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.logout),
+              tooltip: 'Se déconnecter',
+              onPressed: () => context.read<AuthCubit>().logout(),
+            ),
+          ],
           bottom: const TabBar(
             isScrollable: true,
             tabs: [

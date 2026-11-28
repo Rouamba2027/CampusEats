@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/app_state_widgets.dart';
+import '../../../auth/presentation/bloc/auth_cubit.dart';
 import '../../../orders/domain/entities/order.dart';
 import '../bloc/staff_cubit.dart';
 
@@ -12,7 +13,16 @@ class StaffDashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tableau de bord')),
+      appBar: AppBar(
+        title: const Text('Tableau de bord'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Se déconnecter',
+            onPressed: () => context.read<AuthCubit>().logout(),
+          ),
+        ],
+      ),
       body: BlocBuilder<StaffCubit, StaffState>(
         builder: (context, state) {
           if (state.status == StaffStatus.loading || state.status == StaffStatus.initial) {

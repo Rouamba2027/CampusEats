@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../orders/domain/entities/order.dart';
 import '../../../orders/presentation/bloc/orders_cubit.dart';
@@ -69,7 +70,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Icon(Icons.check_circle, color: Colors.green, size: 72),
+                      const Icon(Icons.check_circle, color: AppColors.success, size: 72),
                       const SizedBox(height: 16),
                       Text('Commande confirmée', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 24),

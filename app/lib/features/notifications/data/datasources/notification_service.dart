@@ -2,12 +2,13 @@ import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 
 class NotificationService {
   bool _initialized = false;
 
   Future<void> initialize() async {
-    if (_initialized) return;
+    if (_initialized || kIsWeb) return;
     try {
       await Firebase.initializeApp();
       await FirebaseMessaging.instance.requestPermission();
@@ -25,6 +26,7 @@ class NotificationService {
   }
 
   Future<String?> getToken() async {
+    if (kIsWeb) return null;
     try {
       return await FirebaseMessaging.instance.getToken();
     } catch (_) {

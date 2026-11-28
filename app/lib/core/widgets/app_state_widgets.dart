@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 class LoadingView extends StatelessWidget {
   final String? message;
 
@@ -82,7 +84,7 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 56, color: Colors.redAccent),
+            const Icon(Icons.error_outline, size: 56, color: AppColors.error),
             const SizedBox(height: 12),
             Text(
               message,

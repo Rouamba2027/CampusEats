@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../core/widgets/app_state_widgets.dart';
+import '../../../auth/presentation/bloc/auth_cubit.dart';
 import '../../domain/entities/order.dart';
 import '../bloc/orders_cubit.dart';
 
@@ -14,7 +15,16 @@ class OrdersPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes commandes')),
+      appBar: AppBar(
+        title: const Text('Mes commandes'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Se déconnecter',
+            onPressed: () => context.read<AuthCubit>().logout(),
+          ),
+        ],
+      ),
       body: BlocBuilder<OrdersCubit, OrdersState>(
         builder: (context, state) {
           if (state.status == OrdersViewStatus.loading || state.status == OrdersViewStatus.initial) {
