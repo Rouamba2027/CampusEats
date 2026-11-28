@@ -32,7 +32,14 @@ class _StaffLoginPageState extends State<StaffLoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Espace personnel')),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Retour',
+          onPressed: () => context.go('/login'),
+        ),
+        title: const Text('Espace personnel'),
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -82,6 +89,11 @@ class _StaffLoginPageState extends State<StaffLoginPage> {
                         ElevatedButton(
                           onPressed: loading ? null : _submit,
                           child: loading ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Se connecter'),
+                        ),
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: loading ? null : () => context.go('/login'),
+                          child: const Text('Se connecter en tant qu\'étudiant'),
                         ),
                       ],
                     ),
