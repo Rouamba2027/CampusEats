@@ -64,13 +64,25 @@ GoRouter createRouter({required AuthCubit authCubit, required MenuRepository men
     redirect: (context, state) {
       final auth = authCubit.state;
       final loggedIn = auth.status == AuthStatus.authenticated;
-      final loggingIn = ['/login', '/register', '/staff-login'].contains(state.matchedLocation);
+      final location = state.matchedLocation;
+      final loggingIn = ['/login', '/register', '/staff-login'].contains(location);
+
       if (!loggedIn && !loggingIn) return '/login';
-      if (loggedIn && loggingIn) {
+      if (loggedIn) {
         final role = auth.user?.role.name;
-        if (role == 'staff') return '/staff';
-        if (role == 'admin') return '/admin';
-        return '/menu';
+        if (loggingIn) {
+          if (role == 'staff') return '/staff';
+          if (role == 'admin') return '/admin';
+          return '/menu';
+        }
+
+        // Garde d'accès par rôle
+        if (location.startsWith('/admin') && role != 'admin') {
+          return role == 'staff' ? '/staff' : '/menu';
+        }
+        if (location.startsWith('/staff') && role != 'staff' && role != 'admin') {
+          return '/menu';
+        }
       }
       return null;
     },

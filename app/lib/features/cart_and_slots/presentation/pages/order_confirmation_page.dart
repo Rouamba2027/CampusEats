@@ -16,6 +16,7 @@ class OrderConfirmationPage extends StatefulWidget {
 
 class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
   Order? _order;
+  String? _errorMessage;
   bool _creating = true;
 
   @override
@@ -30,16 +31,30 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
     final cart = cartCubit.state;
     final slot = cart.selectedSlot;
     if (slot == null || cart.items.isEmpty) {
-      setState(() => _creating = false);
+      setState(() {
+        _errorMessage =
+            'Le panier est vide ou aucun créneau n\'a été sélectionné.';
+        _creating = false;
+      });
       return;
     }
-    final order = await ordersCubit.placeOrder(items: cart.items, slot: slot, totalFcfa: cart.total);
-    cartCubit.clear();
-    if (!mounted) return;
-    setState(() {
-      _order = order;
-      _creating = false;
-    });
+
+    try {
+      final order = await ordersCubit.placeOrder(
+          items: cart.items, slot: slot, totalFcfa: cart.total);
+      cartCubit.clear();
+      if (!mounted) return;
+      setState(() {
+        _order = order;
+        _creating = false;
+      });
+    } on Exception catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = error.toString().replaceFirst('Exception: ', '');
+        _creating = false;
+      });
+    }
   }
 
   @override
@@ -57,9 +72,14 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                       children: [
                         const Icon(Icons.error_outline, size: 56),
                         const SizedBox(height: 12),
-                        const Text('Impossible de créer la commande.'),
+                        Text(
+                          _errorMessage ?? 'Impossible de créer la commande.',
+                          textAlign: TextAlign.center,
+                        ),
                         const SizedBox(height: 16),
-                        ElevatedButton(onPressed: () => context.go('/menu'), child: const Text('Retour au menu')),
+                        ElevatedButton(
+                            onPressed: () => context.go('/cart'),
+                            child: const Text('Retour au panier')),
                       ],
                     ),
                   ),
@@ -69,9 +89,15 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Icon(Icons.check_circle, color: Colors.green, size: 72),
+                      const Icon(Icons.check_circle,
+                          color: Colors.green, size: 72),
                       const SizedBox(height: 16),
-                      Text('Commande confirmée', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                      Text('Commande confirmée',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 24),
                       Card(
                         child: Padding(
@@ -82,7 +108,10 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                               const SizedBox(height: 8),
                               _row('Créneau', _order!.slot.label),
                               const SizedBox(height: 8),
-                              _row('Total', CurrencyFormatter.formatFcfa(_order!.totalFcfa)),
+                              _row(
+                                  'Total',
+                                  CurrencyFormatter.formatFcfa(
+                                      _order!.totalFcfa)),
                               const SizedBox(height: 8),
                               _row('Statut', _order!.status.label),
                             ],
@@ -90,9 +119,13 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                         ),
                       ),
                       const Spacer(),
-                      ElevatedButton(onPressed: () => context.go('/orders'), child: const Text('Suivre ma commande')),
+                      ElevatedButton(
+                          onPressed: () => context.go('/orders'),
+                          child: const Text('Suivre ma commande')),
                       const SizedBox(height: 12),
-                      OutlinedButton(onPressed: () => context.go('/menu'), child: const Text('Retour au menu')),
+                      OutlinedButton(
+                          onPressed: () => context.go('/menu'),
+                          child: const Text('Retour au menu')),
                     ],
                   ),
                 ),
@@ -102,7 +135,10 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
   Widget _row(String label, String value) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [Text(label), Text(value, style: const TextStyle(fontWeight: FontWeight.w600))],
+      children: [
+        Text(label),
+        Text(value, style: const TextStyle(fontWeight: FontWeight.w600))
+      ],
     );
   }
 }

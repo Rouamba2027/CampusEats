@@ -1,0 +1,89 @@
+import 'package:dio/dio.dart';
+
+import '../../../../core/error/exceptions.dart';
+import '../../../../core/network/dio_client.dart';
+import '../models/user_model.dart';
+
+class AuthResponse {
+  final UserModel user;
+  final String token;
+
+  const AuthResponse({required this.user, required this.token});
+}
+
+class AuthRemoteDataSource {
+  final DioClient dioClient;
+
+  AuthRemoteDataSource({required this.dioClient});
+
+  Dio get _dio => dioClient.dio;
+
+  Future<AuthResponse> loginStudent({required String email, required String password}) async {
+    try {
+      final response = await _dio.post(
+        '/auth/login',
+        data: {'email': email, 'password': password},
+      );
+      final data = response.data['data'] as Map<String, dynamic>;
+      final user = UserModel.fromJson(data['user'] as Map<String, dynamic>);
+      final token = data['token'] as String;
+      return AuthResponse(user: user, token: token);
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
+  Future<AuthResponse> registerStudent({
+    required String fullName,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      await _dio.post(
+        '/auth/register',
+        data: {'fullName': fullName, 'email': email, 'password': password},
+      );
+      // Auto-login to obtain session token
+      return await loginStudent(email: email, password: password);
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
+  Future<AuthResponse> loginStaff({required String identifier, required String password}) async {
+    try {
+      final response = await _dio.post(
+        '/auth/login',
+        data: {'email': identifier, 'password': password},
+      );
+      final data = response.data['data'] as Map<String, dynamic>;
+      final user = UserModel.fromJson(data['user'] as Map<String, dynamic>);
+      final token = data['token'] as String;
+      return AuthResponse(user: user, token: token);
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
+  Future<UserModel?> getCurrentUser() async {
+    try {
+      final response = await _dio.get('/auth/me');
+      final data = response.data['data'] as Map<String, dynamic>;
+      return UserModel.fromJson(data);
+    } on DioException {
+      return null;
+    }
+  }
+
+  AuthException _handleDioError(DioException e) {
+    String message = 'Une erreur est survenue lors de la connexion.';
+    if (e.response?.data is Map && e.response?.data['message'] != null) {
+      message = e.response!.data['message'] as String;
+    } else if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.type == DioExceptionType.connectionError) {
+      message = 'Impossible de contacter le serveur. Vérifiez votre connexion.';
+    }
+    return AuthException(message: message);
+  }
+}
