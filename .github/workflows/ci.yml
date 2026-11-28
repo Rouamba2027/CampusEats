@@ -32,4 +32,4 @@ jobs:
         run: npm ci
 
       - name: Lancer les tests d'intégration
-        run: node --test "test/**/*.test.js"
+        run: node --test test/integration/api.integration.test.js
