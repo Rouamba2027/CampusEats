@@ -147,7 +147,9 @@ class _DishCard extends StatelessWidget {
                   children: [
                     Text(
                       dish.name,
-                      style: Theme.of(context).textTheme.titleMedium
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium
                           ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 4),
@@ -160,7 +162,9 @@ class _DishCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       CurrencyFormatter.formatFcfa(dish.priceFcfa),
-                      style: Theme.of(context).textTheme.titleSmall
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                   ],

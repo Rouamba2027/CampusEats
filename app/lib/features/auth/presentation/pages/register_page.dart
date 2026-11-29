@@ -31,10 +31,10 @@ class _RegisterPageState extends State<RegisterPage> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     context.read<AuthCubit>().registerStudent(
-      _nameController.text.trim(),
-      _emailController.text.trim(),
-      _passwordController.text,
-    );
+          _nameController.text.trim(),
+          _emailController.text.trim(),
+          _passwordController.text,
+        );
   }
 
   @override

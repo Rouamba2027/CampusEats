@@ -27,9 +27,9 @@ class _LoginPageState extends State<LoginPage> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     context.read<AuthCubit>().loginStudent(
-      _emailController.text.trim(),
-      _passwordController.text,
-    );
+          _emailController.text.trim(),
+          _passwordController.text,
+        );
   }
 
   @override
@@ -62,7 +62,9 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         Text(
                           'CampusEats',
-                          style: Theme.of(context).textTheme.headlineMedium
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 8),
@@ -120,16 +122,14 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         const SizedBox(height: 12),
                         OutlinedButton(
-                          onPressed: loading
-                              ? null
-                              : () => context.go('/register'),
+                          onPressed:
+                              loading ? null : () => context.go('/register'),
                           child: const Text('Créer un compte'),
                         ),
                         const SizedBox(height: 12),
                         TextButton(
-                          onPressed: loading
-                              ? null
-                              : () => context.go('/staff-login'),
+                          onPressed:
+                              loading ? null : () => context.go('/staff-login'),
                           child: const Text('Espace personnel'),
                         ),
                       ],

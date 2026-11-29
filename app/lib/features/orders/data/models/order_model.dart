@@ -17,8 +17,7 @@ class OrderModel extends Order {
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     final id = (json['_id'] ?? json['id'] ?? '').toString();
-    final number =
-        json['number'] as String? ??
+    final number = json['number'] as String? ??
         (id.length >= 4
             ? '#CE2025-${id.substring(id.length - 4).toUpperCase()}'
             : '#CE2025-001');

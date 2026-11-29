@@ -31,13 +31,13 @@ class DishModel extends Dish {
   }
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'description': description,
-    'priceFcfa': priceFcfa,
-    'imageUrl': imageUrl,
-    'day': day,
-    'isAvailable': isAvailable,
-    'isFavorite': isFavorite,
-  };
+        'id': id,
+        'name': name,
+        'description': description,
+        'priceFcfa': priceFcfa,
+        'imageUrl': imageUrl,
+        'day': day,
+        'isAvailable': isAvailable,
+        'isFavorite': isFavorite,
+      };
 }

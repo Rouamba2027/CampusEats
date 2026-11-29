@@ -123,7 +123,9 @@ class _DishDetailPageState extends State<DishDetailPage> {
               Expanded(
                 child: Text(
                   dish.name,
-                  style: Theme.of(context).textTheme.headlineSmall
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineSmall
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
               ),
@@ -134,9 +136,9 @@ class _DishDetailPageState extends State<DishDetailPage> {
           Text(
             CurrencyFormatter.formatFcfa(dish.priceFcfa),
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.bold,
-            ),
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
           ),
           const SizedBox(height: 16),
           Text(dish.description, style: Theme.of(context).textTheme.bodyLarge),
@@ -146,9 +148,8 @@ class _DishDetailPageState extends State<DishDetailPage> {
               Text('Quantité', style: Theme.of(context).textTheme.titleMedium),
               const Spacer(),
               IconButton(
-                onPressed: _quantity > 1
-                    ? () => setState(() => _quantity--)
-                    : null,
+                onPressed:
+                    _quantity > 1 ? () => setState(() => _quantity--) : null,
                 icon: const Icon(Icons.remove_circle_outline),
               ),
               Text(
@@ -166,9 +167,9 @@ class _DishDetailPageState extends State<DishDetailPage> {
             onPressed: dish.isAvailable
                 ? () {
                     context.read<CartCubit>().addDish(
-                      dish,
-                      quantity: _quantity,
-                    );
+                          dish,
+                          quantity: _quantity,
+                        );
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('${dish.name} ajouté au panier')),
                     );

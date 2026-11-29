@@ -99,9 +99,9 @@ class StaffDashboardPage extends StatelessWidget {
                               ElevatedButton(
                                 onPressed: () =>
                                     context.read<StaffCubit>().updateStatus(
-                                      order.id,
-                                      OrderStatus.preparing,
-                                    ),
+                                          order.id,
+                                          OrderStatus.preparing,
+                                        ),
                                 child: const Text('En préparation'),
                               ),
                             if (order.status == OrderStatus.preparing)
@@ -115,9 +115,9 @@ class StaffDashboardPage extends StatelessWidget {
                               OutlinedButton(
                                 onPressed: () =>
                                     context.read<StaffCubit>().updateStatus(
-                                      order.id,
-                                      OrderStatus.pickedUp,
-                                    ),
+                                          order.id,
+                                          OrderStatus.pickedUp,
+                                        ),
                                 child: const Text('Récupérée'),
                               ),
                           ],
@@ -144,7 +144,9 @@ class StaffDashboardPage extends StatelessWidget {
             children: [
               Text(
                 '$value',
-                style: Theme.of(context).textTheme.headlineSmall
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
               Text(label),

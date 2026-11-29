@@ -67,73 +67,76 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
       body: _creating
           ? const Center(child: CircularProgressIndicator())
           : _order == null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.error_outline, size: 56),
-                    const SizedBox(height: 12),
-                    Text(
-                      _errorMessage ?? 'Impossible de créer la commande.',
-                      textAlign: TextAlign.center,
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.error_outline, size: 56),
+                        const SizedBox(height: 12),
+                        Text(
+                          _errorMessage ?? 'Impossible de créer la commande.',
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 16),
+                        ElevatedButton(
+                          onPressed: () => context.go('/cart'),
+                          child: const Text('Retour au panier'),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () => context.go('/cart'),
-                      child: const Text('Retour au panier'),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          : Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Icon(Icons.check_circle, color: Colors.green, size: 72),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Commande confirmée',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(height: 24),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        children: [
-                          _row('Numéro', _order!.number),
-                          const SizedBox(height: 8),
-                          _row('Créneau', _order!.slot.label),
-                          const SizedBox(height: 8),
-                          _row(
-                            'Total',
-                            CurrencyFormatter.formatFcfa(_order!.totalFcfa),
-                          ),
-                          const SizedBox(height: 8),
-                          _row('Statut', _order!.status.label),
-                        ],
+                )
+              : Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Icon(Icons.check_circle,
+                          color: Colors.green, size: 72),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Commande confirmée',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
-                    ),
+                      const SizedBox(height: 24),
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            children: [
+                              _row('Numéro', _order!.number),
+                              const SizedBox(height: 8),
+                              _row('Créneau', _order!.slot.label),
+                              const SizedBox(height: 8),
+                              _row(
+                                'Total',
+                                CurrencyFormatter.formatFcfa(_order!.totalFcfa),
+                              ),
+                              const SizedBox(height: 8),
+                              _row('Statut', _order!.status.label),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      ElevatedButton(
+                        onPressed: () => context.go('/orders'),
+                        child: const Text('Suivre ma commande'),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton(
+                        onPressed: () => context.go('/menu'),
+                        child: const Text('Retour au menu'),
+                      ),
+                    ],
                   ),
-                  const Spacer(),
-                  ElevatedButton(
-                    onPressed: () => context.go('/orders'),
-                    child: const Text('Suivre ma commande'),
-                  ),
-                  const SizedBox(height: 12),
-                  OutlinedButton(
-                    onPressed: () => context.go('/menu'),
-                    child: const Text('Retour au menu'),
-                  ),
-                ],
-              ),
-            ),
+                ),
     );
   }
 

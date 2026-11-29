@@ -8,14 +8,14 @@ class DioClient {
   final TokenStorage tokenStorage;
 
   DioClient({required this.tokenStorage, String? baseUrl})
-    : dio = Dio(
-        BaseOptions(
-          baseUrl: baseUrl ?? AppConfig.apiBaseUrl,
-          connectTimeout: const Duration(seconds: 15),
-          receiveTimeout: const Duration(seconds: 15),
-          headers: {'Content-Type': 'application/json'},
-        ),
-      ) {
+      : dio = Dio(
+          BaseOptions(
+            baseUrl: baseUrl ?? AppConfig.apiBaseUrl,
+            connectTimeout: const Duration(seconds: 15),
+            receiveTimeout: const Duration(seconds: 15),
+            headers: {'Content-Type': 'application/json'},
+          ),
+        ) {
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {

@@ -86,9 +86,8 @@ class OrdersPage extends StatelessWidget {
                                   const SizedBox(height: 4),
                                   Text(
                                     order.status.label,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall,
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
                                   ),
                                 ],
                               ),

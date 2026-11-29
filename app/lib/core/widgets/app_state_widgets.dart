@@ -57,7 +57,9 @@ class EmptyView extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 subtitle!,
-                style: Theme.of(context).textTheme.bodyMedium
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
                     ?.copyWith(color: Colors.grey[700]),
                 textAlign: TextAlign.center,
               ),

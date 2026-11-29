@@ -44,9 +44,8 @@ class CartPage extends StatelessWidget {
                                 children: [
                                   Text(
                                     item.dish.name,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium,
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
@@ -72,8 +71,8 @@ class CartPage extends StatelessWidget {
                             ),
                             IconButton(
                               onPressed: () => context.read<CartCubit>().remove(
-                                item.dish.id,
-                              ),
+                                    item.dish.id,
+                                  ),
                               icon: const Icon(Icons.delete_outline),
                             ),
                           ],
@@ -104,12 +103,16 @@ class CartPage extends StatelessWidget {
                       children: [
                         Text(
                           'Total',
-                          style: Theme.of(context).textTheme.titleMedium
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         Text(
                           CurrencyFormatter.formatFcfa(state.total),
-                          style: Theme.of(context).textTheme.titleMedium
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ],

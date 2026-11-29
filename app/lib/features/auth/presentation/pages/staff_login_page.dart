@@ -27,9 +27,9 @@ class _StaffLoginPageState extends State<StaffLoginPage> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     context.read<AuthCubit>().loginStaff(
-      _identifierController.text.trim(),
-      _passwordController.text,
-    );
+          _identifierController.text.trim(),
+          _passwordController.text,
+        );
   }
 
   @override

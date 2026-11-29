@@ -91,7 +91,9 @@ class _AdminPageState extends State<AdminPage> {
             title: const Text('Commandes du jour'),
             trailing: Text(
               '${stats?.todayOrdersCount ?? 0}',
-              style: Theme.of(context).textTheme.titleLarge
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
@@ -106,7 +108,9 @@ class _AdminPageState extends State<AdminPage> {
             title: const Text('Chiffre d\'affaires estimé'),
             trailing: Text(
               CurrencyFormatter.formatFcfa(stats?.todayRevenue ?? 0),
-              style: Theme.of(context).textTheme.titleLarge
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
@@ -118,7 +122,9 @@ class _AdminPageState extends State<AdminPage> {
             title: const Text('Créneaux actifs'),
             trailing: Text(
               '${stats?.activeSlotsCount ?? 0}',
-              style: Theme.of(context).textTheme.titleLarge
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
@@ -130,7 +136,9 @@ class _AdminPageState extends State<AdminPage> {
             title: const Text('Membres du personnel'),
             trailing: Text(
               '${stats?.staffCount ?? 0}',
-              style: Theme.of(context).textTheme.titleLarge
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
@@ -283,9 +291,8 @@ class _AdminPageState extends State<AdminPage> {
                     ),
                     trailing: Chip(
                       label: Text(isAdmin ? 'Admin' : 'Personnel'),
-                      backgroundColor: isAdmin
-                          ? Colors.amber.shade50
-                          : Colors.blue.shade50,
+                      backgroundColor:
+                          isAdmin ? Colors.amber.shade50 : Colors.blue.shade50,
                     ),
                   ),
                 );
@@ -349,10 +356,10 @@ class _AdminPageState extends State<AdminPage> {
             onPressed: () {
               if (!formKey.currentState!.validate()) return;
               context.read<AdminCubit>().createSlot(
-                startTime: startController.text.trim(),
-                endTime: endController.text.trim(),
-                capacity: int.parse(capController.text.trim()),
-              );
+                    startTime: startController.text.trim(),
+                    endTime: endController.text.trim(),
+                    capacity: int.parse(capController.text.trim()),
+                  );
               Navigator.pop(ctx);
             },
             child: const Text('Créer'),
@@ -442,12 +449,12 @@ class _AdminPageState extends State<AdminPage> {
               onPressed: () async {
                 if (!formKey.currentState!.validate()) return;
                 final success = await context.read<AdminCubit>().addStaff(
-                  fullName: nameController.text.trim(),
-                  identifier: idController.text.trim(),
-                  email: emailController.text.trim(),
-                  password: passwordController.text,
-                  role: role,
-                );
+                      fullName: nameController.text.trim(),
+                      identifier: idController.text.trim(),
+                      email: emailController.text.trim(),
+                      password: passwordController.text,
+                      role: role,
+                    );
                 if (success && ctx.mounted) {
                   Navigator.pop(ctx);
                 }
