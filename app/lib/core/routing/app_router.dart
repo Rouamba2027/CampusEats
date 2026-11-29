@@ -5,6 +5,7 @@ import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/staff_login_page.dart';
+import '../../features/auth/presentation/pages/welcome_page.dart';
 import '../../features/cart_and_slots/presentation/pages/cart_page.dart';
 import '../../features/cart_and_slots/presentation/pages/order_confirmation_page.dart';
 import '../../features/cart_and_slots/presentation/pages/slot_selection_page.dart';
@@ -60,26 +61,32 @@ class StudentShell extends StatelessWidget {
 
 GoRouter createRouter({required AuthCubit authCubit, required MenuRepository menuRepository}) {
   return GoRouter(
-    initialLocation: '/home',
+    initialLocation: '/welcome',
     refreshListenable: GoRouterRefresh(authCubit),
     redirect: (context, state) {
       final auth = authCubit.state;
       final loggedIn = auth.status == AuthStatus.authenticated;
       final location = state.matchedLocation;
-      final loggingIn = ['/login', '/register', '/staff-login'].contains(location);
+      final publicRoutes = ['/welcome', '/login', '/register', '/staff-login'];
+      final isPublic = publicRoutes.contains(location);
 
-      if (!loggedIn && !loggingIn) return '/login';
-      if (loggedIn && loggingIn) {
+      if (!loggedIn) {
+        if (isPublic) return null;
+        return '/welcome';
+      }
+
+      if (isPublic || location == '/') {
         final role = auth.user?.role.name;
         if (role == 'staff') return '/staff';
         if (role == 'admin') return '/admin';
         return '/home';
       }
-      if (loggedIn && location == '/') return '/home';
+
       return null;
     },
     routes: [
-      GoRoute(path: '/', redirect: (context, state) => '/home'),
+      GoRoute(path: '/', redirect: (context, state) => '/welcome'),
+      GoRoute(path: '/welcome', builder: (context, state) => const WelcomePage()),
       GoRoute(path: '/home', builder: (context, state) => const HomePage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
       GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),

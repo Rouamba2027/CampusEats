@@ -22,7 +22,9 @@ class AuthCubit extends Cubit<AuthState> {
       }
       emit(state.copyWith(status: AuthStatus.authenticated, user: user, clearError: true));
     } catch (_) {
-      await repository.logout();
+      try {
+        await repository.logout();
+      } catch (_) {}
       emit(const AuthState(status: AuthStatus.unauthenticated));
     }
   }

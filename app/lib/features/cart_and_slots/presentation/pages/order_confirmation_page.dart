@@ -56,7 +56,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.error_outline, size: 56),
+                        const Icon(Icons.error_outline, size: 56, color: AppColors.error),
                         const SizedBox(height: 12),
                         const Text('Impossible de créer la commande.'),
                         const SizedBox(height: 16),
@@ -65,45 +65,97 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                     ),
                   ),
                 )
-              : Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const Icon(Icons.check_circle, color: AppColors.success, size: 72),
-                      const SizedBox(height: 16),
-                      Text('Commande confirmée', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 24),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            children: [
-                              _row('Numéro', _order!.number),
-                              const SizedBox(height: 8),
-                              _row('Créneau', _order!.slot.label),
-                              const SizedBox(height: 8),
-                              _row('Total', CurrencyFormatter.formatFcfa(_order!.totalFcfa)),
-                              const SizedBox(height: 8),
-                              _row('Statut', _order!.status.label),
-                            ],
+              : ListView(
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    const _Stepper(current: 2),
+                    const SizedBox(height: 16),
+                    ..._order!.items.map((item) => Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Row(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: Image.network(
+                                      item.dish.imageUrl,
+                                      width: 56,
+                                      height: 56,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (_, __, ___) => Container(width: 56, height: 56, color: AppColors.backgroundAlt, child: const Icon(Icons.restaurant)),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(item.dish.name, style: const TextStyle(fontWeight: FontWeight.w800)),
+                                        const SizedBox(height: 2),
+                                        Text('${CurrencyFormatter.formatFcfa(item.dish.priceFcfa)} · Quantité : ${item.quantity}', style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
+                        )),
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(color: const Color(0xFFE8F0E4), borderRadius: BorderRadius.circular(14)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Retrait aujourd\'hui · ${_order!.slot.label}', style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.w800)),
+                          const SizedBox(height: 4),
+                          const Text('Restaurant universitaire · Campus République', style: TextStyle(color: AppColors.textPrimary, fontSize: 14)),
+                          const SizedBox(height: 2),
+                          const Text('Précommande : le paiement se fait au retrait.', style: TextStyle(color: AppColors.textPrimary, fontSize: 14)),
+                        ],
                       ),
-                      const Spacer(),
-                      ElevatedButton(onPressed: () => context.go('/orders'), child: const Text('Suivre ma commande')),
-                      const SizedBox(height: 12),
-                      OutlinedButton(onPressed: () => context.go('/menu'), child: const Text('Retour au menu')),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 24),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text('Total', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                        Text(CurrencyFormatter.formatFcfa(_order!.totalFcfa), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(onPressed: () => context.go('/orders/${_order!.id}'), child: const Text('Confirmer la commande')),
+                    const SizedBox(height: 12),
+                    OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Retour à l\'accueil')),
+                  ],
                 ),
     );
   }
+}
 
-  Widget _row(String label, String value) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [Text(label), Text(value, style: const TextStyle(fontWeight: FontWeight.w600))],
+class _Stepper extends StatelessWidget {
+  final int current;
+  const _Stepper({required this.current});
+  @override
+  Widget build(BuildContext context) {
+    const labels = ['1. Panier', '2. Créneau', '3. Confirmation'];
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: Colors.white, border: Border.all(color: AppColors.border), borderRadius: BorderRadius.circular(12)),
+      child: Row(
+        children: List.generate(labels.length, (i) {
+          final active = i == current;
+          return Expanded(
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(color: active ? AppColors.primarySoft : Colors.transparent, borderRadius: BorderRadius.circular(10)),
+              child: Text(labels[i], textAlign: TextAlign.center, style: TextStyle(fontSize: 13, fontWeight: active ? FontWeight.w800 : FontWeight.w600, color: active ? AppColors.primaryDark : AppColors.textSecondary)),
+            ),
+          );
+        }),
+      ),
     );
   }
 }
