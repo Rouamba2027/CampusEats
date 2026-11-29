@@ -346,7 +346,7 @@ Tests : modèles (utilisateur, plat, commande), formateur de monnaie, `CartCubit
 1. *API* : installation, `npm test`, puis tests d'intégration contre un conteneur MongoDB.
 2. *App Flutter* : `dart format` (vérification), `flutter analyze`, `flutter test`.
 
-Statut : ⚠️ _ajouter le badge GitHub Actions une fois le workflow exécuté_ — `![CI](https://github.com/Rouamba2027/CampusEats/actions/workflows/ci.yml/badge.svg)`
+Statut : [![CI](https://github.com/Rouamba2027/CampusEats/actions/workflows/ci.yml/badge.svg)](https://github.com/Rouamba2027/CampusEats/actions/workflows/ci.yml)
 
 ## 12. Sécurité
 
