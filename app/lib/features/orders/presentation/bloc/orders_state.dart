@@ -20,9 +20,21 @@ class OrdersState extends Equatable {
     switch (filter) {
       case 'Cette semaine':
         final start = now.subtract(Duration(days: now.weekday - 1));
-        return orders.where((o) => o.createdAt.isAfter(DateTime(start.year, start.month, start.day))).toList();
+        return orders
+            .where(
+              (o) => o.createdAt.isAfter(
+                DateTime(start.year, start.month, start.day),
+              ),
+            )
+            .toList();
       case 'Ce mois':
-        return orders.where((o) => o.createdAt.year == now.year && o.createdAt.month == now.month).toList();
+        return orders
+            .where(
+              (o) =>
+                  o.createdAt.year == now.year &&
+                  o.createdAt.month == now.month,
+            )
+            .toList();
       default:
         return orders;
     }

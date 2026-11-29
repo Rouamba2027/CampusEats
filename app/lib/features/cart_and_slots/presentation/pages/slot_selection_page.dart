@@ -14,9 +14,13 @@ class SlotSelectionPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Choisir un créneau')),
       body: BlocBuilder<CartCubit, CartState>(
         builder: (context, state) {
-          if (state.loadingSlots) return const LoadingView(message: 'Chargement des créneaux...');
+          if (state.loadingSlots)
+            return const LoadingView(message: 'Chargement des créneaux...');
           if (state.slots.isEmpty) {
-            return ErrorView(message: 'Aucun créneau disponible.', onRetry: () => context.read<CartCubit>().loadSlots());
+            return ErrorView(
+              message: 'Aucun créneau disponible.',
+              onRetry: () => context.read<CartCubit>().loadSlots(),
+            );
           }
           return Column(
             children: [
@@ -29,14 +33,26 @@ class SlotSelectionPage extends StatelessWidget {
                     final slot = state.slots[index];
                     final selected = state.selectedSlot?.id == slot.id;
                     return Card(
-                      color: selected ? Theme.of(context).colorScheme.primaryContainer : null,
+                      color: selected
+                          ? Theme.of(context).colorScheme.primaryContainer
+                          : null,
                       child: ListTile(
-                        onTap: slot.isFull ? null : () => context.read<CartCubit>().selectSlot(slot),
+                        onTap: slot.isFull
+                            ? null
+                            : () => context.read<CartCubit>().selectSlot(slot),
                         title: Text(slot.label),
-                        subtitle: Text(slot.isFull ? 'Complet' : '${slot.remaining} places restantes'),
+                        subtitle: Text(
+                          slot.isFull
+                              ? 'Complet'
+                              : '${slot.remaining} places restantes',
+                        ),
                         trailing: slot.isFull
                             ? const Chip(label: Text('Complet'))
-                            : Icon(selected ? Icons.check_circle : Icons.circle_outlined),
+                            : Icon(
+                                selected
+                                    ? Icons.check_circle
+                                    : Icons.circle_outlined,
+                              ),
                       ),
                     );
                   },
@@ -45,7 +61,9 @@ class SlotSelectionPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: ElevatedButton(
-                  onPressed: state.selectedSlot == null ? null : () => context.push('/order-confirmation'),
+                  onPressed: state.selectedSlot == null
+                      ? null
+                      : () => context.push('/order-confirmation'),
                   child: const Text('Confirmer la commande'),
                 ),
               ),

@@ -6,7 +6,15 @@ class RegisterStudent {
 
   const RegisterStudent(this.repository);
 
-  Future<User> call({required String fullName, required String email, required String password}) {
-    return repository.registerStudent(fullName: fullName, email: email, password: password);
+  Future<User> call({
+    required String fullName,
+    required String email,
+    required String password,
+  }) {
+    return repository.registerStudent(
+      fullName: fullName,
+      email: email,
+      password: password,
+    );
   }
 }

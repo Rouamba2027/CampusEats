@@ -26,7 +26,10 @@ class _LoginPageState extends State<LoginPage> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    context.read<AuthCubit>().loginStudent(_emailController.text.trim(), _passwordController.text);
+    context.read<AuthCubit>().loginStudent(
+      _emailController.text.trim(),
+      _passwordController.text,
+    );
   }
 
   @override
@@ -40,8 +43,11 @@ class _LoginPageState extends State<LoginPage> {
               constraints: const BoxConstraints(maxWidth: 420),
               child: BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {
-                  if (state.status == AuthStatus.failure && state.errorMessage != null) {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+                  if (state.status == AuthStatus.failure &&
+                      state.errorMessage != null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(state.errorMessage!)),
+                    );
                   }
                   if (state.status == AuthStatus.authenticated) {
                     context.go('/menu');
@@ -54,17 +60,28 @@ class _LoginPageState extends State<LoginPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text('CampusEats', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+                        Text(
+                          'CampusEats',
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
                         const SizedBox(height: 8),
-                        Text('Connectez-vous pour commander', style: Theme.of(context).textTheme.bodyLarge),
+                        Text(
+                          'Connectez-vous pour commander',
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
                         const SizedBox(height: 32),
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
-                          decoration: const InputDecoration(labelText: 'Adresse e-mail'),
+                          decoration: const InputDecoration(
+                            labelText: 'Adresse e-mail',
+                          ),
                           validator: (v) {
-                            if (v == null || v.trim().isEmpty) return 'Adresse e-mail requise';
-                            if (!v.contains('@')) return 'Adresse e-mail invalide';
+                            if (v == null || v.trim().isEmpty)
+                              return 'Adresse e-mail requise';
+                            if (!v.contains('@'))
+                              return 'Adresse e-mail invalide';
                             return null;
                           },
                         ),
@@ -75,25 +92,44 @@ class _LoginPageState extends State<LoginPage> {
                           decoration: InputDecoration(
                             labelText: 'Mot de passe',
                             suffixIcon: IconButton(
-                              icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
-                              onPressed: () => setState(() => _obscure = !_obscure),
+                              icon: Icon(
+                                _obscure
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                              ),
+                              onPressed: () =>
+                                  setState(() => _obscure = !_obscure),
                             ),
                           ),
-                          validator: (v) => (v == null || v.isEmpty) ? 'Mot de passe requis' : null,
+                          validator: (v) => (v == null || v.isEmpty)
+                              ? 'Mot de passe requis'
+                              : null,
                         ),
                         const SizedBox(height: 24),
                         ElevatedButton(
                           onPressed: loading ? null : _submit,
-                          child: loading ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Se connecter'),
+                          child: loading
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Text('Se connecter'),
                         ),
                         const SizedBox(height: 12),
                         OutlinedButton(
-                          onPressed: loading ? null : () => context.go('/register'),
+                          onPressed: loading
+                              ? null
+                              : () => context.go('/register'),
                           child: const Text('Créer un compte'),
                         ),
                         const SizedBox(height: 12),
                         TextButton(
-                          onPressed: loading ? null : () => context.go('/staff-login'),
+                          onPressed: loading
+                              ? null
+                              : () => context.go('/staff-login'),
                           child: const Text('Espace personnel'),
                         ),
                       ],

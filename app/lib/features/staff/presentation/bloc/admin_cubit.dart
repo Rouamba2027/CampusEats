@@ -62,18 +62,22 @@ class AdminCubit extends Cubit<AdminState> {
         remoteDataSource.getStaff(),
       ]);
 
-      emit(state.copyWith(
-        status: AdminStatus.success,
-        stats: results[0] as AdminStats,
-        menus: results[1] as List<AdminMenu>,
-        slots: results[2] as List<TimeSlot>,
-        staff: results[3] as List<UserModel>,
-      ));
+      emit(
+        state.copyWith(
+          status: AdminStatus.success,
+          stats: results[0] as AdminStats,
+          menus: results[1] as List<AdminMenu>,
+          slots: results[2] as List<TimeSlot>,
+          staff: results[3] as List<UserModel>,
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(
-        status: AdminStatus.error,
-        errorMessage: e.toString().replaceFirst('Exception: ', ''),
-      ));
+      emit(
+        state.copyWith(
+          status: AdminStatus.error,
+          errorMessage: e.toString().replaceFirst('Exception: ', ''),
+        ),
+      );
     }
   }
 
@@ -83,7 +87,9 @@ class AdminCubit extends Cubit<AdminState> {
       final menus = await remoteDataSource.getMenus();
       emit(state.copyWith(menus: menus));
     } catch (e) {
-      emit(state.copyWith(errorMessage: 'Impossible de modifier la publication'));
+      emit(
+        state.copyWith(errorMessage: 'Impossible de modifier la publication'),
+      );
     }
   }
 
@@ -137,7 +143,11 @@ class AdminCubit extends Cubit<AdminState> {
       emit(state.copyWith(staff: staff, stats: stats));
       return true;
     } catch (e) {
-      emit(state.copyWith(errorMessage: e.toString().replaceFirst('Exception: ', '')));
+      emit(
+        state.copyWith(
+          errorMessage: e.toString().replaceFirst('Exception: ', ''),
+        ),
+      );
       return false;
     }
   }

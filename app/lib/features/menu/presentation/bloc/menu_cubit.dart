@@ -16,13 +16,20 @@ class MenuCubit extends Cubit<MenuState> {
     try {
       final menus = await repository.getWeeklyMenu();
       final todayIndex = menus.indexWhere((m) => m.isToday);
-      emit(state.copyWith(
-        status: menus.isEmpty ? MenuStatus.empty : MenuStatus.success,
-        menus: menus,
-        selectedDayIndex: todayIndex >= 0 ? todayIndex : 0,
-      ));
+      emit(
+        state.copyWith(
+          status: menus.isEmpty ? MenuStatus.empty : MenuStatus.success,
+          menus: menus,
+          selectedDayIndex: todayIndex >= 0 ? todayIndex : 0,
+        ),
+      );
     } catch (_) {
-      emit(state.copyWith(status: MenuStatus.error, errorMessage: 'Impossible de charger le menu.'));
+      emit(
+        state.copyWith(
+          status: MenuStatus.error,
+          errorMessage: 'Impossible de charger le menu.',
+        ),
+      );
     }
   }
 

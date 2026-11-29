@@ -17,7 +17,8 @@ class OrderModel extends Order {
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     final id = (json['_id'] ?? json['id'] ?? '').toString();
-    final number = json['number'] as String? ??
+    final number =
+        json['number'] as String? ??
         (id.length >= 4
             ? '#CE2025-${id.substring(id.length - 4).toUpperCase()}'
             : '#CE2025-001');
@@ -55,7 +56,11 @@ class OrderModel extends Order {
       );
     } else {
       slot = const TimeSlot(
-          id: 's1', label: '12h00-13h00', capacity: 30, reserved: 0);
+        id: 's1',
+        label: '12h00-13h00',
+        capacity: 30,
+        reserved: 0,
+      );
     }
 
     final rawItems = json['items'] as List<dynamic>? ?? [];

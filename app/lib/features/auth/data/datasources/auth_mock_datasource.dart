@@ -33,14 +33,24 @@ class AuthMockDataSource {
     },
   ];
 
-  Future<UserModel> loginStudent({required String email, required String password}) async {
+  Future<UserModel> loginStudent({
+    required String email,
+    required String password,
+  }) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
-    final match = _students.where((s) => s['email'] == email && s['password'] == password);
+    final match = _students.where(
+      (s) => s['email'] == email && s['password'] == password,
+    );
     if (match.isEmpty) {
       throw const AuthException(message: 'Email ou mot de passe incorrect.');
     }
     final s = match.first;
-    _currentUser = UserModel(id: s['id']!, fullName: s['fullName']!, email: s['email']!, role: UserRole.student);
+    _currentUser = UserModel(
+      id: s['id']!,
+      fullName: s['fullName']!,
+      email: s['email']!,
+      role: UserRole.student,
+    );
     return _currentUser!;
   }
 
@@ -52,19 +62,38 @@ class AuthMockDataSource {
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final exists = _students.any((s) => s['email'] == email);
     if (exists) {
-      throw const AuthException(message: 'Cette adresse e-mail est déjà utilisée.');
+      throw const AuthException(
+        message: 'Cette adresse e-mail est déjà utilisée.',
+      );
     }
     final id = 'stu-${_students.length + 1}';
-    _students.add({'id': id, 'fullName': fullName, 'email': email, 'password': password});
-    _currentUser = UserModel(id: id, fullName: fullName, email: email, role: UserRole.student);
+    _students.add({
+      'id': id,
+      'fullName': fullName,
+      'email': email,
+      'password': password,
+    });
+    _currentUser = UserModel(
+      id: id,
+      fullName: fullName,
+      email: email,
+      role: UserRole.student,
+    );
     return _currentUser!;
   }
 
-  Future<UserModel> loginStaff({required String identifier, required String password}) async {
+  Future<UserModel> loginStaff({
+    required String identifier,
+    required String password,
+  }) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
-    final match = _staff.where((s) => s['identifier'] == identifier && s['password'] == password);
+    final match = _staff.where(
+      (s) => s['identifier'] == identifier && s['password'] == password,
+    );
     if (match.isEmpty) {
-      throw const AuthException(message: 'Identifiant ou mot de passe incorrect.');
+      throw const AuthException(
+        message: 'Identifiant ou mot de passe incorrect.',
+      );
     }
     final s = match.first;
     final role = s['role'] == 'admin' ? UserRole.admin : UserRole.staff;

@@ -14,7 +14,9 @@ class ServerFailure extends Failure {
 }
 
 class NetworkFailure extends Failure {
-  const NetworkFailure([super.message = 'Connexion impossible. Vérifiez votre réseau.']);
+  const NetworkFailure([
+    super.message = 'Connexion impossible. Vérifiez votre réseau.',
+  ]);
 }
 
 class CacheFailure extends Failure {

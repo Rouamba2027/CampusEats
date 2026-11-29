@@ -42,8 +42,9 @@ Future<void> main() async {
     tokenStorage: tokenStorage,
   );
 
-  final timeSlotRemoteDataSource =
-      TimeSlotRemoteDataSource(dioClient: dioClient);
+  final timeSlotRemoteDataSource = TimeSlotRemoteDataSource(
+    dioClient: dioClient,
+  );
   final adminRemoteDataSource = AdminRemoteDataSource(dioClient: dioClient);
 
   final authCubit = AuthCubit(authRepository);
@@ -70,13 +71,15 @@ Future<void> main() async {
   final notificationService = NotificationService();
   await notificationService.initialize();
 
-  runApp(CampusEatsApp(
-    authCubit: authCubit,
-    menuCubit: menuCubit,
-    cartCubit: cartCubit,
-    ordersCubit: ordersCubit,
-    staffCubit: staffCubit,
-    adminCubit: adminCubit,
-    menuRepository: menuRepository,
-  ));
+  runApp(
+    CampusEatsApp(
+      authCubit: authCubit,
+      menuCubit: menuCubit,
+      cartCubit: cartCubit,
+      ordersCubit: ordersCubit,
+      staffCubit: staffCubit,
+      adminCubit: adminCubit,
+      menuRepository: menuRepository,
+    ),
+  );
 }

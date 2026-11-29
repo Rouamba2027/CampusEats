@@ -35,5 +35,14 @@ class Dish extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, name, description, priceFcfa, imageUrl, day, isAvailable, isFavorite];
+  List<Object?> get props => [
+    id,
+    name,
+    description,
+    priceFcfa,
+    imageUrl,
+    day,
+    isAvailable,
+    isFavorite,
+  ];
 }

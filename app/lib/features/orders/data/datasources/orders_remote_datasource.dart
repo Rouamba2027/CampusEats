@@ -17,20 +17,33 @@ class OrdersRemoteDataSource {
     try {
       final response = await _dio.get('/orders/mine');
       final list = response.data['data'] as List<dynamic>;
-      return list.map((item) => OrderModel.fromJson(item as Map<String, dynamic>)).toList();
+      return list
+          .map((item) => OrderModel.fromJson(item as Map<String, dynamic>))
+          .toList();
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? 'Erreur lors du chargement de vos commandes');
+      throw Exception(
+        e.response?.data?['message'] ??
+            'Erreur lors du chargement de vos commandes',
+      );
     }
   }
 
   Future<List<Order>> getStaffOrders({String? status}) async {
     try {
       final query = status != null ? {'status': status} : null;
-      final response = await _dio.get('/orders/staffList', queryParameters: query);
+      final response = await _dio.get(
+        '/orders/staffList',
+        queryParameters: query,
+      );
       final list = response.data['data'] as List<dynamic>;
-      return list.map((item) => OrderModel.fromJson(item as Map<String, dynamic>)).toList();
+      return list
+          .map((item) => OrderModel.fromJson(item as Map<String, dynamic>))
+          .toList();
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? 'Erreur lors du chargement des commandes staff');
+      throw Exception(
+        e.response?.data?['message'] ??
+            'Erreur lors du chargement des commandes staff',
+      );
     }
   }
 
@@ -42,17 +55,19 @@ class OrdersRemoteDataSource {
     try {
       final payload = {
         'timeSlotId': slot.id,
-        'items': items.map((i) => {
-              'dishId': i.dish.id,
-              'quantity': i.quantity,
-            }).toList(),
+        'items': items
+            .map((i) => {'dishId': i.dish.id, 'quantity': i.quantity})
+            .toList(),
       };
 
       final response = await _dio.post('/orders', data: payload);
       final data = response.data['data'] as Map<String, dynamic>;
       return OrderModel.fromJson(data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? 'Erreur lors de la création de la commande');
+      throw Exception(
+        e.response?.data?['message'] ??
+            'Erreur lors de la création de la commande',
+      );
     }
   }
 
@@ -62,7 +77,10 @@ class OrdersRemoteDataSource {
       final data = response.data['data'] as Map<String, dynamic>;
       return OrderModel.fromJson(data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? 'Erreur lors de l\'annulation de la commande');
+      throw Exception(
+        e.response?.data?['message'] ??
+            'Erreur lors de l\'annulation de la commande',
+      );
     }
   }
 
@@ -83,7 +101,10 @@ class OrdersRemoteDataSource {
       final data = response.data['data'] as Map<String, dynamic>;
       return OrderModel.fromJson(data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? 'Erreur lors de la mise à jour du statut');
+      throw Exception(
+        e.response?.data?['message'] ??
+            'Erreur lors de la mise à jour du statut',
+      );
     }
   }
 }

@@ -61,7 +61,9 @@ class _MenuPageState extends State<MenuPage> {
                     height: 52,
                     child: ListView.separated(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       scrollDirection: Axis.horizontal,
                       itemCount: state.menus.length,
                       separatorBuilder: (_, __) => const SizedBox(width: 8),
@@ -69,9 +71,11 @@ class _MenuPageState extends State<MenuPage> {
                         final menu = state.menus[index];
                         final selected = index == state.selectedDayIndex;
                         return ChoiceChip(
-                          label: Text(menu.isToday
-                              ? '${menu.day} (Aujourd\'hui)'
-                              : menu.day),
+                          label: Text(
+                            menu.isToday
+                                ? '${menu.day} (Aujourd\'hui)'
+                                : menu.day,
+                          ),
                           selected: selected,
                           onSelected: (_) =>
                               context.read<MenuCubit>().selectDay(index),
@@ -141,11 +145,11 @@ class _DishCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(dish.name,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600)),
+                    Text(
+                      dish.name,
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       dish.description,
@@ -156,9 +160,7 @@ class _DishCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       CurrencyFormatter.formatFcfa(dish.priceFcfa),
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
+                      style: Theme.of(context).textTheme.titleSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                   ],
@@ -172,7 +174,8 @@ class _DishCard extends StatelessWidget {
                         context.read<CartCubit>().addDish(dish);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                              content: Text('${dish.name} ajouté au panier')),
+                            content: Text('${dish.name} ajouté au panier'),
+                          ),
                         );
                       }
                     : null,

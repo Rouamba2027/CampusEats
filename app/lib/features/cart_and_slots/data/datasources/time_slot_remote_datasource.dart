@@ -17,8 +17,10 @@ class TimeSlotRemoteDataSource {
         queryParams['date'] = date.toIso8601String();
       }
 
-      final response =
-          await _dio.get('/timeSlots', queryParameters: queryParams);
+      final response = await _dio.get(
+        '/timeSlots',
+        queryParameters: queryParams,
+      );
       final list = response.data['data'] as List<dynamic>;
 
       return list.map((item) {
@@ -41,8 +43,10 @@ class TimeSlotRemoteDataSource {
         );
       }).toList();
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ??
-          'Erreur lors du chargement des créneaux');
+      throw Exception(
+        e.response?.data?['message'] ??
+            'Erreur lors du chargement des créneaux',
+      );
     }
   }
 }

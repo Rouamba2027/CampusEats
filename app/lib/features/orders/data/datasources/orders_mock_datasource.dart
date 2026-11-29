@@ -11,9 +11,24 @@ class OrdersMockDataSource {
       createdAt: DateTime.now().subtract(const Duration(days: 1)),
       status: OrderStatus.pickedUp,
       items: const [
-        CartItem(dish: Dish(id: 'd1', name: 'Poulet Yassa', description: '', priceFcfa: 2500, imageUrl: '', day: 'Lundi'), quantity: 1),
+        CartItem(
+          dish: Dish(
+            id: 'd1',
+            name: 'Poulet Yassa',
+            description: '',
+            priceFcfa: 2500,
+            imageUrl: '',
+            day: 'Lundi',
+          ),
+          quantity: 1,
+        ),
       ],
-      slot: const TimeSlot(id: 's1', label: '12h00-13h00', capacity: 30, reserved: 20),
+      slot: const TimeSlot(
+        id: 's1',
+        label: '12h00-13h00',
+        capacity: 30,
+        reserved: 20,
+      ),
       totalFcfa: 2500,
       customerName: 'Amina Diallo',
     ),
@@ -23,10 +38,15 @@ class OrdersMockDataSource {
 
   Future<List<Order>> getOrders() async {
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    return List<Order>.from(_orders)..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return List<Order>.from(_orders)
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
 
-  Future<Order> placeOrder({required List<CartItem> items, required TimeSlot slot, required int totalFcfa}) async {
+  Future<Order> placeOrder({
+    required List<CartItem> items,
+    required TimeSlot slot,
+    required int totalFcfa,
+  }) async {
     await Future<void>.delayed(const Duration(milliseconds: 400));
     final order = Order(
       id: 'o$_counter',

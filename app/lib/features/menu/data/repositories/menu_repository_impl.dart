@@ -15,5 +15,6 @@ class MenuRepositoryImpl implements MenuRepository {
   Future<Dish> getDishById(String id) => remoteDataSource.getDishById(id);
 
   @override
-  Future<Dish> toggleFavorite(String dishId) => remoteDataSource.toggleFavorite(dishId);
+  Future<Dish> toggleFavorite(String dishId) =>
+      remoteDataSource.toggleFavorite(dishId);
 }

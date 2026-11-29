@@ -33,7 +33,10 @@ class CampusEatsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final router = createRouter(authCubit: authCubit, menuRepository: menuRepository);
+    final router = createRouter(
+      authCubit: authCubit,
+      menuRepository: menuRepository,
+    );
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: authCubit),

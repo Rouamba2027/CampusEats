@@ -81,6 +81,14 @@ class Order extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [id, number, createdAt, status, items, slot, totalFcfa, customerName];
+  List<Object?> get props => [
+    id,
+    number,
+    createdAt,
+    status,
+    items,
+    slot,
+    totalFcfa,
+    customerName,
+  ];
 }

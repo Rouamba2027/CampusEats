@@ -12,8 +12,11 @@ class DishDetailPage extends StatefulWidget {
   final String dishId;
   final MenuRepository menuRepository;
 
-  const DishDetailPage(
-      {super.key, required this.dishId, required this.menuRepository});
+  const DishDetailPage({
+    super.key,
+    required this.dishId,
+    required this.menuRepository,
+  });
 
   @override
   State<DishDetailPage> createState() => _DishDetailPageState();
@@ -69,8 +72,9 @@ class _DishDetailPageState extends State<DishDetailPage> {
         title: Text(dish.name),
         actions: [
           IconButton(
-            icon:
-                Icon(dish.isFavorite ? Icons.favorite : Icons.favorite_border),
+            icon: Icon(
+              dish.isFavorite ? Icons.favorite : Icons.favorite_border,
+            ),
             onPressed: _updatingFavorite
                 ? null
                 : () async {
@@ -83,9 +87,10 @@ class _DishDetailPageState extends State<DishDetailPage> {
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                              content: Text(error
-                                  .toString()
-                                  .replaceFirst('Exception: ', ''))),
+                            content: Text(
+                              error.toString().replaceFirst('Exception: ', ''),
+                            ),
+                          ),
                         );
                       }
                     } finally {
@@ -116,19 +121,23 @@ class _DishDetailPageState extends State<DishDetailPage> {
           Row(
             children: [
               Expanded(
-                  child: Text(dish.name,
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.bold))),
+                child: Text(
+                  dish.name,
+                  style: Theme.of(context).textTheme.headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+              ),
               Chip(label: Text(dish.day)),
             ],
           ),
           const SizedBox(height: 8),
-          Text(CurrencyFormatter.formatFcfa(dish.priceFcfa),
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold)),
+          Text(
+            CurrencyFormatter.formatFcfa(dish.priceFcfa),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 16),
           Text(dish.description, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 24),
@@ -137,25 +146,32 @@ class _DishDetailPageState extends State<DishDetailPage> {
               Text('Quantité', style: Theme.of(context).textTheme.titleMedium),
               const Spacer(),
               IconButton(
-                  onPressed:
-                      _quantity > 1 ? () => setState(() => _quantity--) : null,
-                  icon: const Icon(Icons.remove_circle_outline)),
-              Text('$_quantity',
-                  style: Theme.of(context).textTheme.titleMedium),
+                onPressed: _quantity > 1
+                    ? () => setState(() => _quantity--)
+                    : null,
+                icon: const Icon(Icons.remove_circle_outline),
+              ),
+              Text(
+                '$_quantity',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               IconButton(
-                  onPressed: () => setState(() => _quantity++),
-                  icon: const Icon(Icons.add_circle_outline)),
+                onPressed: () => setState(() => _quantity++),
+                icon: const Icon(Icons.add_circle_outline),
+              ),
             ],
           ),
           const SizedBox(height: 24),
           ElevatedButton.icon(
             onPressed: dish.isAvailable
                 ? () {
-                    context
-                        .read<CartCubit>()
-                        .addDish(dish, quantity: _quantity);
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        content: Text('${dish.name} ajouté au panier')));
+                    context.read<CartCubit>().addDish(
+                      dish,
+                      quantity: _quantity,
+                    );
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('${dish.name} ajouté au panier')),
+                    );
                   }
                 : null,
             icon: const Icon(Icons.shopping_cart),

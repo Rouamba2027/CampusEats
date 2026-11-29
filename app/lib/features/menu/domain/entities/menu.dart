@@ -7,11 +7,7 @@ class Menu extends Equatable {
   final List<Dish> dishes;
   final bool isToday;
 
-  const Menu({
-    required this.day,
-    required this.dishes,
-    this.isToday = false,
-  });
+  const Menu({required this.day, required this.dishes, this.isToday = false});
 
   @override
   List<Object?> get props => [day, dishes, isToday];

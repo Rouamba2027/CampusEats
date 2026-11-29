@@ -9,7 +9,10 @@ class OrdersRepositoryImpl implements OrdersRepository {
   final OrdersRemoteDataSource remoteDataSource;
   final TokenStorage tokenStorage;
 
-  OrdersRepositoryImpl({required this.remoteDataSource, required this.tokenStorage});
+  OrdersRepositoryImpl({
+    required this.remoteDataSource,
+    required this.tokenStorage,
+  });
 
   @override
   Future<List<Order>> getOrders() async {
@@ -26,7 +29,11 @@ class OrdersRepositoryImpl implements OrdersRepository {
     required TimeSlot slot,
     required int totalFcfa,
   }) {
-    return remoteDataSource.placeOrder(items: items, slot: slot, totalFcfa: totalFcfa);
+    return remoteDataSource.placeOrder(
+      items: items,
+      slot: slot,
+      totalFcfa: totalFcfa,
+    );
   }
 
   @override

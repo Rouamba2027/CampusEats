@@ -42,16 +42,40 @@ class CartPage extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(item.dish.name, style: Theme.of(context).textTheme.titleMedium),
+                                  Text(
+                                    item.dish.name,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
                                   const SizedBox(height: 4),
-                                  Text(CurrencyFormatter.formatFcfa(item.dish.priceFcfa)),
+                                  Text(
+                                    CurrencyFormatter.formatFcfa(
+                                      item.dish.priceFcfa,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
-                            IconButton(onPressed: () => context.read<CartCubit>().decrement(item.dish.id), icon: const Icon(Icons.remove_circle_outline)),
+                            IconButton(
+                              onPressed: () => context
+                                  .read<CartCubit>()
+                                  .decrement(item.dish.id),
+                              icon: const Icon(Icons.remove_circle_outline),
+                            ),
                             Text('${item.quantity}'),
-                            IconButton(onPressed: () => context.read<CartCubit>().increment(item.dish.id), icon: const Icon(Icons.add_circle_outline)),
-                            IconButton(onPressed: () => context.read<CartCubit>().remove(item.dish.id), icon: const Icon(Icons.delete_outline)),
+                            IconButton(
+                              onPressed: () => context
+                                  .read<CartCubit>()
+                                  .increment(item.dish.id),
+                              icon: const Icon(Icons.add_circle_outline),
+                            ),
+                            IconButton(
+                              onPressed: () => context.read<CartCubit>().remove(
+                                item.dish.id,
+                              ),
+                              icon: const Icon(Icons.delete_outline),
+                            ),
                           ],
                         ),
                       ),
@@ -61,7 +85,10 @@ class CartPage extends StatelessWidget {
               ),
               Container(
                 padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, border: Border(top: BorderSide(color: Colors.grey.shade300))),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surface,
+                  border: Border(top: BorderSide(color: Colors.grey.shade300)),
+                ),
                 child: Column(
                   children: [
                     Row(
@@ -75,8 +102,16 @@ class CartPage extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Total', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                        Text(CurrencyFormatter.formatFcfa(state.total), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                        Text(
+                          'Total',
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          CurrencyFormatter.formatFcfa(state.total),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 16),

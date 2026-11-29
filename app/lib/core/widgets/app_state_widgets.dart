@@ -48,12 +48,17 @@ class EmptyView extends StatelessWidget {
           children: [
             Icon(icon, size: 56, color: Colors.grey),
             const SizedBox(height: 12),
-            Text(title, style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
+            Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
             if (subtitle != null) ...[
               const SizedBox(height: 8),
               Text(
                 subtitle!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey[700]),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: Colors.grey[700]),
                 textAlign: TextAlign.center,
               ),
             ],

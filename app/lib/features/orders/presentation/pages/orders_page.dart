@@ -17,14 +17,22 @@ class OrdersPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Mes commandes')),
       body: BlocBuilder<OrdersCubit, OrdersState>(
         builder: (context, state) {
-          if (state.status == OrdersViewStatus.loading || state.status == OrdersViewStatus.initial) {
+          if (state.status == OrdersViewStatus.loading ||
+              state.status == OrdersViewStatus.initial) {
             return const LoadingView(message: 'Chargement des commandes...');
           }
           if (state.status == OrdersViewStatus.error) {
-            return ErrorView(message: state.error ?? 'Erreur', onRetry: () => context.read<OrdersCubit>().loadOrders());
+            return ErrorView(
+              message: state.error ?? 'Erreur',
+              onRetry: () => context.read<OrdersCubit>().loadOrders(),
+            );
           }
           if (state.status == OrdersViewStatus.empty) {
-            return const EmptyView(icon: Icons.receipt_long_outlined, title: 'Aucune commande', subtitle: 'Vos commandes apparaîtront ici.');
+            return const EmptyView(
+              icon: Icons.receipt_long_outlined,
+              title: 'Aucune commande',
+              subtitle: 'Vos commandes apparaîtront ici.',
+            );
           }
           final orders = state.filteredOrders;
           return Column(
@@ -37,14 +45,18 @@ class OrdersPage extends StatelessWidget {
                     return ChoiceChip(
                       label: Text(f),
                       selected: state.filter == f,
-                      onSelected: (_) => context.read<OrdersCubit>().setFilter(f),
+                      onSelected: (_) =>
+                          context.read<OrdersCubit>().setFilter(f),
                     );
                   }).toList(),
                 ),
               ),
               Expanded(
                 child: orders.isEmpty
-                    ? const EmptyView(icon: Icons.filter_list_off, title: 'Aucune commande pour ce filtre')
+                    ? const EmptyView(
+                        icon: Icons.filter_list_off,
+                        title: 'Aucune commande pour ce filtre',
+                      )
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                         itemCount: orders.length,
@@ -55,15 +67,29 @@ class OrdersPage extends StatelessWidget {
                             child: ListTile(
                               onTap: () => context.push('/orders/${order.id}'),
                               title: Text(order.number),
-                              subtitle: Text('${DateFormatter.dayMonthTime(order.createdAt)} • ${order.slot.label}\n${order.items.map((i) => i.dish.name).join(', ')}'),
+                              subtitle: Text(
+                                '${DateFormatter.dayMonthTime(order.createdAt)} • ${order.slot.label}\n${order.items.map((i) => i.dish.name).join(', ')}',
+                              ),
                               isThreeLine: true,
                               trailing: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  Text(CurrencyFormatter.formatFcfa(order.totalFcfa), style: const TextStyle(fontWeight: FontWeight.bold)),
+                                  Text(
+                                    CurrencyFormatter.formatFcfa(
+                                      order.totalFcfa,
+                                    ),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                                   const SizedBox(height: 4),
-                                  Text(order.status.label, style: Theme.of(context).textTheme.bodySmall),
+                                  Text(
+                                    order.status.label,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall,
+                                  ),
                                 ],
                               ),
                             ),

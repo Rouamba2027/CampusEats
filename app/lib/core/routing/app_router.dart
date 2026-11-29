@@ -48,16 +48,31 @@ class StudentShell extends StatelessWidget {
           }
         },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.restaurant_menu_outlined), selectedIcon: Icon(Icons.restaurant_menu), label: 'Menu'),
-          NavigationDestination(icon: Icon(Icons.shopping_cart_outlined), selectedIcon: Icon(Icons.shopping_cart), label: 'Panier'),
-          NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Commandes'),
+          NavigationDestination(
+            icon: Icon(Icons.restaurant_menu_outlined),
+            selectedIcon: Icon(Icons.restaurant_menu),
+            label: 'Menu',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.shopping_cart_outlined),
+            selectedIcon: Icon(Icons.shopping_cart),
+            label: 'Panier',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined),
+            selectedIcon: Icon(Icons.receipt_long),
+            label: 'Commandes',
+          ),
         ],
       ),
     );
   }
 }
 
-GoRouter createRouter({required AuthCubit authCubit, required MenuRepository menuRepository}) {
+GoRouter createRouter({
+  required AuthCubit authCubit,
+  required MenuRepository menuRepository,
+}) {
   return GoRouter(
     initialLocation: '/login',
     refreshListenable: GoRouterRefresh(authCubit),
@@ -65,7 +80,11 @@ GoRouter createRouter({required AuthCubit authCubit, required MenuRepository men
       final auth = authCubit.state;
       final loggedIn = auth.status == AuthStatus.authenticated;
       final location = state.matchedLocation;
-      final loggingIn = ['/login', '/register', '/staff-login'].contains(location);
+      final loggingIn = [
+        '/login',
+        '/register',
+        '/staff-login',
+      ].contains(location);
 
       if (!loggedIn && !loggingIn) return '/login';
       if (loggedIn) {
@@ -80,7 +99,9 @@ GoRouter createRouter({required AuthCubit authCubit, required MenuRepository men
         if (location.startsWith('/admin') && role != 'admin') {
           return role == 'staff' ? '/staff' : '/menu';
         }
-        if (location.startsWith('/staff') && role != 'staff' && role != 'admin') {
+        if (location.startsWith('/staff') &&
+            role != 'staff' &&
+            role != 'admin') {
           return '/menu';
         }
       }
@@ -88,26 +109,56 @@ GoRouter createRouter({required AuthCubit authCubit, required MenuRepository men
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
-      GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
-      GoRoute(path: '/staff-login', builder: (context, state) => const StaffLoginPage()),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterPage(),
+      ),
+      GoRoute(
+        path: '/staff-login',
+        builder: (context, state) => const StaffLoginPage(),
+      ),
       ShellRoute(
         builder: (context, state, child) => StudentShell(child: child),
         routes: [
-          GoRoute(path: '/menu', builder: (context, state) => const MenuPage(), routes: [
-            GoRoute(
-              path: 'dish/:id',
-              builder: (context, state) => DishDetailPage(dishId: state.pathParameters['id']!, menuRepository: menuRepository),
-            ),
-          ]),
+          GoRoute(
+            path: '/menu',
+            builder: (context, state) => const MenuPage(),
+            routes: [
+              GoRoute(
+                path: 'dish/:id',
+                builder: (context, state) => DishDetailPage(
+                  dishId: state.pathParameters['id']!,
+                  menuRepository: menuRepository,
+                ),
+              ),
+            ],
+          ),
           GoRoute(path: '/cart', builder: (context, state) => const CartPage()),
-          GoRoute(path: '/orders', builder: (context, state) => const OrdersPage(), routes: [
-            GoRoute(path: ':id', builder: (context, state) => OrderTrackingPage(orderId: state.pathParameters['id']!)),
-          ]),
+          GoRoute(
+            path: '/orders',
+            builder: (context, state) => const OrdersPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (context, state) =>
+                    OrderTrackingPage(orderId: state.pathParameters['id']!),
+              ),
+            ],
+          ),
         ],
       ),
-      GoRoute(path: '/slots', builder: (context, state) => const SlotSelectionPage()),
-      GoRoute(path: '/order-confirmation', builder: (context, state) => const OrderConfirmationPage()),
-      GoRoute(path: '/staff', builder: (context, state) => const StaffDashboardPage()),
+      GoRoute(
+        path: '/slots',
+        builder: (context, state) => const SlotSelectionPage(),
+      ),
+      GoRoute(
+        path: '/order-confirmation',
+        builder: (context, state) => const OrderConfirmationPage(),
+      ),
+      GoRoute(
+        path: '/staff',
+        builder: (context, state) => const StaffDashboardPage(),
+      ),
       GoRoute(path: '/admin', builder: (context, state) => const AdminPage()),
     ],
   );

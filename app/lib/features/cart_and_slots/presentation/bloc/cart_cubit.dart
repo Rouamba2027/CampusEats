@@ -17,7 +17,9 @@ class CartCubit extends Cubit<CartState> {
     final items = List<CartItem>.from(state.items);
     final index = items.indexWhere((i) => i.dish.id == dish.id);
     if (index >= 0) {
-      items[index] = items[index].copyWith(quantity: items[index].quantity + quantity);
+      items[index] = items[index].copyWith(
+        quantity: items[index].quantity + quantity,
+      );
     } else {
       items.add(CartItem(dish: dish, quantity: quantity));
     }
@@ -25,7 +27,11 @@ class CartCubit extends Cubit<CartState> {
   }
 
   void increment(String dishId) {
-    final items = state.items.map((i) => i.dish.id == dishId ? i.copyWith(quantity: i.quantity + 1) : i).toList();
+    final items = state.items
+        .map(
+          (i) => i.dish.id == dishId ? i.copyWith(quantity: i.quantity + 1) : i,
+        )
+        .toList();
     emit(state.copyWith(items: items));
   }
 
@@ -33,7 +39,8 @@ class CartCubit extends Cubit<CartState> {
     final items = <CartItem>[];
     for (final item in state.items) {
       if (item.dish.id == dishId) {
-        if (item.quantity > 1) items.add(item.copyWith(quantity: item.quantity - 1));
+        if (item.quantity > 1)
+          items.add(item.copyWith(quantity: item.quantity - 1));
       } else {
         items.add(item);
       }
@@ -42,7 +49,11 @@ class CartCubit extends Cubit<CartState> {
   }
 
   void remove(String dishId) {
-    emit(state.copyWith(items: state.items.where((i) => i.dish.id != dishId).toList()));
+    emit(
+      state.copyWith(
+        items: state.items.where((i) => i.dish.id != dishId).toList(),
+      ),
+    );
   }
 
   void clear() {
@@ -66,7 +77,12 @@ class CartCubit extends Cubit<CartState> {
         emit(state.copyWith(slots: slots, loadingSlots: false));
       }
     } catch (_) {
-      emit(state.copyWith(loadingSlots: false, error: 'Impossible de charger les créneaux.'));
+      emit(
+        state.copyWith(
+          loadingSlots: false,
+          error: 'Impossible de charger les créneaux.',
+        ),
+      );
     }
   }
 

@@ -9,7 +9,11 @@ class TokenStorage {
 
   const TokenStorage([this._storage = const FlutterSecureStorage()]);
 
-  Future<void> saveSession({required String token, required String role, required String userId}) async {
+  Future<void> saveSession({
+    required String token,
+    required String role,
+    required String userId,
+  }) async {
     await _storage.write(key: _tokenKey, value: token);
     await _storage.write(key: _roleKey, value: role);
     await _storage.write(key: _userIdKey, value: userId);

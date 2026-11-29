@@ -7,11 +7,20 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource remoteDataSource;
   final TokenStorage tokenStorage;
 
-  AuthRepositoryImpl({required this.remoteDataSource, required this.tokenStorage});
+  AuthRepositoryImpl({
+    required this.remoteDataSource,
+    required this.tokenStorage,
+  });
 
   @override
-  Future<User> loginStudent({required String email, required String password}) async {
-    final response = await remoteDataSource.loginStudent(email: email, password: password);
+  Future<User> loginStudent({
+    required String email,
+    required String password,
+  }) async {
+    final response = await remoteDataSource.loginStudent(
+      email: email,
+      password: password,
+    );
     await tokenStorage.saveSession(
       token: response.token,
       role: response.user.role.name,
@@ -40,8 +49,14 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<User> loginStaff({required String identifier, required String password}) async {
-    final response = await remoteDataSource.loginStaff(identifier: identifier, password: password);
+  Future<User> loginStaff({
+    required String identifier,
+    required String password,
+  }) async {
+    final response = await remoteDataSource.loginStaff(
+      identifier: identifier,
+      password: password,
+    );
     await tokenStorage.saveSession(
       token: response.token,
       role: response.user.role.name,

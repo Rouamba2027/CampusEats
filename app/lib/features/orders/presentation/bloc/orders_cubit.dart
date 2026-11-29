@@ -17,14 +17,34 @@ class OrdersCubit extends Cubit<OrdersState> {
     emit(state.copyWith(status: OrdersViewStatus.loading));
     try {
       final orders = await repository.getOrders();
-      emit(state.copyWith(status: orders.isEmpty ? OrdersViewStatus.empty : OrdersViewStatus.success, orders: orders));
+      emit(
+        state.copyWith(
+          status: orders.isEmpty
+              ? OrdersViewStatus.empty
+              : OrdersViewStatus.success,
+          orders: orders,
+        ),
+      );
     } catch (_) {
-      emit(state.copyWith(status: OrdersViewStatus.error, error: 'Impossible de charger les commandes.'));
+      emit(
+        state.copyWith(
+          status: OrdersViewStatus.error,
+          error: 'Impossible de charger les commandes.',
+        ),
+      );
     }
   }
 
-  Future<Order> placeOrder({required List<CartItem> items, required TimeSlot slot, required int totalFcfa}) async {
-    final order = await repository.placeOrder(items: items, slot: slot, totalFcfa: totalFcfa);
+  Future<Order> placeOrder({
+    required List<CartItem> items,
+    required TimeSlot slot,
+    required int totalFcfa,
+  }) async {
+    final order = await repository.placeOrder(
+      items: items,
+      slot: slot,
+      totalFcfa: totalFcfa,
+    );
     await loadOrders();
     return order;
   }

@@ -18,7 +18,10 @@ class AuthRemoteDataSource {
 
   Dio get _dio => dioClient.dio;
 
-  Future<AuthResponse> loginStudent({required String email, required String password}) async {
+  Future<AuthResponse> loginStudent({
+    required String email,
+    required String password,
+  }) async {
     try {
       final response = await _dio.post(
         '/auth/login',
@@ -50,7 +53,10 @@ class AuthRemoteDataSource {
     }
   }
 
-  Future<AuthResponse> loginStaff({required String identifier, required String password}) async {
+  Future<AuthResponse> loginStaff({
+    required String identifier,
+    required String password,
+  }) async {
     try {
       final response = await _dio.post(
         '/auth/login',

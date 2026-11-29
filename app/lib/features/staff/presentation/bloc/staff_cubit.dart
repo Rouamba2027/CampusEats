@@ -17,7 +17,12 @@ class StaffCubit extends Cubit<StaffState> {
       final orders = await ordersRepository.getOrders();
       emit(state.copyWith(status: StaffStatus.success, orders: orders));
     } catch (_) {
-      emit(state.copyWith(status: StaffStatus.error, error: 'Impossible de charger les commandes.'));
+      emit(
+        state.copyWith(
+          status: StaffStatus.error,
+          error: 'Impossible de charger les commandes.',
+        ),
+      );
     }
   }
 

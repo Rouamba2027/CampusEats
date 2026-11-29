@@ -31,7 +31,9 @@ class CartState extends Equatable {
     return CartState(
       items: items ?? this.items,
       slots: slots ?? this.slots,
-      selectedSlot: clearSelectedSlot ? null : (selectedSlot ?? this.selectedSlot),
+      selectedSlot: clearSelectedSlot
+          ? null
+          : (selectedSlot ?? this.selectedSlot),
       loadingSlots: loadingSlots ?? this.loadingSlots,
       error: clearError ? null : (error ?? this.error),
     );

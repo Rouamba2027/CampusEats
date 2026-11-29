@@ -7,20 +7,14 @@ void main() {
     test('fromJson parses backend order and maps status and slot', () {
       final json = {
         '_id': '6747567890abcdef12345678',
-        'student': {
-          'firstName': 'Amina',
-          'lastName': 'Diallo',
-        },
+        'student': {'firstName': 'Amina', 'lastName': 'Diallo'},
         'items': [
           {
-            'dish': {
-              '_id': 'dish_1',
-              'name': 'Poulet Yassa',
-            },
+            'dish': {'_id': 'dish_1', 'name': 'Poulet Yassa'},
             'name': 'Poulet Yassa',
             'unitPrice': 2500,
             'quantity': 2,
-          }
+          },
         ],
         'total': 5000,
         'timeSlot': {
@@ -45,25 +39,27 @@ void main() {
       expect(order.slot.label, '11h00-12h00');
     });
 
-    test('uses the slot date to determine if cancellation is still allowed',
-        () {
-      final order = OrderModel.fromJson(const {
-        '_id': '6747567890abcdef12345678',
-        'createdAt': '2020-01-01T10:00:00.000Z',
-        'timeSlot': {
-          '_id': 'slot_1',
-          'date': '2099-04-12T00:00:00.000Z',
-          'startTime': '11h00',
-          'endTime': '12h00',
-          'capacity': 30,
-          'reserved': 5,
-        },
-        'status': 'received',
-      });
+    test(
+      'uses the slot date to determine if cancellation is still allowed',
+      () {
+        final order = OrderModel.fromJson(const {
+          '_id': '6747567890abcdef12345678',
+          'createdAt': '2020-01-01T10:00:00.000Z',
+          'timeSlot': {
+            '_id': 'slot_1',
+            'date': '2099-04-12T00:00:00.000Z',
+            'startTime': '11h00',
+            'endTime': '12h00',
+            'capacity': 30,
+            'reserved': 5,
+          },
+          'status': 'received',
+        });
 
-      expect(order.slot.date, DateTime.parse('2099-04-12T00:00:00.000Z'));
-      expect(order.canCancel, isTrue);
-    });
+        expect(order.slot.date, DateTime.parse('2099-04-12T00:00:00.000Z'));
+        expect(order.canCancel, isTrue);
+      },
+    );
 
     test('does not allow cancellation when the slot date is unavailable', () {
       final order = OrderModel.fromJson(const {

@@ -7,7 +7,10 @@ abstract class AuthRepository {
     required String email,
     required String password,
   });
-  Future<User> loginStaff({required String identifier, required String password});
+  Future<User> loginStaff({
+    required String identifier,
+    required String password,
+  });
   Future<User?> getCurrentUser();
   Future<void> logout();
 }

@@ -19,11 +19,16 @@ void main() {
     imageUrl: '',
     day: 'Lundi',
   );
-  const slot =
-      TimeSlot(id: 'slot-1', label: '12h00-13h00', capacity: 30, reserved: 10);
+  const slot = TimeSlot(
+    id: 'slot-1',
+    label: '12h00-13h00',
+    capacity: 30,
+    reserved: 10,
+  );
 
-  testWidgets('shows the order error and keeps the cart when creation fails',
-      (tester) async {
+  testWidgets('shows the order error and keeps the cart when creation fails', (
+    tester,
+  ) async {
     final cartCubit = CartCubit()
       ..addDish(dish)
       ..selectSlot(slot);

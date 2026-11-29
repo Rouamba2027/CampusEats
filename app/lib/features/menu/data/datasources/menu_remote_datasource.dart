@@ -82,8 +82,9 @@ class MenuRemoteDataSource {
 
       return menus;
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ??
-          'Erreur lors du chargement des menus');
+      throw Exception(
+        e.response?.data?['message'] ?? 'Erreur lors du chargement des menus',
+      );
     }
   }
 
@@ -93,7 +94,8 @@ class MenuRemoteDataSource {
       return await _getDishById(id);
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur lors du chargement du plat');
+        e.response?.data?['message'] ?? 'Erreur lors du chargement du plat',
+      );
     }
   }
 
@@ -122,8 +124,10 @@ class MenuRemoteDataSource {
       }
       return await _getDishById(dishId);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ??
-          'Erreur lors de la mise à jour des favoris');
+      throw Exception(
+        e.response?.data?['message'] ??
+            'Erreur lors de la mise à jour des favoris',
+      );
     }
   }
 }

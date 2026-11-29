@@ -67,14 +67,17 @@ class AdminRemoteDataSource {
       return AdminStats.fromJson(data);
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur chargement statistiques');
+        e.response?.data?['message'] ?? 'Erreur chargement statistiques',
+      );
     }
   }
 
   Future<List<AdminMenu>> getMenus() async {
     try {
-      final response =
-          await _dio.get('/menus', queryParameters: {'all': 'true'});
+      final response = await _dio.get(
+        '/menus',
+        queryParameters: {'all': 'true'},
+      );
       final list = response.data['data'] as List<dynamic>;
 
       return list.map((item) {
@@ -108,7 +111,8 @@ class AdminRemoteDataSource {
       }).toList();
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur chargement menus');
+        e.response?.data?['message'] ?? 'Erreur chargement menus',
+      );
     }
   }
 
@@ -117,7 +121,8 @@ class AdminRemoteDataSource {
       await _dio.patch('/menus/$menuId/publish');
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur publication menu');
+        e.response?.data?['message'] ?? 'Erreur publication menu',
+      );
     }
   }
 
@@ -147,7 +152,8 @@ class AdminRemoteDataSource {
       }).toList();
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur chargement créneaux');
+        e.response?.data?['message'] ?? 'Erreur chargement créneaux',
+      );
     }
   }
 
@@ -183,7 +189,8 @@ class AdminRemoteDataSource {
       );
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur création créneau');
+        e.response?.data?['message'] ?? 'Erreur création créneau',
+      );
     }
   }
 
@@ -192,7 +199,8 @@ class AdminRemoteDataSource {
       await _dio.patch('/timeSlots/$slotId/close');
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur fermeture créneau');
+        e.response?.data?['message'] ?? 'Erreur fermeture créneau',
+      );
     }
   }
 
@@ -205,7 +213,8 @@ class AdminRemoteDataSource {
           .toList();
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur chargement personnel');
+        e.response?.data?['message'] ?? 'Erreur chargement personnel',
+      );
     }
   }
 
@@ -231,7 +240,8 @@ class AdminRemoteDataSource {
       return UserModel.fromJson(data);
     } on DioException catch (e) {
       throw Exception(
-          e.response?.data?['message'] ?? 'Erreur ajout membre personnel');
+        e.response?.data?['message'] ?? 'Erreur ajout membre personnel',
+      );
     }
   }
 }

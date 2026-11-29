@@ -5,7 +5,14 @@ import 'package:campuseats/features/cart_and_slots/presentation/bloc/cart_cubit.
 import 'package:campuseats/features/menu/domain/entities/dish.dart';
 
 void main() {
-  const dish = Dish(id: 'd1', name: 'Poulet Yassa', description: 'desc', priceFcfa: 2500, imageUrl: '', day: 'Lundi');
+  const dish = Dish(
+    id: 'd1',
+    name: 'Poulet Yassa',
+    description: 'desc',
+    priceFcfa: 2500,
+    imageUrl: '',
+    day: 'Lundi',
+  );
 
   group('CartCubit', () {
     blocTest<CartCubit, CartState>(
