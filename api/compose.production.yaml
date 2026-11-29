@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Set MONGO_ROOT_USERNAME in production.env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in production.env}
+      MONGO_INITDB_DATABASE: ${MONGO_APP_DATABASE:-campuseats}
+      MONGO_APP_DATABASE: ${MONGO_APP_DATABASE:-campuseats}
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME:?Set MONGO_APP_USERNAME in production.env}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD in production.env}
+    ports:
+      - "127.0.0.1:27020:27017"
+    volumes:
+      - campuseats-production-data:/data/db
+      - ./docker/mongo-create-app-user.js:/docker-entrypoint-initdb.d/10-create-app-user.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  campuseats-production-data:
+    name: campuseats-production-mongo-data
