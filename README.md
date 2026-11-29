@@ -127,7 +127,6 @@ CampusEats/
 │   │   ├── middlewares/      # authentification, rôles, limitation de débit, erreurs
 │   │   ├── test-support/     # outils partagés par les tests
 │   │   └── seed.js           # données de démonstration
-│   ├── test/integration/     # tests d'intégration (vraie base MongoDB)
 │   ├── compose.yaml          # MongoDB de développement (Docker)
 │   ├── compose.production.yaml
 │   └── .env.example
@@ -136,9 +135,8 @@ CampusEats/
 │   ├── lib/features/         # auth, menu, cart_and_slots, orders, staff, notifications
 │   └── test/
 ├── docs/
-│   ├── postman/              # collection et environnement Postman (sans secret)
 │   ├── responsabilites/      # fiches de responsabilités
-│   └── screenshots/          # captures d'écran
+│   └── screenshots/          # captures d'écran,rapport, powerpoint,design,maquettes
 ├── .github/workflows/ci.yml  # pipeline d'intégration continue
 └── README.md
 ```
