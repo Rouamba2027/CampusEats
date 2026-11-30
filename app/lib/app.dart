@@ -8,6 +8,7 @@ import 'features/cart_and_slots/presentation/bloc/cart_cubit.dart';
 import 'features/menu/domain/repositories/menu_repository.dart';
 import 'features/menu/presentation/bloc/menu_cubit.dart';
 import 'features/orders/presentation/bloc/orders_cubit.dart';
+import 'features/staff/presentation/bloc/admin_cubit.dart';
 import 'features/staff/presentation/bloc/staff_cubit.dart';
 
 class CampusEatsApp extends StatelessWidget {
@@ -16,6 +17,7 @@ class CampusEatsApp extends StatelessWidget {
   final CartCubit cartCubit;
   final OrdersCubit ordersCubit;
   final StaffCubit staffCubit;
+  final AdminCubit adminCubit;
   final MenuRepository menuRepository;
 
   const CampusEatsApp({
@@ -25,6 +27,7 @@ class CampusEatsApp extends StatelessWidget {
     required this.cartCubit,
     required this.ordersCubit,
     required this.staffCubit,
+    required this.adminCubit,
     required this.menuRepository,
   });
 
@@ -38,6 +41,7 @@ class CampusEatsApp extends StatelessWidget {
         BlocProvider.value(value: cartCubit),
         BlocProvider.value(value: ordersCubit),
         BlocProvider.value(value: staffCubit),
+        BlocProvider.value(value: adminCubit),
       ],
       child: MaterialApp.router(
         title: 'CampusEats',

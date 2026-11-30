@@ -1,33 +1,33 @@
 import '../../../../core/storage/token_storage.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
-import '../datasources/auth_mock_datasource.dart';
+import '../datasources/auth_remote_datasource.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  final AuthMockDataSource dataSource;
+  final AuthRemoteDataSource remoteDataSource;
   final TokenStorage tokenStorage;
 
-  AuthRepositoryImpl({required this.dataSource, required this.tokenStorage});
+  AuthRepositoryImpl({required this.remoteDataSource, required this.tokenStorage});
 
   @override
   Future<User> loginStudent({required String email, required String password}) async {
-    final user = await dataSource.loginStudent(email: email, password: password);
-    await _persistUser(user);
-    return user;
+    final response = await remoteDataSource.loginStudent(email: email, password: password);
+    await _persistUser(response.user, response.token);
+    return response.user;
   }
 
   @override
   Future<User> registerStudent({required String fullName, required String email, required String password}) async {
-    final user = await dataSource.registerStudent(fullName: fullName, email: email, password: password);
-    await _persistUser(user);
-    return user;
+    final response = await remoteDataSource.registerStudent(fullName: fullName, email: email, password: password);
+    await _persistUser(response.user, response.token);
+    return response.user;
   }
 
   @override
   Future<User> loginStaff({required String identifier, required String password}) async {
-    final user = await dataSource.loginStaff(identifier: identifier, password: password);
-    await _persistUser(user);
-    return user;
+    final response = await remoteDataSource.loginStaff(identifier: identifier, password: password);
+    await _persistUser(response.user, response.token);
+    return response.user;
   }
 
   @override
@@ -35,28 +35,27 @@ class AuthRepositoryImpl implements AuthRepository {
     final token = await tokenStorage.getToken();
     if (token == null || token.isEmpty) return null;
 
-    final user = await dataSource.getCurrentUser();
-    if (user != null) return user;
+    try {
+      final user = await remoteDataSource.getCurrentUser();
+      if (user != null) return user;
+    } catch (_) {}
 
     final storedUser = await _restoreFromStorage();
     if (storedUser == null) {
       await tokenStorage.clear();
       return null;
     }
-
-    dataSource.restoreSession(storedUser);
     return storedUser;
   }
 
   @override
   Future<void> logout() async {
-    await dataSource.logout();
     await tokenStorage.clear();
   }
 
-  Future<void> _persistUser(User user) {
+  Future<void> _persistUser(User user, String token) {
     return tokenStorage.saveSession(
-      token: 'mock-token-${user.id}',
+      token: token,
       role: user.role.name,
       userId: user.id,
       fullName: user.fullName,

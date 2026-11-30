@@ -7,10 +7,10 @@ class DioClient {
   final Dio dio;
   final TokenStorage tokenStorage;
 
-  DioClient({required this.tokenStorage})
+  DioClient({required this.tokenStorage, String? baseUrl})
       : dio = Dio(
           BaseOptions(
-            baseUrl: AppConfig.apiBaseUrl,
+            baseUrl: baseUrl ?? AppConfig.apiBaseUrl,
             connectTimeout: const Duration(seconds: 15),
             receiveTimeout: const Duration(seconds: 15),
             headers: {'Content-Type': 'application/json'},
@@ -24,6 +24,12 @@ class DioClient {
             options.headers['Authorization'] = 'Bearer $token';
           }
           handler.next(options);
+        },
+        onError: (DioException error, handler) async {
+          if (error.response?.statusCode == 401) {
+            await tokenStorage.clear();
+          }
+          handler.next(error);
         },
       ),
     );

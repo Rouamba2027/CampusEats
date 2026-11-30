@@ -1,38 +1,44 @@
-import mongoose from 'mongoose';
-import { ApiError } from '../utils/ApiError.js';
-import { env } from '../config/env.js';
-
-export function notFound(req, res, next) {
-  next(new ApiError(404, `Route introuvable: ${req.method} ${req.originalUrl}`));
+export function notFound(req, res){
+    res.status(404).json({
+        success:false,
+        message: `Route introuvable ${req.method} ${req.originalUrl}`
+    });
 }
 
-export function errorHandler(err, req, res, next) {
-  let statusCode = err instanceof ApiError ? err.statusCode : 500;
-  let message = err.message || 'Erreur interne du serveur';
-  let details = err instanceof ApiError ? err.details : undefined;
+export function errorHandler(err, req, res, next){
+    if (err.statusCode && err.statusCode < 500) {
+        console.warn(`[${req.method} ${req.originalUrl}] ${err.statusCode} - ${err.message}`);
+    } else {
+        console.error(`[${req.method} ${req.originalUrl}] 500 Internal Error:`, err);
+    }
 
-  if (err instanceof mongoose.Error.ValidationError) {
-    statusCode = 400;
-    message = 'Données invalides';
-    details = Object.values(err.errors).map((e) => e.message);
-  }
+    if(err.code === 11000){
+        return res.status(409).json({
+            success: false,
+            message: "Cette valeur existe déjà."
+        });
+    }
+    if (err.name === 'CastError') {
+        return res.status(400).json({
+            success: false,
+            message: "Identifiant ou paramètre de requête invalide."
+        });
+    }
+    if (err.name === 'ValidationError') {
+        const messages = Object.values(err.errors || {}).map(e => e.message).join(', ');
+        return res.status(400).json({
+            success: false,
+            message: messages || "Erreur de validation des données."
+        });
+    }
 
-  if (err instanceof mongoose.Error.CastError) {
-    statusCode = 400;
-    message = 'Identifiant invalide';
-  }
+    const statusCode = err.statusCode || 500;
+    const message = statusCode === 500 && process.env.NODE_ENV === 'production'
+        ? "Erreur interne du serveur."
+        : (err.message || "Erreur interne du serveur.");
 
-  if (err.code === 11000) {
-    statusCode = 409;
-    message = 'Ressource déjà existante';
-    details = err.keyValue;
-  }
-
-  if (env.nodeEnv !== 'production' && statusCode === 500) {
-    console.error(err);
-  }
-
-  const payload = { success: false, message };
-  if (details !== undefined) payload.details = details;
-  res.status(statusCode).json(payload);
-}
+    res.status(statusCode).json({
+        success: false,
+        message
+    });
+};
