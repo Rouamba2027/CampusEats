@@ -17,6 +17,7 @@ class OrderConfirmationPage extends StatefulWidget {
 
 class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
   Order? _order;
+  String? _errorMessage;
   bool _creating = true;
 
   @override
@@ -31,16 +32,30 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
     final cart = cartCubit.state;
     final slot = cart.selectedSlot;
     if (slot == null || cart.items.isEmpty) {
-      setState(() => _creating = false);
+      setState(() {
+        _errorMessage =
+            'Le panier est vide ou aucun créneau n\'a été sélectionné.';
+        _creating = false;
+      });
       return;
     }
-    final order = await ordersCubit.placeOrder(items: cart.items, slot: slot, totalFcfa: cart.total);
-    cartCubit.clear();
-    if (!mounted) return;
-    setState(() {
-      _order = order;
-      _creating = false;
-    });
+
+    try {
+      final order = await ordersCubit.placeOrder(
+          items: cart.items, slot: slot, totalFcfa: cart.total);
+      cartCubit.clear();
+      if (!mounted) return;
+      setState(() {
+        _order = order;
+        _creating = false;
+      });
+    } on Exception catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = error.toString().replaceFirst('Exception: ', '');
+        _creating = false;
+      });
+    }
   }
 
   @override
@@ -58,9 +73,14 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                       children: [
                         const Icon(Icons.error_outline, size: 56, color: AppColors.error),
                         const SizedBox(height: 12),
-                        const Text('Impossible de créer la commande.'),
+                        Text(
+                          _errorMessage ?? 'Impossible de créer la commande.',
+                          textAlign: TextAlign.center,
+                        ),
                         const SizedBox(height: 16),
-                        ElevatedButton(onPressed: () => context.go('/menu'), child: const Text('Retour au menu')),
+                        ElevatedButton(
+                            onPressed: () => context.go('/cart'),
+                            child: const Text('Retour au panier')),
                       ],
                     ),
                   ),
