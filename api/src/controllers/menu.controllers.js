@@ -12,8 +12,7 @@ export async function create(req,res ,next){
 
 export async function list(req, res, next){
     try{
-        const showAll = req.query.all === "true";
-        const menus = await service.listMenus(req.query.from, req.query.to, showAll);
+        const menus = await service.listPublishedMenus(req.query.from, req.query.to);
         res.json({success: true, data: menus})
     }
     catch(error){
