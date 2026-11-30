@@ -17,15 +17,15 @@ const allowedOrigins = rawClientUrl
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
+const isProd = process.env.NODE_ENV === "production";
+const allowWildcard = allowedOrigins.includes("*") && !isProd;
+
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || rawClientUrl === "*" || allowedOrigins.includes("*")) {
-        return callback(null, true);
-      }
-      if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+      if (!origin) return callback(null, true);
+      if (allowWildcard) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
       return callback(null, false);
     },
   })

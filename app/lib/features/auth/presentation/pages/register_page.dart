@@ -119,8 +119,9 @@ class _RegisterPageState extends State<RegisterPage> {
                             if (v == null || v.trim().isEmpty) {
                               return 'Adresse e-mail requise';
                             }
-                            if (!v.contains('@'))
+                            if (!v.contains('@')) {
                               return 'Adresse e-mail invalide';
+                            }
                             return null;
                           },
                         ),
@@ -139,9 +140,12 @@ class _RegisterPageState extends State<RegisterPage> {
                             ),
                           ),
                           validator: (v) {
-                            if (v == null || v.isEmpty)
+                            if (v == null || v.isEmpty) {
                               return 'Mot de passe requis';
-                            if (v.length < 6) return '6 caractères minimum';
+                            }
+                            if (v.length < 6) {
+                              return '6 caractères minimum';
+                            }
                             return null;
                           },
                         ),

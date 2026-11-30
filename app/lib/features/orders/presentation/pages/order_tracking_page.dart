@@ -22,8 +22,9 @@ class OrderTrackingPage extends StatelessWidget {
                 .cast<Order?>()
                 .firstOrNull;
             if (order == null) {
-              if (state.status == OrdersViewStatus.loading)
+              if (state.status == OrdersViewStatus.loading) {
                 return const LoadingView();
+              }
               return const ErrorView(message: 'Commande introuvable.');
             }
             final steps = [

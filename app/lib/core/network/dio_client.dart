@@ -72,6 +72,7 @@ class DioClient {
     if (refreshToken == null || refreshToken.isEmpty) return null;
     try {
       final refreshDio = Dio(BaseOptions(baseUrl: dio.options.baseUrl));
+      refreshDio.httpClientAdapter = dio.httpClientAdapter;
       final response = await refreshDio.post(
         '/auth/refresh',
         data: {'refreshToken': refreshToken},

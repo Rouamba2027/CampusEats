@@ -106,6 +106,33 @@ class StudentShell extends StatelessWidget {
   }
 }
 
+String? resolveAppRedirect({
+  required AuthStatus status,
+  required String? role,
+  required String location,
+}) {
+  final loggedIn = status == AuthStatus.authenticated;
+  final publicRoutes =
+      ['/', '/login', '/register', '/staff-login'].contains(location);
+
+  if (!loggedIn && !publicRoutes) return '/login';
+  if (loggedIn) {
+    if (publicRoutes) {
+      if (role == 'staff') return '/staff';
+      if (role == 'admin') return '/admin';
+      return '/accueil';
+    }
+
+    if (location.startsWith('/admin') && role != 'admin') {
+      return role == 'staff' ? '/staff' : '/accueil';
+    }
+    if (location.startsWith('/staff') && role != 'staff' && role != 'admin') {
+      return '/accueil';
+    }
+  }
+  return null;
+}
+
 GoRouter createRouter({
   required AuthCubit authCubit,
   required MenuRepository menuRepository,
@@ -114,37 +141,11 @@ GoRouter createRouter({
   return GoRouter(
     initialLocation: '/',
     refreshListenable: GoRouterRefresh(authCubit),
-    redirect: (context, state) {
-      final auth = authCubit.state;
-      final loggedIn = auth.status == AuthStatus.authenticated;
-      final location = state.matchedLocation;
-      final publicRoutes = [
-        '/',
-        '/login',
-        '/register',
-        '/staff-login',
-      ].contains(location);
-
-      if (!loggedIn && !publicRoutes) return '/login';
-      if (loggedIn) {
-        final role = auth.user?.role.name;
-        if (publicRoutes) {
-          if (role == 'staff') return '/staff';
-          if (role == 'admin') return '/admin';
-          return '/accueil';
-        }
-
-        if (location.startsWith('/admin') && role != 'admin') {
-          return role == 'staff' ? '/staff' : '/accueil';
-        }
-        if (location.startsWith('/staff') &&
-            role != 'staff' &&
-            role != 'admin') {
-          return '/accueil';
-        }
-      }
-      return null;
-    },
+    redirect: (context, state) => resolveAppRedirect(
+      status: authCubit.state.status,
+      role: authCubit.state.user?.role.name,
+      location: state.matchedLocation,
+    ),
     routes: [
       GoRoute(path: '/', builder: (context, state) => const LandingPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),

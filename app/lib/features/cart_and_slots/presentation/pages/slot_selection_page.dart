@@ -67,8 +67,9 @@ class SlotSelectionPage extends StatelessWidget {
   }
 
   Widget _body(BuildContext context, CartState state) {
-    if (state.loadingSlots)
+    if (state.loadingSlots) {
       return const LoadingView(message: 'Chargement des créneaux...');
+    }
     if (state.slots.isEmpty) {
       return ErrorView(
           message: 'Aucun créneau disponible.',
