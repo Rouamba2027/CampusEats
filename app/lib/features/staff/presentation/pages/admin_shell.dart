@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/theme/app_theme.dart';
+
+class AdminShell extends StatelessWidget {
+  final Widget child;
+  const AdminShell({super.key, required this.child});
+
+  static final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  static Widget menuButton() {
+    return IconButton(
+      icon: const Icon(Icons.menu),
+      onPressed: () => scaffoldKey.currentState?.openDrawer(),
+    );
+  }
+
+  static const _items = <_NavItem>[
+    _NavItem(label: 'Tableau de bord', icon: Icons.dashboard_outlined, route: '/admin'),
+    _NavItem(label: 'Menus', icon: Icons.restaurant_menu_outlined, route: '/admin/menus'),
+    _NavItem(label: 'Créneaux', icon: Icons.schedule_outlined, route: '/admin/slots'),
+    _NavItem(label: 'Utilisateurs', icon: Icons.people_outline, route: '/admin/users'),
+    _NavItem(label: 'Statistiques', icon: Icons.bar_chart_outlined, route: '/admin/stats'),
+    _NavItem(label: 'Commandes', icon: Icons.receipt_long_outlined, route: '/admin/orders'),
+    _NavItem(label: 'Paramètres', icon: Icons.settings_outlined, route: '/admin/settings'),
+    _NavItem(label: 'Journal', icon: Icons.history_outlined, route: '/admin/journal'),
+  ];
+
+  int _indexFromLocation(String location) {
+    for (var i = _items.length - 1; i >= 0; i--) {
+      final route = _items[i].route;
+      if (route == '/admin') {
+        if (location == '/admin') return i;
+      } else if (location.startsWith(route)) {
+        return i;
+      }
+    }
+    return 0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final location = GoRouterState.of(context).uri.toString();
+    final selected = _indexFromLocation(location);
+    return Scaffold(
+      key: scaffoldKey,
+      body: child,
+      drawer: Drawer(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                child: Text(
+                  'CampusEats Admin',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.primaryDark,
+                      ),
+                ),
+              ),
+              const Divider(height: 1),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  itemCount: _items.length,
+                  itemBuilder: (context, index) {
+                    final item = _items[index];
+                    final isSelected = index == selected;
+                    return ListTile(
+                      leading: Icon(
+                        item.icon,
+                        color: isSelected ? AppColors.primaryDark : AppColors.textSecondary,
+                      ),
+                      title: Text(
+                        item.label,
+                        style: TextStyle(
+                          fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                          color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                        ),
+                      ),
+                      selected: isSelected,
+                      selectedTileColor: AppColors.primarySoft,
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.go(item.route);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem {
+  final String label;
+  final IconData icon;
+  final String route;
+  const _NavItem({required this.label, required this.icon, required this.route});
+}

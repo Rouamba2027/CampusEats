@@ -72,14 +72,6 @@ jobs:
       - name: Installer les dépendances Flutter
         run: flutter pub get
 
-      - name: Formater et pousser automatiquement
-        run: |
-          dart format .
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@://github.com"
-          git add .
-          git diff --staged --quiet || (git commit -m "Style: formatage automatique Dart" && git push)
-
       - name: Vérifier le formatage Dart
         run: dart format --output=none --set-exit-if-changed .
 

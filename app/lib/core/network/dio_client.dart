@@ -6,6 +6,7 @@ import '../storage/token_storage.dart';
 class DioClient {
   final Dio dio;
   final TokenStorage tokenStorage;
+  void Function()? onUnauthenticated;
 
   DioClient({required this.tokenStorage, String? baseUrl})
       : dio = Dio(
@@ -26,8 +27,13 @@ class DioClient {
           handler.next(options);
         },
         onError: (DioException error, handler) async {
-          if (error.response?.statusCode == 401) {
+          final statusCode = error.response?.statusCode;
+          final path = error.requestOptions.path;
+          final isAuthEndpoint = path.contains('/auth/login') ||
+              path.contains('/auth/register');
+          if (statusCode == 401 && !isAuthEndpoint) {
             await tokenStorage.clear();
+            onUnauthenticated?.call();
           }
           handler.next(error);
         },

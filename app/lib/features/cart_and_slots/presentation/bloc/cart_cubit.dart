@@ -39,8 +39,9 @@ class CartCubit extends Cubit<CartState> {
     final items = <CartItem>[];
     for (final item in state.items) {
       if (item.dish.id == dishId) {
-        if (item.quantity > 1)
+        if (item.quantity > 1) {
           items.add(item.copyWith(quantity: item.quantity - 1));
+        }
       } else {
         items.add(item);
       }

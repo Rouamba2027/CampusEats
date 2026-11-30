@@ -103,6 +103,30 @@ export async function loginUser(identifierOrEmail, plainPassword){
     return {user: publicUser(user), token};
 }
 
+export async function saveUserFcmToken(userId, fcmToken) {
+    if (typeof fcmToken !== 'string' || !fcmToken.trim()) {
+        const error = new Error("Token FCM invalide.");
+        error.statusCode = 400;
+        throw error;
+    }
+    await User.updateOne(
+        {_id: userId},
+        {$addToSet: {fcmTokens: fcmToken.trim()}}
+    );
+}
+
+export async function removeUserFcmToken(userId, fcmToken) {
+    if (typeof fcmToken !== 'string' || !fcmToken.trim()) {
+        const error = new Error("Token FCM invalide.");
+        error.statusCode = 400;
+        throw error;
+    }
+    await User.updateOne(
+        {_id: userId},
+        {$pull: {fcmTokens: fcmToken.trim()}}
+    );
+}
+
 export function publicUser(user){
     return {
         id: user._id.toString(),

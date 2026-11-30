@@ -15,5 +15,5 @@ class AppConfig {
 
   static const String currency = 'FCFA';
   static const int orderCancellationDeadlineMinutes = 60;
-  static const String orderNumberPrefix = 'CE2025';
+  static const String orderNumberPrefix = 'CE';
 }

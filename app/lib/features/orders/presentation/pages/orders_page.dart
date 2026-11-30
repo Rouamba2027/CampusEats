@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/utils/date_formatter.dart';
 import '../../../../core/widgets/app_state_widgets.dart';
 import '../../domain/entities/order.dart';
 import '../bloc/orders_cubit.dart';
@@ -14,92 +14,116 @@ class OrdersPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes commandes')),
-      body: BlocBuilder<OrdersCubit, OrdersState>(
-        builder: (context, state) {
-          if (state.status == OrdersViewStatus.loading ||
-              state.status == OrdersViewStatus.initial) {
-            return const LoadingView(message: 'Chargement des commandes...');
-          }
-          if (state.status == OrdersViewStatus.error) {
-            return ErrorView(
-              message: state.error ?? 'Erreur',
-              onRetry: () => context.read<OrdersCubit>().loadOrders(),
-            );
-          }
-          if (state.status == OrdersViewStatus.empty) {
-            return const EmptyView(
-              icon: Icons.receipt_long_outlined,
-              title: 'Aucune commande',
-              subtitle: 'Vos commandes apparaîtront ici.',
-            );
-          }
-          final orders = state.filteredOrders;
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Wrap(
-                  spacing: 8,
-                  children: ['Tous', 'Cette semaine', 'Ce mois'].map((f) {
-                    return ChoiceChip(
-                      label: Text(f),
-                      selected: state.filter == f,
-                      onSelected: (_) =>
-                          context.read<OrdersCubit>().setFilter(f),
-                    );
-                  }).toList(),
+      body: SafeArea(
+        child: BlocBuilder<OrdersCubit, OrdersState>(
+          builder: (context, state) {
+            if (state.status == OrdersViewStatus.loading || state.status == OrdersViewStatus.initial) {
+              return const LoadingView(message: 'Chargement des commandes...');
+            }
+            if (state.status == OrdersViewStatus.error) {
+              return ErrorView(message: state.error ?? 'Erreur', onRetry: () => context.read<OrdersCubit>().loadOrders());
+            }
+            final active = state.orders.where((o) => o.status == OrderStatus.received || o.status == OrderStatus.preparing || o.status == OrderStatus.ready).toList();
+            final done = state.orders.where((o) => o.status == OrderStatus.pickedUp || o.status == OrderStatus.cancelled).toList();
+            return ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Text('Mes commandes', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+                const SizedBox(height: 16),
+                const Text('En cours', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 10),
+                if (active.isEmpty)
+                  const Text('Aucune commande en cours.', style: TextStyle(color: AppColors.textSecondary))
+                else
+                  ...active.map((o) => Padding(padding: const EdgeInsets.only(bottom: 12), child: _OrderCard(order: o))),
+                const SizedBox(height: 8),
+                const Text('Terminées', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 10),
+                if (done.isEmpty)
+                  const Text('Aucune commande terminée.', style: TextStyle(color: AppColors.textSecondary))
+                else
+                  ...done.take(3).map((o) => Padding(padding: const EdgeInsets.only(bottom: 12), child: _OrderCard(order: o, compact: true))),
+                TextButton(
+                  onPressed: () => context.go('/history'),
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+                  child: const Text('Voir tout l\'historique'),
                 ),
-              ),
-              Expanded(
-                child: orders.isEmpty
-                    ? const EmptyView(
-                        icon: Icons.filter_list_off,
-                        title: 'Aucune commande pour ce filtre',
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                        itemCount: orders.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) {
-                          final order = orders[index];
-                          return Card(
-                            child: ListTile(
-                              onTap: () => context.push('/orders/${order.id}'),
-                              title: Text(order.number),
-                              subtitle: Text(
-                                '${DateFormatter.dayMonthTime(order.createdAt)} • ${order.slot.label}\n${order.items.map((i) => i.dish.name).join(', ')}',
-                              ),
-                              isThreeLine: true,
-                              trailing: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    CurrencyFormatter.formatFcfa(
-                                      order.totalFcfa,
-                                    ),
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    order.status.label,
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _OrderCard extends StatelessWidget {
+  final Order order;
+  final bool compact;
+  const _OrderCard({required this.order, this.compact = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => context.push('/orders/${order.id}'),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text('#${order.number}', style: const TextStyle(fontWeight: FontWeight.w800))),
+                _StatusBadge(status: order.status),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              compact ? '${_formatDate(order.createdAt)} · ${CurrencyFormatter.formatFcfa(order.totalFcfa)}' : order.items.map((i) => '${i.quantity} × ${i.dish.name}').join(' · '),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (!compact) ...[
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  Expanded(child: Text('Retrait ${order.slot.label}', style: const TextStyle(color: AppColors.textSecondary, fontSize: 13))),
+                  Text(CurrencyFormatter.formatFcfa(order.totalFcfa), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                ],
               ),
             ],
-          );
-        },
+          ],
+        ),
       ),
+    );
+  }
+
+  String _formatDate(DateTime d) {
+    const months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    return '${d.day} ${months[d.month - 1]}';
+  }
+}
+
+class _StatusBadge extends StatelessWidget {
+  final OrderStatus status;
+  const _StatusBadge({required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    Color bg = AppColors.primarySoft; Color fg = AppColors.primaryDark;
+    if (status == OrderStatus.pickedUp) { bg = AppColors.successSoft; fg = AppColors.success; }
+    if (status == OrderStatus.cancelled) { bg = AppColors.errorSoft; fg = AppColors.error; }
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
+      child: Text(status.label, style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 12)),
     );
   }
 }

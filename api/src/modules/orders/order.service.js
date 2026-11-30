@@ -2,7 +2,8 @@ import mongoose from "mongoose"
 import Order from "../../models/order.models.js";
 import TimeSlot from "../../models/timeSlot.models.js";
 import Dish from "../../models/dish.models.js";
-import { errorHandler } from "../../middlewares/errorHandler.js";
+import User from "../../models/user.models.js";
+import { sendOrderReadyNotification } from "../notifications/push.service.js";
 import { getCancellationDeadline } from "./cancellation-policy.js";
 
 export async function createOrder(studentId, input){
@@ -126,7 +127,11 @@ export async function updateOrderStatus(orderId, status){
 
     order.status = status;
     await order.save();
-    return Order.findById(order._id).populate("student", "firstName lastName phone email").populate("timeSlot");
+    const updated = await Order.findById(order._id).populate("student", "firstName lastName phone email").populate("timeSlot");
+    if (status === "ready" && updated) {
+        void sendOrderReadyNotification(updated);
+    }
+    return updated;
 }
 
 export async function cancelStudentOrder(studentId, orderId){

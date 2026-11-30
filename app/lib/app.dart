@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/bloc/auth_cubit.dart';
+import 'features/cart_and_slots/data/datasources/time_slot_remote_datasource.dart';
 import 'features/cart_and_slots/presentation/bloc/cart_cubit.dart';
 import 'features/menu/domain/repositories/menu_repository.dart';
 import 'features/menu/presentation/bloc/menu_cubit.dart';
@@ -19,6 +20,7 @@ class CampusEatsApp extends StatelessWidget {
   final StaffCubit staffCubit;
   final AdminCubit adminCubit;
   final MenuRepository menuRepository;
+  final TimeSlotRemoteDataSource timeSlotRemoteDataSource;
 
   const CampusEatsApp({
     super.key,
@@ -29,6 +31,7 @@ class CampusEatsApp extends StatelessWidget {
     required this.staffCubit,
     required this.adminCubit,
     required this.menuRepository,
+    required this.timeSlotRemoteDataSource,
   });
 
   @override
@@ -36,6 +39,7 @@ class CampusEatsApp extends StatelessWidget {
     final router = createRouter(
       authCubit: authCubit,
       menuRepository: menuRepository,
+      timeSlotRemoteDataSource: timeSlotRemoteDataSource,
     );
     return MultiBlocProvider(
       providers: [

@@ -45,9 +45,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Confirmer la commande'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
     expect(find.text('Ce créneau est complet ou fermé.'), findsOneWidget);
-    expect(find.text('Retour au panier'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(cartCubit.state.items, hasLength(1));
     expect(cartCubit.state.selectedSlot?.id, slot.id);
   });

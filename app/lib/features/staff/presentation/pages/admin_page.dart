@@ -422,7 +422,7 @@ class _AdminPageState extends State<AdminPage> {
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
-                    initialValue: role,
+                    value: role,
                     decoration: const InputDecoration(labelText: 'Rôle'),
                     items: const [
                       DropdownMenuItem(

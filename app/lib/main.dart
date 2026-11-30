@@ -48,6 +48,7 @@ Future<void> main() async {
   final adminRemoteDataSource = AdminRemoteDataSource(dioClient: dioClient);
 
   final authCubit = AuthCubit(authRepository);
+  dioClient.onUnauthenticated = authCubit.sessionExpired;
   await authCubit.checkSession();
 
   final menuCubit = MenuCubit(menuRepository);
@@ -69,7 +70,19 @@ Future<void> main() async {
   }
 
   final notificationService = NotificationService();
+  notificationService.configure(dio: dioClient.dio);
   await notificationService.initialize();
+  authCubit.onBeforeLogout = notificationService.unregisterToken;
+  if (authCubit.state.status == AuthStatus.authenticated) {
+    await notificationService.syncTokenWithBackend();
+  }
+  authCubit.stream.listen((state) async {
+    if (state.status == AuthStatus.authenticated) {
+      await notificationService.syncTokenWithBackend();
+    } else if (state.status == AuthStatus.unauthenticated) {
+      await notificationService.unregisterToken();
+    }
+  });
 
   runApp(
     CampusEatsApp(
@@ -80,6 +93,7 @@ Future<void> main() async {
       staffCubit: staffCubit,
       adminCubit: adminCubit,
       menuRepository: menuRepository,
+      timeSlotRemoteDataSource: timeSlotRemoteDataSource,
     ),
   );
 }

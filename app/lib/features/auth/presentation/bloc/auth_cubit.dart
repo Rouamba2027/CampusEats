@@ -9,6 +9,7 @@ part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository repository;
+  Future<void> Function()? onBeforeLogout;
 
   AuthCubit(this.repository) : super(const AuthState());
 
@@ -93,7 +94,17 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> logout() async {
+    if (onBeforeLogout != null) {
+      try {
+        await onBeforeLogout!.call();
+      } catch (_) {}
+    }
     await repository.logout();
+    emit(const AuthState(status: AuthStatus.unauthenticated));
+  }
+
+  void sessionExpired() {
+    if (state.status == AuthStatus.unauthenticated) return;
     emit(const AuthState(status: AuthStatus.unauthenticated));
   }
 }

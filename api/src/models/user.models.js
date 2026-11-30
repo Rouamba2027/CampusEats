@@ -45,6 +45,10 @@ const userSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "Dish"
     }],
+    fcmTokens: [{
+        type: String,
+        trim: true
+    }],
     is_active: {
         type:Boolean,
         default: true
