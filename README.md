@@ -346,7 +346,6 @@ Tests : modèles (utilisateur, plat, commande), formateur de monnaie, `CartCubit
 2. *App Flutter* : `dart format` (vérification), `flutter analyze`, `flutter test`.
 
 Statut : [![CI](https://github.com/Rouamba2027/CampusEats/actions/workflows/ci.yml/badge.svg)](https://github.com/Rouamba2027/CampusEats/actions/workflows/ci.yml)
-
 ## 12. Sécurité
 
 - **Mots de passe :** hachés avec bcrypt (coût 12), jamais renvoyés par l'API ni stockés en clair.
