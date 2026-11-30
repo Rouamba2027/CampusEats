@@ -24,4 +24,14 @@ app/android/app/release
 .env.*
 !.env.example
 *.log
+# Android (dans app/)
+app/android/build/
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+*.keystore
+*.jks
+
+# Node (dans api/)
 node_modules/
+api/dist/
