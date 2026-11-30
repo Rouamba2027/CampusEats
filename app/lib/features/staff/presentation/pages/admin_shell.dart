@@ -21,41 +21,50 @@ class AdminShell extends StatelessWidget {
 
   static const _items = <_NavItem>[
     _NavItem(
-        label: 'Tableau de bord',
-        icon: Icons.dashboard_outlined,
-        route: '/admin'),
+      label: 'Tableau de bord',
+      icon: Icons.dashboard_outlined,
+      route: '/admin',
+    ),
     _NavItem(
-        label: 'Publication des menus',
-        icon: Icons.restaurant_menu_outlined,
-        route: '/admin/menus'),
+      label: 'Publication des menus',
+      icon: Icons.restaurant_menu_outlined,
+      route: '/admin/menus',
+    ),
     _NavItem(
-        label: 'Gestion des plats',
-        icon: Icons.restaurant_outlined,
-        route: '/admin/dishes'),
+      label: 'Gestion des plats',
+      icon: Icons.restaurant_outlined,
+      route: '/admin/dishes',
+    ),
     _NavItem(
-        label: 'Créneaux',
-        icon: Icons.schedule_outlined,
-        route: '/admin/slots'),
+      label: 'Créneaux',
+      icon: Icons.schedule_outlined,
+      route: '/admin/slots',
+    ),
     _NavItem(
-        label: 'Utilisateurs',
-        icon: Icons.people_outline,
-        route: '/admin/users'),
+      label: 'Utilisateurs',
+      icon: Icons.people_outline,
+      route: '/admin/users',
+    ),
     _NavItem(
-        label: 'Statistiques',
-        icon: Icons.bar_chart_outlined,
-        route: '/admin/stats'),
+      label: 'Statistiques',
+      icon: Icons.bar_chart_outlined,
+      route: '/admin/stats',
+    ),
     _NavItem(
-        label: 'Commandes',
-        icon: Icons.receipt_long_outlined,
-        route: '/admin/orders'),
+      label: 'Commandes',
+      icon: Icons.receipt_long_outlined,
+      route: '/admin/orders',
+    ),
     _NavItem(
-        label: 'Paramètres',
-        icon: Icons.settings_outlined,
-        route: '/admin/settings'),
+      label: 'Paramètres',
+      icon: Icons.settings_outlined,
+      route: '/admin/settings',
+    ),
     _NavItem(
-        label: 'Journal',
-        icon: Icons.history_outlined,
-        route: '/admin/journal'),
+      label: 'Journal',
+      icon: Icons.history_outlined,
+      route: '/admin/journal',
+    ),
   ];
 
   int _indexFromLocation(String location) {
@@ -76,7 +85,59 @@ class AdminShell extends StatelessWidget {
     final selected = _indexFromLocation(location);
     return Scaffold(
       key: scaffoldKey,
-      body: child,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth < 800) return child;
+          return Row(
+            children: [
+              NavigationRail(
+                selectedIndex: _bottomIndex(location),
+                labelType: NavigationRailLabelType.all,
+                onDestinationSelected: (index) => context.go(
+                  const [
+                    '/admin',
+                    '/admin/menus',
+                    '/admin/slots',
+                    '/admin/users',
+                    '/admin/stats',
+                  ][index],
+                ),
+                destinations: const [
+                  NavigationRailDestination(
+                    icon: Icon(Icons.dashboard_outlined),
+                    label: Text('Tableau'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.restaurant_menu_outlined),
+                    label: Text('Menu'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.schedule_outlined),
+                    label: Text('Créneaux'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.people_outline),
+                    label: Text('Utilisateurs'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.bar_chart_outlined),
+                    label: Text('Stats'),
+                  ),
+                ],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1200),
+                    child: child,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
       drawer: Drawer(
         child: SafeArea(
           child: Column(
@@ -87,9 +148,9 @@ class AdminShell extends StatelessWidget {
                 child: Text(
                   'CampusEats Admin',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primaryDark,
-                      ),
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primaryDark,
+                  ),
                 ),
               ),
               const Divider(height: 1),
@@ -110,8 +171,9 @@ class AdminShell extends StatelessWidget {
                       title: Text(
                         item.label,
                         style: TextStyle(
-                          fontWeight:
-                              isSelected ? FontWeight.w800 : FontWeight.w600,
+                          fontWeight: isSelected
+                              ? FontWeight.w800
+                              : FontWeight.w600,
                           color: isSelected
                               ? AppColors.primaryDark
                               : AppColors.textPrimary,
@@ -143,46 +205,48 @@ class AdminShell extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _bottomIndex(location),
-        onDestinationSelected: (index) {
-          const routes = [
-            '/admin',
-            '/admin/menus',
-            '/admin/slots',
-            '/admin/users',
-            '/admin/stats',
-          ];
-          context.go(routes[index]);
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard),
-            label: 'Tableau',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.restaurant_menu_outlined),
-            selectedIcon: Icon(Icons.restaurant_menu),
-            label: 'Menu',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.schedule_outlined),
-            selectedIcon: Icon(Icons.schedule),
-            label: 'Créneaux',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline),
-            selectedIcon: Icon(Icons.people),
-            label: 'Utilisateurs',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(Icons.bar_chart),
-            label: 'Stats',
-          ),
-        ],
-      ),
+      bottomNavigationBar: MediaQuery.sizeOf(context).width < 800
+          ? NavigationBar(
+              selectedIndex: _bottomIndex(location),
+              onDestinationSelected: (index) {
+                const routes = [
+                  '/admin',
+                  '/admin/menus',
+                  '/admin/slots',
+                  '/admin/users',
+                  '/admin/stats',
+                ];
+                context.go(routes[index]);
+              },
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.dashboard_outlined),
+                  selectedIcon: Icon(Icons.dashboard),
+                  label: 'Tableau',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.restaurant_menu_outlined),
+                  selectedIcon: Icon(Icons.restaurant_menu),
+                  label: 'Menu',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.schedule_outlined),
+                  selectedIcon: Icon(Icons.schedule),
+                  label: 'Créneaux',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.people_outline),
+                  selectedIcon: Icon(Icons.people),
+                  label: 'Utilisateurs',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.bar_chart_outlined),
+                  selectedIcon: Icon(Icons.bar_chart),
+                  label: 'Stats',
+                ),
+              ],
+            )
+          : null,
     );
   }
 
@@ -199,6 +263,9 @@ class _NavItem {
   final String label;
   final IconData icon;
   final String route;
-  const _NavItem(
-      {required this.label, required this.icon, required this.route});
+  const _NavItem({
+    required this.label,
+    required this.icon,
+    required this.route,
+  });
 }

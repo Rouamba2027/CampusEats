@@ -54,56 +54,110 @@ class StudentShell extends StatelessWidget {
     final location = GoRouterState.of(context).uri.toString();
     final index = _indexFromLocation(location);
     return Scaffold(
-      body: child,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: index,
-        onDestinationSelected: (i) {
-          switch (i) {
-            case 0:
-              context.go('/accueil');
-              break;
-            case 1:
-              context.go('/menu');
-              break;
-            case 2:
-              context.go('/orders');
-              break;
-            case 3:
-              context.go('/history');
-              break;
-            case 4:
-              context.go('/profile');
-              break;
-          }
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth < 800) return child;
+          return Row(
+            children: [
+              NavigationRail(
+                selectedIndex: index,
+                labelType: NavigationRailLabelType.all,
+                onDestinationSelected: (i) => context.go(
+                  const [
+                    '/accueil',
+                    '/menu',
+                    '/orders',
+                    '/history',
+                    '/profile',
+                  ][i],
+                ),
+                destinations: const [
+                  NavigationRailDestination(
+                    icon: Icon(Icons.home_outlined),
+                    label: Text('Accueil'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.restaurant_menu_outlined),
+                    label: Text('Menu'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.shopping_bag_outlined),
+                    label: Text('Commandes'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.history_outlined),
+                    label: Text('Historique'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.person_outline),
+                    label: Text('Profil'),
+                  ),
+                ],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1200),
+                    child: child,
+                  ),
+                ),
+              ),
+            ],
+          );
         },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Accueil',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.restaurant_menu_outlined),
-            selectedIcon: Icon(Icons.restaurant_menu),
-            label: 'Menu',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.shopping_bag_outlined),
-            selectedIcon: Icon(Icons.shopping_bag),
-            label: 'Commandes',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history),
-            label: 'Historique',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profil',
-          ),
-        ],
       ),
+      bottomNavigationBar: MediaQuery.sizeOf(context).width < 800
+          ? NavigationBar(
+              selectedIndex: index,
+              onDestinationSelected: (i) {
+                switch (i) {
+                  case 0:
+                    context.go('/accueil');
+                    break;
+                  case 1:
+                    context.go('/menu');
+                    break;
+                  case 2:
+                    context.go('/orders');
+                    break;
+                  case 3:
+                    context.go('/history');
+                    break;
+                  case 4:
+                    context.go('/profile');
+                    break;
+                }
+              },
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.home_outlined),
+                  selectedIcon: Icon(Icons.home),
+                  label: 'Accueil',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.restaurant_menu_outlined),
+                  selectedIcon: Icon(Icons.restaurant_menu),
+                  label: 'Menu',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.shopping_bag_outlined),
+                  selectedIcon: Icon(Icons.shopping_bag),
+                  label: 'Commandes',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.history_outlined),
+                  selectedIcon: Icon(Icons.history),
+                  label: 'Historique',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.person_outline),
+                  selectedIcon: Icon(Icons.person),
+                  label: 'Profil',
+                ),
+              ],
+            )
+          : null,
     );
   }
 }
@@ -114,8 +168,12 @@ String? resolveAppRedirect({
   required String location,
 }) {
   final loggedIn = status == AuthStatus.authenticated;
-  final publicRoutes =
-      ['/', '/login', '/register', '/staff-login'].contains(location);
+  final publicRoutes = [
+    '/',
+    '/login',
+    '/register',
+    '/staff-login',
+  ].contains(location);
 
   if (!loggedIn && !publicRoutes) return '/login';
   if (loggedIn) {
@@ -152,15 +210,20 @@ GoRouter createRouter({
       GoRoute(path: '/', builder: (context, state) => const LandingPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
       GoRoute(
-          path: '/register', builder: (context, state) => const RegisterPage()),
+        path: '/register',
+        builder: (context, state) => const RegisterPage(),
+      ),
       GoRoute(
-          path: '/staff-login',
-          builder: (context, state) => const StaffLoginPage()),
+        path: '/staff-login',
+        builder: (context, state) => const StaffLoginPage(),
+      ),
       ShellRoute(
         builder: (context, state, child) => StudentShell(child: child),
         routes: [
           GoRoute(
-              path: '/accueil', builder: (context, state) => const HomePage()),
+            path: '/accueil',
+            builder: (context, state) => const HomePage(),
+          ),
           GoRoute(
             path: '/menu',
             builder: (context, state) => const MenuPage(),
@@ -186,24 +249,28 @@ GoRouter createRouter({
             ],
           ),
           GoRoute(
-              path: '/history',
-              builder: (context, state) => const HistoryPage()),
+            path: '/history',
+            builder: (context, state) => const HistoryPage(),
+          ),
           GoRoute(
-              path: '/profile',
-              builder: (context, state) => const ProfilePage()),
+            path: '/profile',
+            builder: (context, state) => const ProfilePage(),
+          ),
         ],
       ),
       GoRoute(path: '/cart', builder: (context, state) => const CartPage()),
       GoRoute(
-          path: '/slots',
-          builder: (context, state) => const SlotSelectionPage()),
+        path: '/slots',
+        builder: (context, state) => const SlotSelectionPage(),
+      ),
       GoRoute(
         path: '/order-confirmation',
         builder: (context, state) => const OrderConfirmationPage(),
       ),
       GoRoute(
-          path: '/notifications',
-          builder: (context, state) => const NotificationsPage()),
+        path: '/notifications',
+        builder: (context, state) => const NotificationsPage(),
+      ),
       ShellRoute(
         builder: (context, state, child) => StaffShell(child: child),
         routes: [
