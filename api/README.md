@@ -1,116 +1,48 @@
-# CampusEats API
+# Backend CampusEats
 
-API REST Node.js/Express/Mongoose pour CampusEats.
+## Développement local
 
-## Démarrage
+Le MongoDB de développement est isolé des autres projets et n'écoute que sur
+`127.0.0.1:27019`. Les données restent dans le volume Docker
+`campuseats-dev-mongo-data`.
 
 ```bash
-cp .env.example .env
-npm install
+docker compose up -d
 npm run dev
 ```
 
-Le serveur démarre sur `http://localhost:3000` par défaut. `npm run dev` utilise `node --watch src/server.js`.
+Le backend charge `api/.env` même s'il est lancé depuis la racine du dépôt.
+Le fichier `.env` doit contenir l'URI de développement de `.env.example` dans
+`MONGO_URI` (l'ancien nom `MONGODB_URI` reste accepté).
+Pour initialiser une base de démonstration, lancer `npm run seed` une seule
+fois sur cette base vide. **Cette commande efface les collections existantes
+avant de les recréer.**
 
-## Variables d'environnement
+## Préparer MongoDB pour la production
 
-Voir `.env.example`.
+Cette configuration est prévue pour un backend Node lancé sur le même serveur
+que Docker. MongoDB n'est publié que sur l'interface locale `127.0.0.1:27020`;
+le compte utilisé par l'API a seulement le rôle `readWrite` sur la base
+CampusEats. Le compte root sert uniquement à l'initialisation.
 
-| Variable | Description | Défaut |
-|---|---|---|
-| `PORT` | Port HTTP | `3000` |
-| `NODE_ENV` | Environnement | `development` |
-| `MONGODB_URI` | URI MongoDB | `mongodb://localhost:27017/campuseats` |
-| `JWT_SECRET` | Secret JWT | `change-me-in-production` |
-| `JWT_EXPIRES_IN` | Durée du token | `7d` |
-| `CORS_ORIGIN` | Origine CORS | `*` |
+1. Copier `production.env.example` vers `.env.production`.
+2. Remplacer les valeurs d'exemple par des secrets forts. Pour les mots de
+   passe Mongo, des valeurs hexadécimales générées avec `openssl rand -hex 32`
+   évitent les caractères à encoder dans l'URI.
+3. Créer la base et ses comptes :
 
-## Format des réponses
+   ```bash
+   docker compose --env-file .env.production -f compose.production.yaml up -d
+   ```
 
-Succès :
+4. Lancer l'API avec cet environnement :
 
-```json
-{
-  "success": true,
-  "message": "Description",
-  "data": {}
-}
-```
+   ```bash
+   DOTENV_CONFIG_PATH=.env.production npm start
+   ```
 
-Erreur :
-
-```json
-{
-  "success": false,
-  "message": "Description de l'erreur",
-  "details": "Optionnel"
-}
-```
-
-## Statuts HTTP
-
-| Statut | Usage |
-|---|---|
-| `200` | Requête réussie |
-| `201` | Ressource créée |
-| `400` | Données invalides / identifiant invalide |
-| `401` | Token manquant, invalide ou expiré |
-| `403` | Rôle insuffisant |
-| `404` | Ressource ou route introuvable |
-| `409` | Conflit (email existant, créneau complet, annulation impossible) |
-| `500` | Erreur interne |
-
-## Authentification
-
-Les routes protégées attendent :
-
-```http
-Authorization: Bearer <token>
-```
-
-## Endpoints
-
-### Santé
-- `GET /api/health` — état de l'API.
-
-### Auth
-- `POST /api/auth/register` — inscription étudiant.
-  - Body: `{ "fullName", "email", "password", "confirmPassword" }`
-- `POST /api/auth/login` — connexion étudiant.
-  - Body: `{ "email", "password" }`
-- `POST /api/auth/staff/login` — connexion staff/admin.
-  - Body: `{ "identifier", "password" }`
-- `GET /api/auth/me` — utilisateur courant (protégé).
-
-### Menu
-- `GET /api/menu/week` — menu de la semaine (Lun-Ven).
-- `GET /api/menu/day/:day` — menu du jour (`Lundi`...`Vendredi`).
-- `GET /api/menu/:id` — détail d'un plat.
-- `POST /api/menu` — créer un plat (admin).
-- `PATCH /api/menu/:id` — modifier un plat (admin).
-- `DELETE /api/menu/:id` — supprimer un plat (admin).
-
-Body plat: `{ "name", "description", "priceFcfa", "imageUrl", "day", "isAvailable" }`
-
-### Créneaux
-- `GET /api/slots` — liste des créneaux actifs. Query optionnelle: `?date=YYYY-MM-DD`.
-- `POST /api/slots` — créer un créneau (admin).
-- `PATCH /api/slots/:id` — modifier un créneau (admin/staff).
-
-Body créneau: `{ "label", "capacity", "date", "isActive" }`
-
-### Commandes
-- `POST /api/orders` — créer une commande (étudiant/admin).
-  - Body: `{ "slotId", "items": [{ "dishId", "quantity" }] }`
-- `GET /api/orders/me` — mes commandes (protégé).
-- `GET /api/orders` — toutes les commandes (staff/admin). Query: `?status=&slot=`.
-- `GET /api/orders/:id` — détail commande (propriétaire ou staff/admin).
-- `PATCH /api/orders/:id/cancel` — annuler une commande (propriétaire ou staff/admin). Refusée à moins d'1 h du créneau ou si statut déjà `ready/picked_up/cancelled`.
-- `PATCH /api/orders/:id/status` — changer le statut (staff/admin).
-  - Body: `{ "status": "received|preparing|ready|picked_up|cancelled" }`
-
-## Rôles
-
-- `student` : menu, créneaux, création/consultation/annulation de ses commandes.
-- `staff` : consultation commandes, mise à jour statut/créneaux.
-- `admin` : droits staff + gestion menu/créneaux.
+L'initialisation des comptes ne s'exécute que si le volume de production est
+vide. Changer les valeurs dans `.env.production` ne modifie pas les comptes
+déjà créés. Le volume persistant n'est pas une sauvegarde : prévoir des
+sauvegardes hors serveur et tester leur restauration avant toute mise en
+production. Ne jamais lancer `npm run seed` sur la base de production.

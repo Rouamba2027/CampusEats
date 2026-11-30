@@ -1,19 +1,19 @@
 import '../../domain/entities/dish.dart';
 import '../../domain/entities/menu.dart';
 import '../../domain/repositories/menu_repository.dart';
-import '../datasources/menu_mock_datasource.dart';
+import '../datasources/menu_remote_datasource.dart';
 
 class MenuRepositoryImpl implements MenuRepository {
-  final MenuMockDataSource dataSource;
+  final MenuRemoteDataSource remoteDataSource;
 
-  MenuRepositoryImpl(this.dataSource);
-
-  @override
-  Future<List<Menu>> getWeeklyMenu() => dataSource.getWeeklyMenu();
+  MenuRepositoryImpl(this.remoteDataSource);
 
   @override
-  Future<Dish> getDishById(String id) => dataSource.getDishById(id);
+  Future<List<Menu>> getWeeklyMenu() => remoteDataSource.getWeeklyMenu();
 
   @override
-  Future<Dish> toggleFavorite(String dishId) => dataSource.toggleFavorite(dishId);
+  Future<Dish> getDishById(String id) => remoteDataSource.getDishById(id);
+
+  @override
+  Future<Dish> toggleFavorite(String dishId) => remoteDataSource.toggleFavorite(dishId);
 }

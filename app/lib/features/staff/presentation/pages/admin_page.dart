@@ -4,8 +4,21 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../auth/presentation/bloc/auth_cubit.dart';
 
-class AdminPage extends StatelessWidget {
+import '../bloc/admin_cubit.dart';
+
+class AdminPage extends StatefulWidget {
   const AdminPage({super.key});
+
+  @override
+  State<AdminPage> createState() => _AdminPageState();
+}
+
+class _AdminPageState extends State<AdminPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<AdminCubit>().loadAll();
+  }
 
   @override
   Widget build(BuildContext context) {
