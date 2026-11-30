@@ -44,7 +44,7 @@ Les fiches de responsabilités détaillées de chaque membre sont dans `docs/res
 | Ressource | Adresse |
 |---|---|
 | Dépôt GitHub | https://github.com/Rouamba2027/CampusEats |
-| API déployée (HTTPS) | ⚠️ _URL à ajouter_ |
+| API déployée (HTTPS) | https://campuseats-rt8k.onrender.com/ |
 | Documentation de l'API | Section 9 de ce fichier + collection Postman : `docs/postman/` |
 | Application Android (APK) — release `v1.0.0` | ⚠️ _lien de la release GitHub à ajouter_ |
 | Vidéo de démonstration (3 min max) | ⚠️ _lien à ajouter_ |
