@@ -171,9 +171,10 @@ npm run seed                # une seule fois : crée les comptes et données de 
 npm run dev                 # API sur http://localhost:3000
 ```
 
-Vérifier que l'API répond : `GET http://localhost:3000/health` → `200`.
+l'API répond : `GET http://localhost:3000/health` → `200`.
 
-> ⚠️ `npm run seed` **efface** les utilisateurs, plats, menus et créneaux existants avant de les recréer. Ne jamais le lancer sur une base contenant des données à conserver.
+>' success: true,
+        message: "campusEats API operationnell' 
 
 Scripts disponibles dans `api/package.json` : `npm run dev`, `npm start` (serveur), `npm run seed`, `npm test` et `npm run test:integration`.
 
