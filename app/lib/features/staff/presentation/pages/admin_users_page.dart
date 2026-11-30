@@ -7,8 +7,15 @@ import '../../../../core/widgets/app_state_widgets.dart';
 import '../bloc/admin_cubit.dart';
 import 'admin_shell.dart';
 
-class AdminUsersPage extends StatelessWidget {
+class AdminUsersPage extends StatefulWidget {
   const AdminUsersPage({super.key});
+
+  @override
+  State<AdminUsersPage> createState() => _AdminUsersPageState();
+}
+
+class _AdminUsersPageState extends State<AdminUsersPage> {
+  int _filter = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +45,35 @@ class AdminUsersPage extends StatelessWidget {
                 title: 'Aucun utilisateur',
                 subtitle: 'Le personnel/admin apparaîtra ici.');
           }
-          return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
-            itemCount: state.staff.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final user = state.staff[index];
+          final users = state.staff.where((user) {
+            if (_filter == 1) return user.role.name == 'student';
+            if (_filter == 2) return user.role.name != 'student';
+            return true;
+          }).toList();
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < 3; i++) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      ChoiceChip(
+                        label: Text(['Tous', 'Étudiants', 'Personnel'][i]),
+                        selected: _filter == i,
+                        onSelected: (_) => setState(() => _filter = i),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 90),
+                  itemCount: users.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+              final user = users[index];
               final isAdmin = user.role.name == 'admin';
               return InkWell(
                 onTap: () => context.push('/admin/users/${user.id}'),
@@ -90,9 +120,13 @@ class AdminUsersPage extends StatelessWidget {
                                 ? AppColors.warningSoft
                                 : AppColors.primarySoft,
                             borderRadius: BorderRadius.circular(99)),
-                        child: Text(isAdmin ? 'Admin' : 'Personnel',
+                        child: Text(user.role.name == 'student'
+                            ? (user.isActive ? 'Étudiant' : 'À valider')
+                            : (isAdmin ? 'Admin' : 'Personnel'),
                             style: TextStyle(
-                                color: isAdmin
+                                color: !user.isActive
+                                    ? AppColors.warning
+                                    : isAdmin
                                     ? AppColors.warning
                                     : AppColors.primaryDark,
                                 fontWeight: FontWeight.w700,
@@ -102,7 +136,10 @@ class AdminUsersPage extends StatelessWidget {
                   ),
                 ),
               );
-            },
+                  },
+                ),
+              ),
+            ],
           );
         },
       ),
@@ -161,7 +198,7 @@ class AdminUsersPage extends StatelessWidget {
                           : null),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
-                    value: role,
+                    initialValue: role,
                     decoration: const InputDecoration(labelText: 'Rôle'),
                     items: const [
                       DropdownMenuItem(

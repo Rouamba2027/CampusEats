@@ -18,15 +18,17 @@ class OrderModel extends Order {
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     final id = (json['_id'] ?? json['id'] ?? '').toString();
-    final number = json['number'] as String? ??
+    final number =
+        json['number'] as String? ??
         (id.length >= 4
             ? '#${AppConfig.orderNumberPrefix}-${id.substring(id.length - 4).toUpperCase()}'
             : '#${AppConfig.orderNumberPrefix}-001');
 
     final createdAtStr = json['createdAt'] as String?;
-    final createdAt = createdAtStr != null
-        ? DateTime.tryParse(createdAtStr) ?? DateTime.now()
-        : DateTime.now();
+    final createdAt =
+        createdAtStr != null
+            ? DateTime.tryParse(createdAtStr) ?? DateTime.now()
+            : DateTime.now();
 
     final statusStr = json['status'] as String? ?? 'received';
     final status = switch (statusStr) {
@@ -49,9 +51,10 @@ class OrderModel extends Order {
         label: label,
         capacity: (rawSlot['capacity'] as num?)?.toInt() ?? 30,
         reserved: (rawSlot['reserved'] as num?)?.toInt() ?? 0,
-        date: rawSlotDate == null
-            ? null
-            : DateTime.tryParse(rawSlotDate.toString()),
+        date:
+            rawSlotDate == null
+                ? null
+                : DateTime.tryParse(rawSlotDate.toString()),
         startTime: start,
       );
     } else {
@@ -64,42 +67,46 @@ class OrderModel extends Order {
     }
 
     final rawItems = json['items'] as List<dynamic>? ?? [];
-    final items = rawItems.map((it) {
-      final itemMap = it as Map<String, dynamic>;
-      final rawDish = itemMap['dish'];
-      String dishId = '';
-      String dishName = itemMap['name'] as String? ?? 'Plat';
-      String imageUrl = '';
-      String desc = '';
+    final items =
+        rawItems.map((it) {
+          final itemMap = it as Map<String, dynamic>;
+          final rawDish = itemMap['dish'];
+          String dishId = '';
+          String dishName = itemMap['name'] as String? ?? 'Plat';
+          String imageUrl = '';
+          String desc = '';
 
-      if (rawDish is Map<String, dynamic>) {
-        dishId = (rawDish['_id'] ?? rawDish['id'] ?? '').toString();
-        dishName = rawDish['name'] as String? ?? dishName;
-        imageUrl = rawDish['imageUrl'] as String? ?? '';
-        desc = rawDish['description'] as String? ?? '';
-      } else if (rawDish != null) {
-        dishId = rawDish.toString();
-      }
+          if (rawDish is Map<String, dynamic>) {
+            dishId = (rawDish['_id'] ?? rawDish['id'] ?? '').toString();
+            dishName = rawDish['name'] as String? ?? dishName;
+            imageUrl = AppConfig.resolveImageUrl(
+              rawDish['imageUrl'] as String? ?? '',
+            );
+            desc = rawDish['description'] as String? ?? '';
+          } else if (rawDish != null) {
+            dishId = rawDish.toString();
+          }
 
-      final unitPrice = (itemMap['unitPrice'] as num?)?.toInt() ?? 0;
-      final quantity = (itemMap['quantity'] as num?)?.toInt() ?? 1;
+          final unitPrice = (itemMap['unitPrice'] as num?)?.toInt() ?? 0;
+          final quantity = (itemMap['quantity'] as num?)?.toInt() ?? 1;
 
-      final dish = Dish(
-        id: dishId,
-        name: dishName,
-        description: desc,
-        priceFcfa: unitPrice,
-        imageUrl: imageUrl,
-        day: '',
-      );
+          final dish = Dish(
+            id: dishId,
+            name: dishName,
+            description: desc,
+            priceFcfa: unitPrice,
+            imageUrl: imageUrl,
+            day: '',
+          );
 
-      return CartItem(dish: dish, quantity: quantity);
-    }).toList();
+          return CartItem(dish: dish, quantity: quantity);
+        }).toList();
 
     final rawTotal = json['total'] ?? json['totalFcfa'] ?? 0;
-    final totalFcfa = (rawTotal is num)
-        ? rawTotal.toInt()
-        : int.tryParse(rawTotal.toString()) ?? 0;
+    final totalFcfa =
+        (rawTotal is num)
+            ? rawTotal.toInt()
+            : int.tryParse(rawTotal.toString()) ?? 0;
 
     String customerName = 'Étudiant';
     final rawStudent = json['student'];

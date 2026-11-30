@@ -18,6 +18,44 @@ Pour initialiser une base de démonstration, lancer `npm run seed` une seule
 fois sur cette base vide. **Cette commande efface les collections existantes
 avant de les recréer.**
 
+## Déployer l'API sur Render
+
+Le fichier `render.yaml` à la racine du dépôt configure le service web Render
+(répertoire `api`, installation avec `npm ci`, démarrage avec `npm start` et
+contrôle de santé sur `/health`).
+
+1. Pousse le dépôt vers GitHub ou GitLab, puis dans Render choisis **New →
+   Blueprint** et connecte ce dépôt. Render lira `render.yaml` à la racine.
+2. Renseigne `MONGO_URI` avec l'URI MongoDB Atlas complète. Garde le nom de base
+   prévu dans l'URI et ne colle jamais cette valeur dans le dépôt.
+3. Renseigne `CLIENT_URL` avec l'origine exacte du site web Flutter si tu
+   déploies Flutter Web (par exemple `https://mon-site.example`). Pour
+   l'application Android/iOS native, les appels n'envoient pas d'en-tête
+   `Origin`, donc cette variable ne bloque pas les appels natifs.
+4. Dans Atlas, ouvre **Network Access** et autorise les plages IP sortantes du
+   service Render : dans le service, **Connect → Outbound** affiche les plages
+   associées à sa région. Ajoute-les à l'accès réseau Atlas. Évite `0.0.0.0/0`
+   en production.
+5. Après le déploiement, vérifie `https://<service>.onrender.com/health` ; la
+   réponse doit indiquer que l'API est opérationnelle.
+6. Configure l'application Flutter avec l'URL Render complète terminée par
+   `/api`, puis reconstruis-la. Exemple Android :
+
+   ```bash
+   flutter build apk --dart-define=API_BASE_URL=https://<service>.onrender.com/api
+   ```
+
+Render ne lit pas `api/.env` : les variables de production se configurent dans
+le tableau de bord Render. Le secret JWT est généré par le Blueprint. Les
+notifications push nécessitent aussi `FIREBASE_SERVICE_ACCOUNT_JSON` si elles
+doivent fonctionner en production.
+
+Les images téléversées sont actuellement stockées sur le disque local de
+l'API. Le système de fichiers Render est éphémère : sans stockage persistant,
+les images peuvent disparaître lors d'un redémarrage ou d'un nouveau
+déploiement. Pour les conserver, ajoute un disque persistant Render et règle
+`UPLOADS_DIR` sur son chemin de montage (par exemple `/var/data/uploads`).
+
 ## Préparer MongoDB pour la production
 
 Cette configuration est prévue pour un backend Node lancé sur le même serveur

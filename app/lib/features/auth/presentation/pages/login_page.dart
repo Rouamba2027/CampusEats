@@ -65,39 +65,38 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         Row(
                           children: [
-                            const Icon(Icons.restaurant_menu,
-                                color: AppColors.primaryDark, size: 28),
+                            const Icon(
+                              Icons.restaurant_menu,
+                              color: AppColors.primaryDark,
+                              size: 28,
+                            ),
                             const SizedBox(width: 8),
                             Text(
                               'CampusEats',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
-                                  ?.copyWith(
-                                    color: AppColors.primaryDark,
-                                    fontWeight: FontWeight.w800,
-                                  ),
+                              style: Theme.of(
+                                context,
+                              ).textTheme.titleLarge?.copyWith(
+                                color: AppColors.primaryDark,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 28),
                         Text(
                           'Heureux de vous\nretrouver.',
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w800,
-                                height: 1.15,
-                                letterSpacing: -0.5,
-                              ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.headlineMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            height: 1.15,
+                            letterSpacing: -0.5,
+                          ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           'Connectez-vous pour commander.',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
+                          style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(color: AppColors.textSecondary),
                         ),
                         const SizedBox(height: 28),
@@ -130,22 +129,27 @@ class _LoginPageState extends State<LoginPage> {
                                     ? Icons.visibility_outlined
                                     : Icons.visibility_off_outlined,
                               ),
-                              onPressed: () =>
-                                  setState(() => _obscure = !_obscure),
+                              onPressed:
+                                  () => setState(() => _obscure = !_obscure),
                             ),
                           ),
-                          validator: (v) => (v == null || v.isEmpty)
-                              ? 'Mot de passe requis'
-                              : null,
+                          validator:
+                              (v) =>
+                                  (v == null || v.isEmpty)
+                                      ? 'Mot de passe requis'
+                                      : null,
                         ),
                         const SizedBox(height: 16),
                         DropdownButtonFormField<String>(
-                          value: _role,
-                          decoration:
-                              const InputDecoration(labelText: 'Je suis'),
+                          initialValue: _role,
+                          decoration: const InputDecoration(
+                            labelText: 'Je suis',
+                          ),
                           items: const [
                             DropdownMenuItem(
-                                value: 'Étudiant', child: Text('Étudiant')),
+                              value: 'Étudiant',
+                              child: Text('Étudiant'),
+                            ),
                             DropdownMenuItem(
                               value: 'Personnel de la cantine',
                               child: Text('Personnel de la cantine'),
@@ -155,23 +159,26 @@ class _LoginPageState extends State<LoginPage> {
                               child: Text('Administrateur'),
                             ),
                           ],
-                          onChanged: loading
-                              ? null
-                              : (v) => setState(() => _role = v ?? 'Étudiant'),
+                          onChanged:
+                              loading
+                                  ? null
+                                  : (v) =>
+                                      setState(() => _role = v ?? 'Étudiant'),
                         ),
                         const SizedBox(height: 24),
                         ElevatedButton(
                           onPressed: loading ? null : _submit,
-                          child: loading
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Text('Se connecter'),
+                          child:
+                              loading
+                                  ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                  : const Text('Se connecter'),
                         ),
                         const SizedBox(height: 14),
                         TextButton(
@@ -190,21 +197,21 @@ class _LoginPageState extends State<LoginPage> {
                           children: [
                             Text(
                               'Accès démo :',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
+                              style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(color: AppColors.textSecondary),
                             ),
                             TextButton(
-                              onPressed: loading
-                                  ? null
-                                  : () => context.go('/staff-login'),
+                              onPressed:
+                                  loading
+                                      ? null
+                                      : () => context.go('/staff-login'),
                               child: const Text('Personnel'),
                             ),
                             TextButton(
-                              onPressed: loading
-                                  ? null
-                                  : () => context.go('/staff-login'),
+                              onPressed:
+                                  loading
+                                      ? null
+                                      : () => context.go('/staff-login'),
                               child: const Text('Administrateur'),
                             ),
                           ],

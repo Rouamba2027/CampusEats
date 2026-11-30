@@ -13,6 +13,13 @@ class AppConfig {
     return 'http://localhost:3000/api';
   }
 
+  static String resolveImageUrl(String imageUrl) {
+    if (imageUrl.isEmpty) return imageUrl;
+    final uri = Uri.tryParse(imageUrl);
+    if (uri == null || uri.hasScheme) return imageUrl;
+    return Uri.parse(apiBaseUrl).resolve(imageUrl).toString();
+  }
+
   static const String currency = 'FCFA';
   static const int orderCancellationDeadlineMinutes = 60;
   static const String orderNumberPrefix = 'CE';

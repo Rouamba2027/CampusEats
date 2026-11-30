@@ -8,6 +8,7 @@ class StaffShell extends StatelessWidget {
   int _indexFromLocation(String location) {
     if (location.startsWith('/staff/orders')) return 2;
     if (location.startsWith('/staff/slots')) return 1;
+    if (location.startsWith('/staff/profile')) return 3;
     return 0;
   }
 
@@ -30,6 +31,9 @@ class StaffShell extends StatelessWidget {
             case 2:
               context.go('/staff/orders');
               break;
+            case 3:
+              context.go('/staff/profile');
+              break;
           }
         },
         destinations: const [
@@ -47,6 +51,11 @@ class StaffShell extends StatelessWidget {
             icon: Icon(Icons.receipt_long_outlined),
             selectedIcon: Icon(Icons.receipt_long),
             label: 'Commandes',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profil',
           ),
         ],
       ),

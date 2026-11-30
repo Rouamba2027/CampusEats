@@ -4,6 +4,38 @@ import TimeSlot from "../models/timeSlot.models.js";
 import User from "../models/user.models.js";
 import { publicUser } from "../modules/auth/auth.service.js";
 import Menu from "../models/menu.models.js";
+import Dish from "../models/dish.models.js";
+import AdminSettings from "../models/adminSettings.models.js";
+
+export async function getSettings(req, res, next) {
+    try {
+        const settings = await AdminSettings.findById("campuseats");
+        res.json({ success: true, data: settings ?? (await AdminSettings.create({ _id: "campuseats" })) });
+    } catch (error) { next(error); }
+}
+
+export async function updateSettings(req, res, next) {
+    try {
+        const allowed = ["restaurantName", "address", "phone", "openingTime", "closingTime", "notificationsEnabled", "cashPaymentEnabled"];
+        const update = {};
+        for (const key of allowed) if (Object.hasOwn(req.body, key)) update[key] = req.body[key];
+        if (!Object.keys(update).length) {
+            const error = new Error("Aucun paramètre valide à enregistrer."); error.statusCode = 400; throw error;
+        }
+        for (const key of ["restaurantName", "address", "phone", "openingTime", "closingTime"]) {
+            if (key in update && typeof update[key] !== "string") { const error = new Error(`Valeur invalide pour ${key}.`); error.statusCode = 400; throw error; }
+        }
+        for (const key of ["notificationsEnabled", "cashPaymentEnabled"]) {
+            if (key in update && typeof update[key] !== "boolean") { const error = new Error(`Valeur invalide pour ${key}.`); error.statusCode = 400; throw error; }
+        }
+        for (const key of ["openingTime", "closingTime"]) {
+            if (key in update && !/^([01]\d|2[0-3]):[0-5]\d$/.test(update[key])) { const error = new Error("Format horaire invalide (HH:mm). "); error.statusCode = 400; throw error; }
+        }
+        if (update.restaurantName !== undefined && !update.restaurantName.trim()) { const error = new Error("Le nom de l’établissement est obligatoire."); error.statusCode = 400; throw error; }
+        const settings = await AdminSettings.findByIdAndUpdate("campuseats", { $set: update }, { new: true, upsert: true, setDefaultsOnInsert: true, runValidators: true });
+        res.json({ success: true, data: settings });
+    } catch (error) { next(error); }
+}
 
 export async function getStats(req, res, next) {
     try {
@@ -46,6 +78,57 @@ export async function getStaff(req, res, next) {
             success: true,
             data: staff.map(publicUser)
         });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function getUsers(req, res, next) {
+    try {
+        const users = await User.find().sort({ role: 1, lastName: 1, firstName: 1 });
+        res.json({
+            success: true,
+            data: users.map(user => ({
+                ...publicUser(user),
+                is_active: user.is_active,
+                createdAt: user.createdAt
+            }))
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function setUserActive(req, res, next) {
+    try {
+        if (typeof req.body.is_active !== "boolean") {
+            const error = new Error("État du compte invalide.");
+            error.statusCode = 400;
+            throw error;
+        }
+        const user = await User.findByIdAndUpdate(
+            req.params.id,
+            { is_active: req.body.is_active },
+            { new: true, runValidators: true }
+        );
+        if (!user) {
+            const error = new Error("Utilisateur introuvable.");
+            error.statusCode = 404;
+            throw error;
+        }
+        res.json({
+            success: true,
+            data: { ...publicUser(user), is_active: user.is_active, createdAt: user.createdAt }
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function getDishes(req, res, next) {
+    try {
+        const dishes = await Dish.find().sort({ category: 1, name: 1 });
+        res.json({ success: true, data: dishes });
     } catch (error) {
         next(error);
     }

@@ -7,6 +7,7 @@ class UserModel extends User {
     required super.email,
     required super.role,
     super.identifier,
+    super.isActive,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -33,6 +34,7 @@ class UserModel extends User {
       email: json['email'] as String? ?? '',
       role: role,
       identifier: json['identifier'] as String?,
+      isActive: json['is_active'] as bool? ?? json['isActive'] as bool? ?? true,
     );
   }
 
@@ -43,6 +45,7 @@ class UserModel extends User {
       'email': email,
       'role': role.name,
       'identifier': identifier,
+      'is_active': isActive,
     };
   }
 }

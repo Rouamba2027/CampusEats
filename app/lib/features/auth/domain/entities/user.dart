@@ -8,6 +8,7 @@ class User extends Equatable {
   final String email;
   final UserRole role;
   final String? identifier;
+  final bool isActive;
 
   const User({
     required this.id,
@@ -15,8 +16,9 @@ class User extends Equatable {
     required this.email,
     required this.role,
     this.identifier,
+    this.isActive = true,
   });
 
   @override
-  List<Object?> get props => [id, fullName, email, role, identifier];
+  List<Object?> get props => [id, fullName, email, role, identifier, isActive];
 }

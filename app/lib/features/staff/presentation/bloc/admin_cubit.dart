@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,6 +13,7 @@ class AdminState extends Equatable {
   final AdminStatus status;
   final AdminStats? stats;
   final List<AdminMenu> menus;
+  final List<AdminDish> dishes;
   final List<TimeSlot> slots;
   final List<UserModel> staff;
   final String? errorMessage;
@@ -19,6 +22,7 @@ class AdminState extends Equatable {
     this.status = AdminStatus.initial,
     this.stats,
     this.menus = const [],
+    this.dishes = const [],
     this.slots = const [],
     this.staff = const [],
     this.errorMessage,
@@ -28,6 +32,7 @@ class AdminState extends Equatable {
     AdminStatus? status,
     AdminStats? stats,
     List<AdminMenu>? menus,
+    List<AdminDish>? dishes,
     List<TimeSlot>? slots,
     List<UserModel>? staff,
     String? errorMessage,
@@ -37,6 +42,7 @@ class AdminState extends Equatable {
       status: status ?? this.status,
       stats: stats ?? this.stats,
       menus: menus ?? this.menus,
+      dishes: dishes ?? this.dishes,
       slots: slots ?? this.slots,
       staff: staff ?? this.staff,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
@@ -44,7 +50,15 @@ class AdminState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, stats, menus, slots, staff, errorMessage];
+  List<Object?> get props => [
+    status,
+    stats,
+    menus,
+    dishes,
+    slots,
+    staff,
+    errorMessage,
+  ];
 }
 
 class AdminCubit extends Cubit<AdminState> {
@@ -59,7 +73,8 @@ class AdminCubit extends Cubit<AdminState> {
         remoteDataSource.getStats(),
         remoteDataSource.getMenus(),
         remoteDataSource.getSlots(),
-        remoteDataSource.getStaff(),
+        remoteDataSource.getUsers(),
+        remoteDataSource.getDishes(),
       ]);
 
       emit(
@@ -69,12 +84,61 @@ class AdminCubit extends Cubit<AdminState> {
           menus: results[1] as List<AdminMenu>,
           slots: results[2] as List<TimeSlot>,
           staff: results[3] as List<UserModel>,
+          dishes: results[4] as List<AdminDish>,
         ),
       );
     } catch (e) {
       emit(
         state.copyWith(
           status: AdminStatus.error,
+          errorMessage: e.toString().replaceFirst('Exception: ', ''),
+        ),
+      );
+    }
+  }
+
+  Future<bool> saveDish({
+    String? id,
+    required String name,
+    required String description,
+    required String category,
+    required String imageUrl,
+    required int priceFcfa,
+    required bool isAvailable,
+    Uint8List? imageBytes,
+    String? imageMimeType,
+  }) async {
+    try {
+      await remoteDataSource.saveDish(
+        id: id,
+        name: name,
+        description: description,
+        category: category,
+        imageUrl: imageUrl,
+        priceFcfa: priceFcfa,
+        isAvailable: isAvailable,
+        imageBytes: imageBytes,
+        imageMimeType: imageMimeType,
+      );
+      emit(state.copyWith(dishes: await remoteDataSource.getDishes()));
+      return true;
+    } catch (e) {
+      emit(
+        state.copyWith(
+          errorMessage: e.toString().replaceFirst('Exception: ', ''),
+        ),
+      );
+      return false;
+    }
+  }
+
+  Future<void> setUserActive(String userId, bool isActive) async {
+    try {
+      await remoteDataSource.setUserActive(userId, isActive);
+      emit(state.copyWith(staff: await remoteDataSource.getUsers()));
+    } catch (e) {
+      emit(
+        state.copyWith(
           errorMessage: e.toString().replaceFirst('Exception: ', ''),
         ),
       );
@@ -90,6 +154,33 @@ class AdminCubit extends Cubit<AdminState> {
       emit(
         state.copyWith(errorMessage: 'Impossible de modifier la publication'),
       );
+    }
+  }
+
+  Future<bool> createMenu({
+    required String title,
+    required DateTime date,
+    required String description,
+    required List<String> dishIds,
+    required bool isPublished,
+  }) async {
+    try {
+      await remoteDataSource.createMenu(
+        title: title,
+        date: date,
+        description: description,
+        dishIds: dishIds,
+        isPublished: isPublished,
+      );
+      emit(state.copyWith(menus: await remoteDataSource.getMenus()));
+      return true;
+    } catch (e) {
+      emit(
+        state.copyWith(
+          errorMessage: e.toString().replaceFirst('Exception: ', ''),
+        ),
+      );
+      return false;
     }
   }
 
@@ -138,7 +229,7 @@ class AdminCubit extends Cubit<AdminState> {
         password: password,
         role: role,
       );
-      final staff = await remoteDataSource.getStaff();
+      final staff = await remoteDataSource.getUsers();
       final stats = await remoteDataSource.getStats();
       emit(state.copyWith(staff: staff, stats: stats));
       return true;

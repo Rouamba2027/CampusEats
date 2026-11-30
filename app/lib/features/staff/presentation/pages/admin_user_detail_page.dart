@@ -18,10 +18,7 @@ class AdminUserDetailPage extends StatelessWidget {
           title: const Text('Détail utilisateur')),
       body: BlocBuilder<AdminCubit, AdminState>(
         builder: (context, state) {
-          final user = state.staff
-              .where((u) => u.id == userId)
-              .cast<dynamic>()
-              .firstOrNull;
+          final user = state.staff.where((u) => u.id == userId).firstOrNull;
           if (user == null) {
             if (state.status == AdminStatus.loading) return const LoadingView();
             return ErrorView(
@@ -57,7 +54,10 @@ class AdminUserDetailPage extends StatelessWidget {
                         style: const TextStyle(
                             fontWeight: FontWeight.w800, fontSize: 20)),
                     const SizedBox(height: 4),
-                    Text(isAdmin ? 'Administrateur' : 'Personnel',
+                    Text(
+                        user.role.name == 'student'
+                            ? 'Étudiant'
+                            : (isAdmin ? 'Administrateur' : 'Personnel'),
                         style: const TextStyle(color: AppColors.textSecondary)),
                   ],
                 ),
@@ -65,8 +65,27 @@ class AdminUserDetailPage extends StatelessWidget {
               const SizedBox(height: 16),
               _row('Email', user.email),
               _row('Identifiant', user.identifier ?? '-'),
-              _row('Rôle', isAdmin ? 'admin' : 'staff'),
-              _row('ID', user.id),
+              _row('Rôle', user.role.name),
+              _row('Statut', user.isActive ? 'Actif' : 'En attente / suspendu'),
+              const SizedBox(height: 8),
+              if (!user.isActive)
+                ElevatedButton(
+                  onPressed: () => context
+                      .read<AdminCubit>()
+                      .setUserActive(user.id, true),
+                  child: const Text('Valider le compte'),
+                )
+              else
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.error,
+                    side: const BorderSide(color: AppColors.error),
+                  ),
+                  onPressed: () => context
+                      .read<AdminCubit>()
+                      .setUserActive(user.id, false),
+                  child: const Text('Suspendre l’accès'),
+                ),
             ],
           );
         },

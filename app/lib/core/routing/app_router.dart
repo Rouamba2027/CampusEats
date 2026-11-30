@@ -22,6 +22,7 @@ import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/staff/presentation/pages/admin_dashboard_page.dart';
 import '../../features/staff/presentation/pages/admin_journal_page.dart';
 import '../../features/staff/presentation/pages/admin_menus_page.dart';
+import '../../features/staff/presentation/pages/admin_menu_publication_page.dart';
 import '../../features/staff/presentation/pages/admin_orders_page.dart';
 import '../../features/staff/presentation/pages/admin_settings_page.dart';
 import '../../features/staff/presentation/pages/admin_shell.dart';
@@ -32,6 +33,7 @@ import '../../features/staff/presentation/pages/admin_users_page.dart';
 import '../../features/staff/presentation/pages/staff_dashboard_page.dart';
 import '../../features/staff/presentation/pages/staff_order_detail_page.dart';
 import '../../features/staff/presentation/pages/staff_orders_page.dart';
+import '../../features/staff/presentation/pages/staff_profile_page.dart';
 import '../../features/staff/presentation/pages/staff_shell.dart';
 import '../../features/staff/presentation/pages/staff_slots_page.dart';
 
@@ -216,6 +218,10 @@ GoRouter createRouter({
                 ),
               ),
               GoRoute(
+                path: 'profile',
+                builder: (context, state) => const StaffProfilePage(),
+              ),
+              GoRoute(
                 path: 'orders',
                 builder: (context, state) => const StaffOrdersPage(),
                 routes: [
@@ -240,6 +246,10 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: 'menus',
+                builder: (context, state) => const AdminMenuPublicationPage(),
+              ),
+              GoRoute(
+                path: 'dishes',
                 builder: (context, state) => const AdminMenusPage(),
               ),
               GoRoute(

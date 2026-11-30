@@ -1,4 +1,5 @@
 import User from "../../models/user.models.js";
+import AdminSettings from "../../models/adminSettings.models.js";
 
 let firebaseApp = null;
 let messaging = null;
@@ -44,6 +45,8 @@ async function getMessaging() {
 
 export async function sendOrderReadyNotification(order) {
   try {
+    const settings = await AdminSettings.findById("campuseats");
+    if (settings?.notificationsEnabled === false) return;
     const fcm = await getMessaging();
     if (!fcm) return;
 

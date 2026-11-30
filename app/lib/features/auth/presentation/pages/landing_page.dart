@@ -9,17 +9,18 @@ class LandingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.primary,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 28),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
               const Icon(
                 Icons.restaurant_menu,
-                size: 72,
-                color: AppColors.primaryDark,
+                size: 52,
+                color: Colors.white,
               ),
               const SizedBox(height: 16),
               Text(
@@ -27,7 +28,7 @@ class LandingPage extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primaryDark,
+                      color: Colors.white,
                       letterSpacing: -0.5,
                     ),
               ),
@@ -37,29 +38,32 @@ class LandingPage extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: Colors.white,
                     ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Commandez à l\'avance à la cantine universitaire et récupérez votre repas sans faire la file.',
+                'Précommandez vos repas à la cantine et récupérez-les sans faire la file.',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: Colors.white.withValues(alpha: 0.85),
                       height: 1.5,
                     ),
               ),
               const Spacer(),
               ElevatedButton(
                 onPressed: () => context.go('/login'),
-                child: const Text('Se connecter'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.background,
+                  foregroundColor: AppColors.primaryDark,
+                  minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: const Text('C’est parti'),
               ),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () => context.go('/register'),
-                child: const Text('Créer un compte'),
-              ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 8),
             ],
           ),
         ),

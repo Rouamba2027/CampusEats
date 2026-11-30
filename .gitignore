@@ -25,3 +25,4 @@ app/android/app/release
 !.env.example
 *.log
 node_modules/
+api/uploads/

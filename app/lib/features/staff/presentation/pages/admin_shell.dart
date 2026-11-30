@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../auth/presentation/bloc/auth_cubit.dart';
 
 class AdminShell extends StatelessWidget {
   final Widget child;
@@ -23,9 +25,13 @@ class AdminShell extends StatelessWidget {
         icon: Icons.dashboard_outlined,
         route: '/admin'),
     _NavItem(
-        label: 'Menus',
+        label: 'Publication des menus',
         icon: Icons.restaurant_menu_outlined,
         route: '/admin/menus'),
+    _NavItem(
+        label: 'Gestion des plats',
+        icon: Icons.restaurant_outlined,
+        route: '/admin/dishes'),
     _NavItem(
         label: 'Créneaux',
         icon: Icons.schedule_outlined,
@@ -121,11 +127,71 @@ class AdminShell extends StatelessWidget {
                   },
                 ),
               ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(
+                  Icons.logout,
+                  color: AppColors.textSecondary,
+                ),
+                title: const Text('Se déconnecter'),
+                onTap: () {
+                  Navigator.pop(context);
+                  context.read<AuthCubit>().logout();
+                },
+              ),
             ],
           ),
         ),
       ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _bottomIndex(location),
+        onDestinationSelected: (index) {
+          const routes = [
+            '/admin',
+            '/admin/menus',
+            '/admin/slots',
+            '/admin/users',
+            '/admin/stats',
+          ];
+          context.go(routes[index]);
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Tableau',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.restaurant_menu_outlined),
+            selectedIcon: Icon(Icons.restaurant_menu),
+            label: 'Menu',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.schedule_outlined),
+            selectedIcon: Icon(Icons.schedule),
+            label: 'Créneaux',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people),
+            label: 'Utilisateurs',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined),
+            selectedIcon: Icon(Icons.bar_chart),
+            label: 'Stats',
+          ),
+        ],
+      ),
     );
+  }
+
+  int _bottomIndex(String location) {
+    if (location.startsWith('/admin/menus')) return 1;
+    if (location.startsWith('/admin/slots')) return 2;
+    if (location.startsWith('/admin/users')) return 3;
+    if (location.startsWith('/admin/stats')) return 4;
+    return 0;
   }
 }
 

@@ -35,93 +35,90 @@ class StaffOrdersPage extends StatelessWidget {
               onRetry: () => context.read<StaffCubit>().load(),
             );
           }
-          final slots = [
-            'Tous',
-            ...{...state.orders.map((o) => o.slot.label)},
-          ];
           final orders = state.filteredOrders;
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: DropdownButtonFormField<String>(
-                  value: state.slotFilter ?? 'Tous',
-                  decoration: const InputDecoration(
-                    labelText: 'Filtrer par créneau',
-                  ),
-                  items: slots
-                      .map((s) => DropdownMenuItem(value: s, child: Text(s)))
-                      .toList(),
-                  onChanged: (v) => context.read<StaffCubit>().setSlotFilter(v),
-                ),
-              ),
-              Expanded(
-                child: orders.isEmpty
-                    ? const EmptyView(
-                        icon: Icons.receipt_long_outlined,
-                        title: 'Aucune commande',
-                        subtitle: 'Aucune commande pour ce filtre.',
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.all(16),
-                        itemCount: orders.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) {
-                          final order = orders[index];
-                          return InkWell(
-                            onTap: () =>
-                                context.push('/staff/orders/${order.id}'),
-                            borderRadius: BorderRadius.circular(14),
-                            child: Container(
-                              padding: const EdgeInsets.all(14),
-                              decoration: BoxDecoration(
-                                color: AppColors.surface,
-                                border: Border.all(color: AppColors.border),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          order.number,
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        ),
-                                      ),
-                                      _StatusChip(status: order.status),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    order.customerName,
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    'Créneau: ${order.slot.label} • ${CurrencyFormatter.formatFcfa(order.totalFcfa)}',
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
+          return orders.isEmpty
+              ? const EmptyView(
+                  icon: Icons.receipt_long_outlined,
+                  title: 'Aucune commande',
+                  subtitle: 'Aucune commande en attente.',
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: orders.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final order = orders[index];
+                    return Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        border: Border.all(color: AppColors.border),
+                        borderRadius: BorderRadius.circular(14),
                       ),
-              ),
-            ],
-          );
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${order.number} · ${order.customerName}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              _StatusChip(status: order.status),
+                            ],
+                          ),
+                          const SizedBox(height: 7),
+                          Text(
+                            '${order.slot.label} · ${CurrencyFormatter.formatFcfa(order.totalFcfa)}',
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 13,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: _orderAction(context, order),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
         },
       ),
     );
+  }
+
+  Widget _orderAction(BuildContext context, Order order) {
+    final cubit = context.read<StaffCubit>();
+    switch (order.status) {
+      case OrderStatus.received:
+        return ElevatedButton(
+          onPressed: () => cubit.updateStatus(order.id, OrderStatus.preparing),
+          child: const Text('Lancer la préparation'),
+        );
+      case OrderStatus.preparing:
+        return ElevatedButton(
+          onPressed: () => cubit.updateStatus(order.id, OrderStatus.ready),
+          child: const Text('Marquer comme prête'),
+        );
+      case OrderStatus.ready:
+        return ElevatedButton(
+          onPressed: () => cubit.updateStatus(order.id, OrderStatus.pickedUp),
+          child: const Text('Marquer comme récupérée'),
+        );
+      case OrderStatus.pickedUp:
+      case OrderStatus.cancelled:
+        return OutlinedButton(
+          onPressed: () => context.push('/staff/orders/${order.id}'),
+          child: const Text('Voir le détail'),
+        );
+    }
   }
 }
 
