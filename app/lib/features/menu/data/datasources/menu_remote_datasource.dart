@@ -109,14 +109,10 @@ class MenuRemoteDataSource {
   }
 
   Future<Dish> _getDishById(String id) async {
-    final response = await _dio.get('/dishes');
-    final list = response.data['data'] as List<dynamic>;
-    final match = list.firstWhere(
-      (dish) => (dish['_id'] == id || dish['id'] == id),
-      orElse: () => throw Exception('Plat introuvable'),
-    ) as Map<String, dynamic>;
-
-    final dishMap = Map<String, dynamic>.from(match);
+    final response = await _dio.get('/dishes/$id');
+    final dishMap = Map<String, dynamic>.from(
+      response.data['data'] as Map<String, dynamic>,
+    );
     dishMap['isFavorite'] = _favoriteDishIds.contains(id);
     return DishModel.fromJson(dishMap);
   }

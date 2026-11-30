@@ -110,6 +110,25 @@ export async function list(req, res, next){
     }
 }
 
+export async function getById(req, res, next) {
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            const error = new Error("Plat introuvable.");
+            error.statusCode = 404;
+            throw error;
+        }
+        const dish = await Dish.findById(req.params.id);
+        if (!dish) {
+            const error = new Error("Plat introuvable.");
+            error.statusCode = 404;
+            throw error;
+        }
+        res.json({ success: true, data: dish });
+    } catch (error) {
+        next(error);
+    }
+}
+
 export async function update(req, res, next){
     try{
         const dish =await service.updateDish(req.params.id, req.body);

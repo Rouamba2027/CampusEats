@@ -245,13 +245,15 @@ class _DishCard extends StatelessWidget {
                       fontSize: 13, color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 8),
-                Row(
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
                       CurrencyFormatter.formatFcfa(dish.priceFcfa),
                       style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
-                    const Spacer(),
                     TextButton(
                       onPressed: () => context.push('/menu/dish/${dish.id}'),
                       style: TextButton.styleFrom(
@@ -260,7 +262,6 @@ class _DishCard extends StatelessWidget {
                       ),
                       child: const Text('Détails'),
                     ),
-                    const SizedBox(width: 4),
                     SizedBox(
                       height: 40,
                       child: OutlinedButton(
@@ -278,7 +279,7 @@ class _DishCard extends StatelessWidget {
                           backgroundColor: AppColors.primarySoft,
                           foregroundColor: AppColors.primaryDark,
                           side: const BorderSide(color: AppColors.primary),
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
                           minimumSize: const Size(0, 40),
                         ),
                         child: const Text('Ajouter'),

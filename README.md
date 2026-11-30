@@ -190,8 +190,8 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api
 
 Sans Firebase configuré (section 13), l'application fonctionne normalement : seules les notifications push sont désactivées.
 
-- `API_BASE_URL` doit se terminer par `/api`. Sans cette option, l'application utilise `http://10.0.2.2:3000/api` sur l'émulateur Android et `http://localhost:3000/api` ailleurs.
-- Sur un **téléphone réel**, utilisez l'adresse IP de votre ordinateur sur le réseau local (ex. `http://192.168.1.20:3000/api`) ou l'URL de l'API déployée.
+- `API_BASE_URL` doit se terminer par `/api`. Sans cette option, l'application utilise l'API en ligne `https://campuseats-rt8k.onrender.com/api`.
+- Pour le développement local sur émulateur Android, utilisez `--dart-define=API_BASE_URL=http://10.0.2.2:3000/api`. Sur un téléphone réel, indiquez l'adresse IP locale de l'ordinateur qui exécute l'API (ex. `http://192.168.1.20:3000/api`).
 
 ### 7.4 Générer l'APK de release
 
