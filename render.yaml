@@ -19,3 +19,15 @@ services:
         value: 30
       - key: CLIENT_URL
         sync: false
+      - key: EMAILJS_SERVICE_ID
+        sync: false
+      - key: EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: APP_NAME
+        value: CampusEats
+      - key: EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: EMAILJS_PRIVATE_KEY
+        sync: false
+      - key: EMAILJS_REPLY_TO
+        sync: false

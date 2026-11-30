@@ -62,6 +62,11 @@ class StaffOrderDetailPage extends StatelessWidget {
                     _InfoRow(label: 'Étudiant', value: order.customerName),
                     _InfoRow(label: 'Créneau', value: order.slot.label),
                     _InfoRow(
+                      label: 'Paiement',
+                      value:
+                          '${order.paymentMethod.label} · ${order.paymentIsDemo ? 'simulé (démo)' : 'confirmé'}',
+                    ),
+                    _InfoRow(
                       label: 'Total',
                       value: CurrencyFormatter.formatFcfa(order.totalFcfa),
                     ),

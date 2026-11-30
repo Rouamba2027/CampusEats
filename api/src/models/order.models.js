@@ -27,6 +27,18 @@ const orderSchema = new mongoose.Schema({
         enum:["received", "preparing", "ready", "collected","cancelled"],
         default:"received"
     },
+    paymentMethod:{
+        type:String,
+        enum:["orange_money", "moov_money", "wave"],
+        default:"orange_money",
+        required:true
+    },
+    paymentStatus:{
+        type:String,
+        enum:["demo_paid"],
+        default:"demo_paid",
+        required:true
+    },
     note:{
         type:String,
         maxlength: 300

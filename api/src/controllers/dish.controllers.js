@@ -1,6 +1,6 @@
 import * as service from "../modules/dishes/dish.service.js";
 import mongoose from "mongoose";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { uploadsDirectory } from "../config/uploads.js";
@@ -13,6 +13,59 @@ const imageFormats = {
     "image/webp": { extension: "webp", signature: (buffer) => buffer.length >= 12 && buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP" },
 };
 
+function getCloudinaryCredentials() {
+    let { CLOUDINARY_CLOUD_NAME: cloudName, CLOUDINARY_API_KEY: apiKey, CLOUDINARY_API_SECRET: apiSecret } = process.env;
+    const configured = cloudName || apiKey || apiSecret || process.env.CLOUDINARY_URL;
+
+    if ((!cloudName || !apiKey || !apiSecret) && process.env.CLOUDINARY_URL) {
+        try {
+            const url = new URL(process.env.CLOUDINARY_URL);
+            if (url.protocol === "cloudinary:") {
+                apiKey ||= decodeURIComponent(url.username);
+                apiSecret ||= decodeURIComponent(url.password);
+                cloudName ||= url.hostname;
+            }
+        } catch {
+            // The explicit variables below will produce a clear config error.
+        }
+    }
+
+    if (!configured) return null;
+    if (!cloudName || !apiKey || !apiSecret) {
+        const error = new Error("Configuration Cloudinary incomplète.");
+        error.statusCode = 503;
+        throw error;
+    }
+    return { cloudName, apiKey, apiSecret };
+}
+
+async function uploadToCloudinary(image, contentType, extension) {
+    const { cloudName, apiKey, apiSecret } = getCloudinaryCredentials();
+    const timestamp = Math.floor(Date.now() / 1000).toString();
+    const folder = "campuseats/dishes";
+    const signature = createHash("sha1")
+        .update(`folder=${folder}&timestamp=${timestamp}${apiSecret}`)
+        .digest("hex");
+    const form = new FormData();
+    form.append("file", new Blob([image], { type: contentType }), `${randomUUID()}.${extension}`);
+    form.append("api_key", apiKey);
+    form.append("timestamp", timestamp);
+    form.append("folder", folder);
+    form.append("signature", signature);
+
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
+        method: "POST",
+        body: form,
+    });
+    const result = await response.json();
+    if (!response.ok || typeof result.secure_url !== "string") {
+        const error = new Error(result.error?.message || "Échec de l’envoi vers Cloudinary.");
+        error.statusCode = 502;
+        throw error;
+    }
+    return result.secure_url;
+}
+
 export async function uploadImage(req, res, next) {
     try {
         const format = imageFormats[req.get("content-type")?.split(";")[0]];
@@ -21,6 +74,13 @@ export async function uploadImage(req, res, next) {
             const error = new Error("Image invalide. Choisissez un fichier JPG, PNG ou WebP.");
             error.statusCode = 400;
             throw error;
+        }
+
+        const contentType = req.get("content-type")?.split(";")[0];
+        const credentials = getCloudinaryCredentials();
+        if (credentials) {
+            const imageUrl = await uploadToCloudinary(image, contentType, format.extension);
+            return res.status(201).json({ success: true, data: { imageUrl } });
         }
 
         await mkdir(uploadsDirectory, { recursive: true });

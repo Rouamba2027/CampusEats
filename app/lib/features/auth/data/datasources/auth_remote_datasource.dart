@@ -20,6 +20,29 @@ class AuthRemoteDataSource {
 
   Dio get _dio => dioClient.dio;
 
+  Future<void> requestPasswordReset({required String email}) async {
+    try {
+      await _dio.post('/auth/forgot-password', data: {'email': email});
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) async {
+    try {
+      await _dio.post(
+        '/auth/reset-password',
+        data: {'email': email, 'code': code, 'newPassword': newPassword},
+      );
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
   Future<AuthResponse> loginStudent({
     required String email,
     required String password,

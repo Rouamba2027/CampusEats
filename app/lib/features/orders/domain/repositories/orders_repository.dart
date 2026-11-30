@@ -8,6 +8,7 @@ abstract class OrdersRepository {
     required List<CartItem> items,
     required TimeSlot slot,
     required int totalFcfa,
+    required PaymentMethod paymentMethod,
   });
   Future<Order> cancelOrder(String orderId);
   Future<Order> updateStatus(String orderId, OrderStatus status);

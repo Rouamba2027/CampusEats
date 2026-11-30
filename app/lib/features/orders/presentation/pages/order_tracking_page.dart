@@ -83,6 +83,12 @@ class OrderTrackingPage extends StatelessWidget {
                         style: const TextStyle(
                             color: AppColors.textSecondary, fontSize: 14),
                       ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Paiement : ${order.paymentMethod.label} · ${order.paymentIsDemo ? 'simulé (démo)' : 'confirmé'}',
+                        style: const TextStyle(
+                            color: AppColors.textSecondary, fontSize: 14),
+                      ),
                       const SizedBox(height: 16),
                       ...steps.asMap().entries.map((e) {
                         final i = e.key;

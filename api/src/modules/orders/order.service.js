@@ -13,6 +13,13 @@ export async function createOrder(studentId, input){
         throw error;
     }
 
+    const paymentMethods = ["orange_money", "moov_money", "wave"];
+    if (!paymentMethods.includes(input.paymentMethod)) {
+        const error = new Error("Mode de paiement invalide.");
+        error.statusCode = 400;
+        throw error;
+    }
+
     if (!input.timeSlotId || !mongoose.Types.ObjectId.isValid(input.timeSlotId)) {
         const error = new Error("Identifiant de créneau invalide.");
         error.statusCode = 400;
@@ -75,6 +82,8 @@ export async function createOrder(studentId, input){
             items: orderItems,
             total,
             timeSlot: slot._id,
+            paymentMethod: input.paymentMethod,
+            paymentStatus: "demo_paid",
             note: input.note
         });
         return await Order.findById(created._id).populate("timeSlot").populate("student", "firstName lastName phone email");

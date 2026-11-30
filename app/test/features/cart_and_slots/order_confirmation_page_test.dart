@@ -45,7 +45,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Confirmer la commande'));
+    await tester.tap(find.text('Simuler le paiement et confirmer'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
@@ -64,6 +64,7 @@ class _FailingOrdersRepository implements OrdersRepository {
     required List<CartItem> items,
     required TimeSlot slot,
     required int totalFcfa,
+    required PaymentMethod paymentMethod,
   }) async {
     throw Exception('Ce créneau est complet ou fermé.');
   }

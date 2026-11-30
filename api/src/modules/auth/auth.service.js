@@ -14,7 +14,7 @@ function getJwtSecret() {
 
 function signAccessToken(user) {
     return jwt.sign(
-        { sub: user._id.toString(), role: user.role },
+        { sub: user._id.toString(), role: user.role, tokenVersion: user.tokenVersion || 0 },
         getJwtSecret(),
         { expiresIn: process.env.jwt_EXPIRE_IN || "15m" }
     );
@@ -117,7 +117,7 @@ export async function loginUser(identifierOrEmail, plainPassword) {
         ? { email: trimmed.toLowerCase() }
         : { $or: [{ identifier: trimmed }, { email: trimmed.toLowerCase() }] };
 
-    const user = await User.findOne(query).select("+password");
+    const user = await User.findOne(query).select("+password +tokenVersion");
 
     if (!user || !user.is_active) {
         const error = new Error("Identifiants invalides.");
@@ -168,7 +168,7 @@ export async function refreshSession(refreshToken) {
         throw error;
     }
 
-    const user = await User.findById(stored.user);
+    const user = await User.findById(stored.user).select("+tokenVersion");
     if (!user || !user.is_active) {
         const error = new Error("Compte invalide ou désactivé.");
         error.statusCode = 401;

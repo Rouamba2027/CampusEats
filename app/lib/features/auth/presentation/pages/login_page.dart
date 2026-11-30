@@ -140,6 +140,18 @@ class _LoginPageState extends State<LoginPage> {
                                       : null,
                         ),
                         const SizedBox(height: 16),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: loading
+                                ? null
+                                : () => context.push(
+                                      '/forgot-password',
+                                      extra: _emailController.text.trim(),
+                                    ),
+                            child: const Text('Mot de passe oublié ?'),
+                          ),
+                        ),
                         DropdownButtonFormField<String>(
                           initialValue: _role,
                           decoration: const InputDecoration(

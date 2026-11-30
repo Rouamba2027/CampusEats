@@ -13,6 +13,24 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
+  Future<void> requestPasswordReset({required String email}) {
+    return remoteDataSource.requestPasswordReset(email: email);
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) {
+    return remoteDataSource.resetPassword(
+      email: email,
+      code: code,
+      newPassword: newPassword,
+    );
+  }
+
+  @override
   Future<User> loginStudent({
     required String email,
     required String password,

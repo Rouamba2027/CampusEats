@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/auth/presentation/pages/landing_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/profile_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/staff_login_page.dart';
@@ -171,6 +172,7 @@ String? resolveAppRedirect({
   final publicRoutes = [
     '/',
     '/login',
+    '/forgot-password',
     '/register',
     '/staff-login',
   ].contains(location);
@@ -209,6 +211,12 @@ GoRouter createRouter({
     routes: [
       GoRoute(path: '/', builder: (context, state) => const LandingPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (context, state) => ForgotPasswordPage(
+          initialEmail: state.extra as String? ?? '',
+        ),
+      ),
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterPage(),

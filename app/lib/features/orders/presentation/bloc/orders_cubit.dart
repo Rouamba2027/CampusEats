@@ -39,11 +39,13 @@ class OrdersCubit extends Cubit<OrdersState> {
     required List<CartItem> items,
     required TimeSlot slot,
     required int totalFcfa,
+    required PaymentMethod paymentMethod,
   }) async {
     final order = await repository.placeOrder(
       items: items,
       slot: slot,
       totalFcfa: totalFcfa,
+      paymentMethod: paymentMethod,
     );
     await loadOrders();
     return order;

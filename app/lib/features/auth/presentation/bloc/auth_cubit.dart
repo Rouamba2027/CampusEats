@@ -13,6 +13,22 @@ class AuthCubit extends Cubit<AuthState> {
 
   AuthCubit(this.repository) : super(const AuthState());
 
+  Future<void> requestPasswordReset(String email) {
+    return repository.requestPasswordReset(email: email);
+  }
+
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) {
+    return repository.resetPassword(
+      email: email,
+      code: code,
+      newPassword: newPassword,
+    );
+  }
+
   Future<void> checkSession() async {
     final user = await repository.getCurrentUser();
     if (user == null) {

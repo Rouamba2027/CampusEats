@@ -14,6 +14,8 @@ class OrderModel extends Order {
     required super.slot,
     required super.totalFcfa,
     required super.customerName,
+    required super.paymentMethod,
+    required super.paymentIsDemo,
   });
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
@@ -119,6 +121,12 @@ class OrderModel extends Order {
       customerName = json['customerName'] as String;
     }
 
+    final paymentMethod = switch (json['paymentMethod'] as String?) {
+      'moov_money' => PaymentMethod.moovMoney,
+      'wave' => PaymentMethod.wave,
+      _ => PaymentMethod.orangeMoney,
+    };
+
     return OrderModel(
       id: id,
       number: number,
@@ -128,6 +136,9 @@ class OrderModel extends Order {
       slot: slot,
       totalFcfa: totalFcfa,
       customerName: customerName,
+      paymentMethod: paymentMethod,
+      paymentIsDemo:
+          json['paymentStatus'] == null || json['paymentStatus'] == 'demo_paid',
     );
   }
 }

@@ -32,13 +32,16 @@ contrôle de santé sur `/health`).
    déploies Flutter Web (par exemple `https://mon-site.example`). Pour
    l'application Android/iOS native, les appels n'envoient pas d'en-tête
    `Origin`, donc cette variable ne bloque pas les appels natifs.
-4. Dans Atlas, ouvre **Network Access** et autorise les plages IP sortantes du
+4. Dans les variables d'environnement Render, ajoute `CLOUDINARY_CLOUD_NAME`,
+   `CLOUDINARY_API_KEY` et `CLOUDINARY_API_SECRET` depuis la console Cloudinary.
+   Ne mets jamais le secret dans Flutter ni dans GitHub.
+5. Dans Atlas, ouvre **Network Access** et autorise les plages IP sortantes du
    service Render : dans le service, **Connect → Outbound** affiche les plages
    associées à sa région. Ajoute-les à l'accès réseau Atlas. Évite `0.0.0.0/0`
    en production.
-5. Après le déploiement, vérifie `https://<service>.onrender.com/health` ; la
+6. Après le déploiement, vérifie `https://<service>.onrender.com/health` ; la
    réponse doit indiquer que l'API est opérationnelle.
-6. Configure l'application Flutter avec l'URL Render complète terminée par
+7. Configure l'application Flutter avec l'URL Render complète terminée par
    `/api`, puis reconstruis-la. Exemple Android :
 
    ```bash
@@ -50,11 +53,26 @@ le tableau de bord Render. Le secret JWT est généré par le Blueprint. Les
 notifications push nécessitent aussi `FIREBASE_SERVICE_ACCOUNT_JSON` si elles
 doivent fonctionner en production.
 
-Les images téléversées sont actuellement stockées sur le disque local de
-l'API. Le système de fichiers Render est éphémère : sans stockage persistant,
-les images peuvent disparaître lors d'un redémarrage ou d'un nouveau
-déploiement. Pour les conserver, ajoute un disque persistant Render et règle
-`UPLOADS_DIR` sur son chemin de montage (par exemple `/var/data/uploads`).
+### Réinitialisation du mot de passe
+
+La récupération envoie un code à 8 chiffres valable 15 minutes par e-mail via
+EmailJS. Dans EmailJS, configure le destinataire avec `{{to_email}}`, le nom
+d'expéditeur avec `{{app_name}}` (ou `{{name}}`), et utilise `{{verification_link}}`
+pour afficher le code. Le paramètre `{{message}}` contient également le code
+pour rester compatible avec d'autres modèles. `{{time}}` donne sa durée de
+validité et `{{user_email}}` l'adresse de réponse. Configure
+`EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` et
+`EMAILJS_PRIVATE_KEY` dans l'environnement Render. Le champ `EMAILJS_REPLY_TO`
+est facultatif ; s'il est utilisé, indique une adresse de support. Ces variables
+sont déclarées dans le Blueprint. Garde la clé privée dans Render et ne
+l'intègre jamais à Flutter ou à GitHub. Sans la configuration complète, l'API
+indique clairement que l'envoi n'est pas configuré.
+
+Avec les identifiants Cloudinary configurés, les nouvelles images sont
+téléversées dans le dossier `campuseats/dishes` du compte Cloudinary; seule leur
+URL HTTPS est enregistrée dans MongoDB. Sans identifiants Cloudinary, le backend
+conserve le mode local pour le développement. Les anciens fichiers locaux ne
+sont pas déplacés automatiquement.
 
 ## Préparer MongoDB pour la production
 

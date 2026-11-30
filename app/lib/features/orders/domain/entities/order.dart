@@ -5,6 +5,22 @@ import '../../../cart_and_slots/domain/entities/time_slot.dart';
 
 enum OrderStatus { received, preparing, ready, pickedUp, cancelled }
 
+enum PaymentMethod { orangeMoney, moovMoney, wave }
+
+extension PaymentMethodX on PaymentMethod {
+  String get label => switch (this) {
+        PaymentMethod.orangeMoney => 'Orange Money',
+        PaymentMethod.moovMoney => 'Moov Money',
+        PaymentMethod.wave => 'Wave',
+      };
+
+  String get apiValue => switch (this) {
+        PaymentMethod.orangeMoney => 'orange_money',
+        PaymentMethod.moovMoney => 'moov_money',
+        PaymentMethod.wave => 'wave',
+      };
+}
+
 extension OrderStatusX on OrderStatus {
   String get label {
     switch (this) {
@@ -31,6 +47,8 @@ class Order extends Equatable {
   final TimeSlot slot;
   final int totalFcfa;
   final String customerName;
+  final PaymentMethod paymentMethod;
+  final bool paymentIsDemo;
 
   const Order({
     required this.id,
@@ -41,6 +59,8 @@ class Order extends Equatable {
     required this.slot,
     required this.totalFcfa,
     required this.customerName,
+    this.paymentMethod = PaymentMethod.orangeMoney,
+    this.paymentIsDemo = true,
   });
 
   bool get canCancel {
@@ -77,6 +97,8 @@ class Order extends Equatable {
       slot: slot,
       totalFcfa: totalFcfa,
       customerName: customerName,
+      paymentMethod: paymentMethod,
+      paymentIsDemo: paymentIsDemo,
     );
   }
 
@@ -90,5 +112,7 @@ class Order extends Equatable {
         slot,
         totalFcfa,
         customerName,
+        paymentMethod,
+        paymentIsDemo,
       ];
 }

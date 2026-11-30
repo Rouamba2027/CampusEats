@@ -32,6 +32,7 @@ void main() {
             id: 'm1',
             title: 'Menu',
             day: 'Lundi',
+            date: DateTime(2026, 1, 1),
             isPublished: true,
             dishesCount: 2,
           ),

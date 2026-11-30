@@ -11,11 +11,17 @@ export async function protect(req, res, next){
             });
         }
         const payload = jwt.verify(token, process.env.jwt_SECRET);
-        const user = await User.findById(payload.sub);
+        const user = await User.findById(payload.sub).select("+tokenVersion");
         if(!user || !user.is_active){
             return res.status(401).json({
                 success: false, message: "Compte invalide ou desactivé."
             })
+        }
+        if ((payload.tokenVersion ?? 0) !== (user.tokenVersion ?? 0)) {
+            return res.status(401).json({
+                success: false,
+                message: "Session révoquée. Veuillez vous reconnecter.",
+            });
         }
         req.user = {
             id: user._id.toString(),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../orders/presentation/bloc/orders_cubit.dart';
+import '../../../orders/domain/entities/order.dart';
 import '../bloc/cart_cubit.dart';
 
 class OrderConfirmationPage extends StatefulWidget {
@@ -16,6 +17,7 @@ class OrderConfirmationPage extends StatefulWidget {
 
 class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
   bool _submitting = false;
+  PaymentMethod _paymentMethod = PaymentMethod.orangeMoney;
 
   Future<void> _confirm() async {
     final cartCubit = context.read<CartCubit>();
@@ -29,6 +31,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
         items: cart.items,
         slot: slot,
         totalFcfa: cart.total,
+        paymentMethod: _paymentMethod,
       );
       cartCubit.clear();
       if (!mounted) return;
@@ -143,12 +146,36 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                                 ),
                                 const TextSpan(
                                     text:
-                                        'Restaurant universitaire · Campus République\n'),
-                                const TextSpan(
-                                    text:
-                                        'Précommande : le paiement se fait au retrait.'),
+                                        'Restaurant universitaire · Campus République'),
                               ],
                             ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        const Text('Mode de paiement',
+                            style: TextStyle(
+                                fontSize: 17, fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 8),
+                        ...PaymentMethod.values.map(_paymentOption),
+                        Container(
+                          margin: const EdgeInsets.only(top: 4, bottom: 12),
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppColors.primarySoft,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(Icons.info_outline, size: 19),
+                              SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'Simulation de paiement pour démonstration : aucun compte mobile ne sera débité.',
+                                  style: TextStyle(fontSize: 13, height: 1.35),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -178,12 +205,42 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                             width: 20,
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white))
-                        : const Text('Confirmer la commande'),
+                        : const Text('Simuler le paiement et confirmer'),
                   ),
                 ],
               ),
             );
           },
+        ),
+      ),
+    );
+  }
+
+  Widget _paymentOption(PaymentMethod method) {
+    final selected = _paymentMethod == method;
+    final icon = switch (method) {
+      PaymentMethod.orangeMoney => Icons.phone_android,
+      PaymentMethod.moovMoney => Icons.phone_android,
+      PaymentMethod.wave => Icons.account_balance_wallet_outlined,
+    };
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(
+          color: selected ? AppColors.primary : AppColors.border,
+          width: selected ? 2 : 1,
+        ),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: ListTile(
+        onTap: _submitting ? null : () => setState(() => _paymentMethod = method),
+        leading: Icon(icon, color: AppColors.primaryDark),
+        title: Text(method.label,
+            style: const TextStyle(fontWeight: FontWeight.w700)),
+        trailing: Icon(
+          selected ? Icons.radio_button_checked : Icons.radio_button_off,
+          color: selected ? AppColors.primary : AppColors.textSecondary,
         ),
       ),
     );

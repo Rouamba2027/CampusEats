@@ -1,4 +1,5 @@
 import { registerUser, loginUser, refreshSession, logoutSession, saveUserFcmToken, removeUserFcmToken } from "../modules/auth/auth.service.js";
+import { requestPasswordReset, resetPassword } from "../modules/auth/password-reset.service.js";
 
 export async function register(req, res, next){
     try{
@@ -18,6 +19,24 @@ export async function login(req, res, next){
     }
     catch(error){
         next(error)
+    }
+}
+
+export async function forgotPassword(req, res, next) {
+    try {
+        const result = await requestPasswordReset(req.body?.email);
+        res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function changeForgottenPassword(req, res, next) {
+    try {
+        const result = await resetPassword(req.body || {});
+        res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
     }
 }
 

@@ -36,6 +36,11 @@ const userSchema = new mongoose.Schema({
         trim:true,
         select: false
     },
+    tokenVersion: {
+        type: Number,
+        default: 0,
+        select: false,
+    },
     role:{
         type: String,
         enum: ["student", "staff", "admin"],

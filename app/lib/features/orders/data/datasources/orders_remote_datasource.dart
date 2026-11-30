@@ -51,10 +51,12 @@ class OrdersRemoteDataSource {
     required List<CartItem> items,
     required TimeSlot slot,
     required int totalFcfa,
+    required PaymentMethod paymentMethod,
   }) async {
     try {
       final payload = {
         'timeSlotId': slot.id,
+        'paymentMethod': paymentMethod.apiValue,
         'items': items
             .map((i) => {'dishId': i.dish.id, 'quantity': i.quantity})
             .toList(),
