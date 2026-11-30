@@ -20,6 +20,12 @@ const userSchema = new mongoose.Schema({
         trim:true,
         lowercase:true
     },
+    identifier: {
+        type: String,
+        unique: true,
+        sparse: true,
+        trim: true
+    },
     phone:{
         type: String,
         trim :true
@@ -35,6 +41,10 @@ const userSchema = new mongoose.Schema({
         enum: ["student", "staff", "admin"],
         default: "student"
     },
+    favorites: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Dish"
+    }],
     is_active: {
         type:Boolean,
         default: true

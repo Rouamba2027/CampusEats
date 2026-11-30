@@ -5,7 +5,7 @@ export async function createDish(data){
     return Dish.create(data)
 }
 
-export async function listAvailableDish(){
+export async function listAvailableDishes(){
     return Dish.find({isAvailable:true}).sort({name: 1});
 }
 

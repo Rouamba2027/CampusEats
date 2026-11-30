@@ -14,11 +14,20 @@ class MenuRemoteDataSource {
   Dio get _dio => dioClient.dio;
 
   Future<void> _refreshFavoriteDishIds() async {
-    final response = await _dio.get('/dishes/favorites');
-    final favoriteIds = response.data['data'] as List<dynamic>;
-    _favoriteDishIds
-      ..clear()
-      ..addAll(favoriteIds.map((id) => id.toString()));
+    final token = await dioClient.tokenStorage.getToken();
+    if (token == null || token.isEmpty) {
+      _favoriteDishIds.clear();
+      return;
+    }
+    try {
+      final response = await _dio.get('/dishes/favorites');
+      final favoriteIds = response.data['data'] as List<dynamic>;
+      _favoriteDishIds
+        ..clear()
+        ..addAll(favoriteIds.map((id) => id.toString()));
+    } on DioException {
+      _favoriteDishIds.clear();
+    }
   }
 
   static const List<String> _frenchDays = [

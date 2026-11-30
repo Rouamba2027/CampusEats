@@ -8,7 +8,13 @@ export async function createSlot(data){
 export async function listOpenSlots(date){
     const filter = {isOpen:true, $expr: {$lt:["$reserved", "$capacity"]}};
     if (date){
-        const start = new Date(data);
+        const start = new Date(date);
+        if (Number.isNaN(start.getTime())) {
+            const error = new Error("Date de créneau invalide.");
+            error.statusCode = 400;
+            throw error;
+        }
+        start.setHours(0, 0, 0, 0);
         const end = new Date(start);
         end.setDate(end.getDate() + 1);
         filter.date={$gte: start, $lt: end};

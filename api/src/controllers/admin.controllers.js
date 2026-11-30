@@ -3,6 +3,7 @@ import Order from "../models/order.models.js";
 import TimeSlot from "../models/timeSlot.models.js";
 import User from "../models/user.models.js";
 import { publicUser } from "../modules/auth/auth.service.js";
+import Menu from "../models/menu.models.js";
 
 export async function getStats(req, res, next) {
     try {
@@ -45,6 +46,15 @@ export async function getStaff(req, res, next) {
             success: true,
             data: staff.map(publicUser)
         });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function getMenus(req, res, next) {
+    try {
+        const menus = await Menu.find().populate("dishes").sort({ date: 1 });
+        res.json({ success: true, data: menus });
     } catch (error) {
         next(error);
     }

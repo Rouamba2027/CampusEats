@@ -9,6 +9,7 @@ import {protect} from "./middlewares/auth.middlewares.js"
 import dishRoutes from "./routes/dish.routes.js"
 import timeSlotRoutes from "./routes/timeSlot.routes.js"
 import orderRoutes from "./routes/order.routes.js"
+import adminRoutes from "./routes/admin.routes.js"
 
 const app= express()
 app.use(express.json({limit:"100kb"}));
@@ -20,6 +21,7 @@ app.use("/api/menus", menuRoutes);
 app.use("/api/dishes", dishRoutes);
 app.use("/api/timeSlots", timeSlotRoutes)
 app.use("/api/orders", orderRoutes)
+app.use("/api/admin", adminRoutes)
 app.get("/api/auth/me", protect, (req, res)=>{
     res.json({success: true, data: req.user});
 });

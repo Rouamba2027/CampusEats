@@ -75,8 +75,7 @@ class AdminRemoteDataSource {
   Future<List<AdminMenu>> getMenus() async {
     try {
       final response = await _dio.get(
-        '/menus',
-        queryParameters: {'all': 'true'},
+        '/admin/menus',
       );
       final list = response.data['data'] as List<dynamic>;
 

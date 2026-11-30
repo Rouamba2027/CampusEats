@@ -19,6 +19,12 @@ export async function protect(req, res, next){
         }
         req.user = {
             id: user._id.toString(),
+            firstName: user.firstName,
+            lastName: user.lastName,
+            fullName: `${user.firstName || ''} ${user.lastName || ''}`.trim(),
+            email: user.email,
+            phone: user.phone,
+            identifier: user.identifier,
             role: user.role
         };
         next()

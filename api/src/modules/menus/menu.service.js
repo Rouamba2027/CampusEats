@@ -17,11 +17,14 @@ export async function listPublishedMenus(from, to){
 }
 
 export async function publishedMenu(id){
-    const menu = await Menu.findByIdAndUpdate(id, {isPublished:true}, {new: true}).populate("dishes");
-    if (!menu){
+    const current = await Menu.findById(id);
+    if (!current){
         const error =new Error("Menu introuvable.");
         error.statusCode =404;
         throw error;
     }
+    current.isPublished = !current.isPublished;
+    const menu = await current.save();
+    await menu.populate("dishes");
     return menu
 }
