@@ -27,30 +27,3 @@ export async function update(req, res, next){
         next(error);
     }
 }
-
-export async function favorites(req, res, next) {
-    try {
-        const favoriteDishIds = await service.listFavoriteDishIds(req.user.id);
-        res.json({ success: true, data: favoriteDishIds });
-    } catch (error) {
-        next(error);
-    }
-}
-
-export async function addFavorite(req, res, next) {
-    try {
-        const result = await service.addFavoriteDish(req.user.id, req.params.id);
-        res.json({ success: true, data: result });
-    } catch (error) {
-        next(error);
-    }
-}
-
-export async function removeFavorite(req, res, next) {
-    try {
-        const result = await service.removeFavoriteDish(req.user.id, req.params.id);
-        res.json({ success: true, data: result });
-    } catch (error) {
-        next(error);
-    }
-}

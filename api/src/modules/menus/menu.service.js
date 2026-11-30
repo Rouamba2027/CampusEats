@@ -6,24 +6,22 @@ export async function createMenu(data){
     return Menu.create(data)
 }
 
-export async function listMenus(from, to, showAll = false){
-    const filter = showAll ? {} : {isPublished: true};
+export async function listPublishedMenus(from, to){
+    const filter ={isPublished:true};
     if(from || to){
-        filter.date = {};
-        if(from) filter.date.$gte = new Date(from);
-        if(to) filter.date.$lte = new Date(to);
+        filter.date ={};
+        if(from) filter.date.$gte =new Date(from);
+        if(to) filter.date.$lte =new Date(to);
     }
     return Menu.find(filter).populate("dishes").sort({date: 1});
 }
 
 export async function publishedMenu(id){
-    const menu = await Menu.findById(id).populate("dishes");
+    const menu = await Menu.findByIdAndUpdate(id, {isPublished:true}, {new: true}).populate("dishes");
     if (!menu){
-        const error = new Error("Menu introuvable.");
-        error.statusCode = 404;
+        const error =new Error("Menu introuvable.");
+        error.statusCode =404;
         throw error;
     }
-    menu.isPublished = !menu.isPublished;
-    await menu.save();
-    return menu;
+    return menu
 }

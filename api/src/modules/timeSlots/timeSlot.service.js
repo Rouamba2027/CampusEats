@@ -8,7 +8,7 @@ export async function createSlot(data){
 export async function listOpenSlots(date){
     const filter = {isOpen:true, $expr: {$lt:["$reserved", "$capacity"]}};
     if (date){
-        const start = new Date(date);
+        const start = new Date(data);
         const end = new Date(start);
         end.setDate(end.getDate() + 1);
         filter.date={$gte: start, $lt: end};

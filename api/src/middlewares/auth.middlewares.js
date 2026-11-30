@@ -29,7 +29,7 @@ export async function protect(req, res, next){
         }
         next(error);
     }
-    
+
 }
 
 export function allowRoles(...roles){

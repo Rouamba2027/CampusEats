@@ -1,17 +1,11 @@
 services:
   mongo:
     image: mongo:8
+    container_name: campuseats-mongo
     restart: unless-stopped
     ports:
-      - "127.0.0.1:27019:27017"
+      - "2018:27017"
     volumes:
       - campuseats-data:/data/db
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ ping: 1 }).ok"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
 volumes:
   campuseats-data:
-    name: campuseats-dev-mongo-data

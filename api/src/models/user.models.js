@@ -35,19 +35,10 @@ const userSchema = new mongoose.Schema({
         enum: ["student", "staff", "admin"],
         default: "student"
     },
-    identifier:{
-        type: String,
-        trim: true,
-        sparse: true
-    },
     is_active: {
         type:Boolean,
         default: true
-    },
-    favoriteDishes: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Dish"
-    }]
+    }
 
 },{timestamps :true});
 
