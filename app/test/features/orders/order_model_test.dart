@@ -77,5 +77,13 @@ void main() {
 
       expect(order.canCancel, isFalse);
     });
+
+    test('maps backend collected status to pickedUp', () {
+      final order = OrderModel.fromJson(const {
+        '_id': '6747567890abcdef12345678',
+        'status': 'collected',
+      });
+      expect(order.status, OrderStatus.pickedUp);
+    });
   });
 }

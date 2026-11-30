@@ -69,8 +69,10 @@ class CartPage extends StatelessWidget {
                                 width: 72,
                                 height: 72,
                                 child: item.dish.imageUrl.isNotEmpty
-                                    ? Image.network(item.dish.imageUrl, fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) => _fallback())
+                                    ? Image.network(item.dish.imageUrl,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            _fallback())
                                     : _fallback(),
                               ),
                             ),
@@ -79,19 +81,36 @@ class CartPage extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(item.dish.name, style: const TextStyle(fontWeight: FontWeight.w800)),
+                                  Text(item.dish.name,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w800)),
                                   const SizedBox(height: 2),
-                                  Text(CurrencyFormatter.formatFcfa(item.dish.priceFcfa),
-                                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                                  Text(
+                                      CurrencyFormatter.formatFcfa(
+                                          item.dish.priceFcfa),
+                                      style: const TextStyle(
+                                          color: AppColors.textSecondary,
+                                          fontSize: 13)),
                                 ],
                               ),
                             ),
-                            _QtyButton(icon: Icons.remove, onTap: () => context.read<CartCubit>().decrement(item.dish.id)),
+                            _QtyButton(
+                                icon: Icons.remove,
+                                onTap: () => context
+                                    .read<CartCubit>()
+                                    .decrement(item.dish.id)),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10),
-                              child: Text('${item.quantity}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              child: Text('${item.quantity}',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w800)),
                             ),
-                            _QtyButton(icon: Icons.add, onTap: () => context.read<CartCubit>().increment(item.dish.id)),
+                            _QtyButton(
+                                icon: Icons.add,
+                                onTap: () => context
+                                    .read<CartCubit>()
+                                    .increment(item.dish.id)),
                           ],
                         ),
                       );
@@ -105,9 +124,12 @@ class CartPage extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Total', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                          const Text('Total',
+                              style: TextStyle(
+                                  fontSize: 20, fontWeight: FontWeight.w800)),
                           Text(CurrencyFormatter.formatFcfa(state.total),
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                              style: const TextStyle(
+                                  fontSize: 20, fontWeight: FontWeight.w800)),
                         ],
                       ),
                       const SizedBox(height: 14),
@@ -132,14 +154,21 @@ class CartPage extends StatelessWidget {
   Widget _header(BuildContext context) {
     return Row(
       children: [
-        IconButton(onPressed: () => context.pop(), icon: const Icon(Icons.arrow_back)),
+        IconButton(
+            onPressed: () => context.pop(), icon: const Icon(Icons.arrow_back)),
         const SizedBox(width: 4),
-        Text('Panier', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+        Text('Panier',
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
       ],
     );
   }
 
-  static Widget _fallback() => Container(color: AppColors.primarySoft, child: const Icon(Icons.restaurant, color: AppColors.primaryDark));
+  static Widget _fallback() => Container(
+      color: AppColors.primarySoft,
+      child: const Icon(Icons.restaurant, color: AppColors.primaryDark));
 }
 
 class _Stepper extends StatelessWidget {

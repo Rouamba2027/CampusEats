@@ -141,9 +141,11 @@ class _LoginPageState extends State<LoginPage> {
                         const SizedBox(height: 16),
                         DropdownButtonFormField<String>(
                           value: _role,
-                          decoration: const InputDecoration(labelText: 'Je suis'),
+                          decoration:
+                              const InputDecoration(labelText: 'Je suis'),
                           items: const [
-                            DropdownMenuItem(value: 'Étudiant', child: Text('Étudiant')),
+                            DropdownMenuItem(
+                                value: 'Étudiant', child: Text('Étudiant')),
                             DropdownMenuItem(
                               value: 'Personnel de la cantine',
                               child: Text('Personnel de la cantine'),

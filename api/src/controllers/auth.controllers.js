@@ -1,4 +1,4 @@
-import { registerUser, loginUser, saveUserFcmToken, removeUserFcmToken } from "../modules/auth/auth.service.js";
+import { registerUser, loginUser, refreshSession, logoutSession, saveUserFcmToken, removeUserFcmToken } from "../modules/auth/auth.service.js";
 
 export async function register(req, res, next){
     try{
@@ -19,6 +19,30 @@ export async function login(req, res, next){
     catch(error){
         next(error)
     }
+}
+
+export async function refresh(req, res, next) {
+    try {
+        const { refreshToken } = req.body || {};
+        const result = await refreshSession(refreshToken);
+        res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function logout(req, res, next) {
+    try {
+        const { refreshToken, fcmToken } = req.body || {};
+        const result = await logoutSession(refreshToken, fcmToken);
+        res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function me(req, res) {
+    res.status(200).json({ success: true, data: req.user });
 }
 
 export async function saveFcmToken(req, res, next) {

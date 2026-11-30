@@ -4,23 +4,23 @@ const orderSchema = new mongoose.Schema({
     student:{
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
-        require: true
+        required: true
     },
     items:[{
-        dish:{type : mongoose.Schema.Types.ObjectId, ref:"Dish", require:true},
-        name:{type:String, require:true, trim:true},
-        unitPrice: {type:Number, require:true, min:0},
-        quantity:{type: Number, require:true, min:0}
+        dish:{type : mongoose.Schema.Types.ObjectId, ref:"Dish", required: true},
+        name:{type:String, required: true, trim:true},
+        unitPrice: {type:Number, required: true, min:0},
+        quantity:{type: Number, required: true, min:0}
     }],
     total:{
         type:Number,
-        require:true,
+        required: true,
         min:0
     },
     timeSlot:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"TimeSlot",
-        require:true
+        required: true
     },
     status:{
         type:String,

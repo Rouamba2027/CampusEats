@@ -1,10 +1,10 @@
 import mongoose from "mongoose"
 
 const timeSlotSchema= new mongoose.Schema({
-    date: {type: Date, require:true},
-    startTime:{type:String, require:true},
-    endTime:{type:String, require:true},
-    capacity:{type:Number, require:true, min:1},
+    date: {type: Date, required: true},
+    startTime:{type:String, required: true},
+    endTime:{type:String, required: true},
+    capacity:{type:Number, required: true, min:1},
     reserved:{type:Number, default:0, min:0},
     isOpen:{type:Boolean, default: true}
 },{timestamps: true});

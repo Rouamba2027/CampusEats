@@ -25,6 +25,7 @@ class AuthRepositoryImpl implements AuthRepository {
       token: response.token,
       role: response.user.role.name,
       userId: response.user.id,
+      refreshToken: response.refreshToken,
     );
     return response.user;
   }
@@ -44,6 +45,7 @@ class AuthRepositoryImpl implements AuthRepository {
       token: response.token,
       role: response.user.role.name,
       userId: response.user.id,
+      refreshToken: response.refreshToken,
     );
     return response.user;
   }
@@ -61,6 +63,7 @@ class AuthRepositoryImpl implements AuthRepository {
       token: response.token,
       role: response.user.role.name,
       userId: response.user.id,
+      refreshToken: response.refreshToken,
     );
     return response.user;
   }
@@ -78,6 +81,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> logout() async {
+    final refreshToken = await tokenStorage.getRefreshToken();
+    await remoteDataSource.logout(refreshToken: refreshToken);
     await tokenStorage.clear();
   }
 }

@@ -103,7 +103,8 @@ class _RegisterPageState extends State<RegisterPage> {
                         const SizedBox(height: 24),
                         TextFormField(
                           controller: _nameController,
-                          decoration: const InputDecoration(labelText: 'Nom complet'),
+                          decoration:
+                              const InputDecoration(labelText: 'Nom complet'),
                           validator: (v) => (v == null || v.trim().isEmpty)
                               ? 'Nom complet requis'
                               : null,
@@ -112,12 +113,14 @@ class _RegisterPageState extends State<RegisterPage> {
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
-                          decoration: const InputDecoration(labelText: 'Adresse e-mail'),
+                          decoration: const InputDecoration(
+                              labelText: 'Adresse e-mail'),
                           validator: (v) {
                             if (v == null || v.trim().isEmpty) {
                               return 'Adresse e-mail requise';
                             }
-                            if (!v.contains('@')) return 'Adresse e-mail invalide';
+                            if (!v.contains('@'))
+                              return 'Adresse e-mail invalide';
                             return null;
                           },
                         ),
@@ -131,11 +134,13 @@ class _RegisterPageState extends State<RegisterPage> {
                               icon: Icon(_obscure
                                   ? Icons.visibility_outlined
                                   : Icons.visibility_off_outlined),
-                              onPressed: () => setState(() => _obscure = !_obscure),
+                              onPressed: () =>
+                                  setState(() => _obscure = !_obscure),
                             ),
                           ),
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Mot de passe requis';
+                            if (v == null || v.isEmpty)
+                              return 'Mot de passe requis';
                             if (v.length < 6) return '6 caractères minimum';
                             return null;
                           },
@@ -167,7 +172,8 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                         const SizedBox(height: 14),
                         TextButton(
-                          onPressed: loading ? null : () => context.go('/login'),
+                          onPressed:
+                              loading ? null : () => context.go('/login'),
                           child: const Text(
                             'Déjà inscrit ? Se connecter',
                             style: TextStyle(fontWeight: FontWeight.w800),

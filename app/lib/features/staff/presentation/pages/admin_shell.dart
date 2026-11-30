@@ -7,7 +7,8 @@ class AdminShell extends StatelessWidget {
   final Widget child;
   const AdminShell({super.key, required this.child});
 
-  static final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  static final GlobalKey<ScaffoldState> scaffoldKey =
+      GlobalKey<ScaffoldState>();
 
   static Widget menuButton() {
     return IconButton(
@@ -17,14 +18,38 @@ class AdminShell extends StatelessWidget {
   }
 
   static const _items = <_NavItem>[
-    _NavItem(label: 'Tableau de bord', icon: Icons.dashboard_outlined, route: '/admin'),
-    _NavItem(label: 'Menus', icon: Icons.restaurant_menu_outlined, route: '/admin/menus'),
-    _NavItem(label: 'Créneaux', icon: Icons.schedule_outlined, route: '/admin/slots'),
-    _NavItem(label: 'Utilisateurs', icon: Icons.people_outline, route: '/admin/users'),
-    _NavItem(label: 'Statistiques', icon: Icons.bar_chart_outlined, route: '/admin/stats'),
-    _NavItem(label: 'Commandes', icon: Icons.receipt_long_outlined, route: '/admin/orders'),
-    _NavItem(label: 'Paramètres', icon: Icons.settings_outlined, route: '/admin/settings'),
-    _NavItem(label: 'Journal', icon: Icons.history_outlined, route: '/admin/journal'),
+    _NavItem(
+        label: 'Tableau de bord',
+        icon: Icons.dashboard_outlined,
+        route: '/admin'),
+    _NavItem(
+        label: 'Menus',
+        icon: Icons.restaurant_menu_outlined,
+        route: '/admin/menus'),
+    _NavItem(
+        label: 'Créneaux',
+        icon: Icons.schedule_outlined,
+        route: '/admin/slots'),
+    _NavItem(
+        label: 'Utilisateurs',
+        icon: Icons.people_outline,
+        route: '/admin/users'),
+    _NavItem(
+        label: 'Statistiques',
+        icon: Icons.bar_chart_outlined,
+        route: '/admin/stats'),
+    _NavItem(
+        label: 'Commandes',
+        icon: Icons.receipt_long_outlined,
+        route: '/admin/orders'),
+    _NavItem(
+        label: 'Paramètres',
+        icon: Icons.settings_outlined,
+        route: '/admin/settings'),
+    _NavItem(
+        label: 'Journal',
+        icon: Icons.history_outlined,
+        route: '/admin/journal'),
   ];
 
   int _indexFromLocation(String location) {
@@ -72,13 +97,18 @@ class AdminShell extends StatelessWidget {
                     return ListTile(
                       leading: Icon(
                         item.icon,
-                        color: isSelected ? AppColors.primaryDark : AppColors.textSecondary,
+                        color: isSelected
+                            ? AppColors.primaryDark
+                            : AppColors.textSecondary,
                       ),
                       title: Text(
                         item.label,
                         style: TextStyle(
-                          fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                          color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
+                          fontWeight:
+                              isSelected ? FontWeight.w800 : FontWeight.w600,
+                          color: isSelected
+                              ? AppColors.primaryDark
+                              : AppColors.textPrimary,
                         ),
                       ),
                       selected: isSelected,
@@ -103,5 +133,6 @@ class _NavItem {
   final String label;
   final IconData icon;
   final String route;
-  const _NavItem({required this.label, required this.icon, required this.route});
+  const _NavItem(
+      {required this.label, required this.icon, required this.route});
 }

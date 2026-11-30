@@ -7,8 +7,10 @@ import '../models/user_model.dart';
 class AuthResponse {
   final UserModel user;
   final String token;
+  final String? refreshToken;
 
-  const AuthResponse({required this.user, required this.token});
+  const AuthResponse(
+      {required this.user, required this.token, this.refreshToken});
 }
 
 class AuthRemoteDataSource {
@@ -30,7 +32,8 @@ class AuthRemoteDataSource {
       final data = response.data['data'] as Map<String, dynamic>;
       final user = UserModel.fromJson(data['user'] as Map<String, dynamic>);
       final token = data['token'] as String;
-      return AuthResponse(user: user, token: token);
+      final refreshToken = data['refreshToken'] as String?;
+      return AuthResponse(user: user, token: token, refreshToken: refreshToken);
     } on DioException catch (e) {
       throw _handleDioError(e);
     }
@@ -65,7 +68,8 @@ class AuthRemoteDataSource {
       final data = response.data['data'] as Map<String, dynamic>;
       final user = UserModel.fromJson(data['user'] as Map<String, dynamic>);
       final token = data['token'] as String;
-      return AuthResponse(user: user, token: token);
+      final refreshToken = data['refreshToken'] as String?;
+      return AuthResponse(user: user, token: token, refreshToken: refreshToken);
     } on DioException catch (e) {
       throw _handleDioError(e);
     }
@@ -78,6 +82,20 @@ class AuthRemoteDataSource {
       return UserModel.fromJson(data);
     } on DioException {
       return null;
+    }
+  }
+
+  Future<void> logout({String? refreshToken, String? fcmToken}) async {
+    try {
+      await _dio.post(
+        '/auth/logout',
+        data: {
+          if (refreshToken != null) 'refreshToken': refreshToken,
+          if (fcmToken != null) 'fcmToken': fcmToken,
+        },
+      );
+    } on DioException {
+      // Best-effort: local session is cleared regardless.
     }
   }
 

@@ -14,13 +14,19 @@ class AdminUserDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: AdminShell.menuButton(),title: const Text('Détail utilisateur')),
+          leading: AdminShell.menuButton(),
+          title: const Text('Détail utilisateur')),
       body: BlocBuilder<AdminCubit, AdminState>(
         builder: (context, state) {
-          final user = state.staff.where((u) => u.id == userId).cast<dynamic>().firstOrNull;
+          final user = state.staff
+              .where((u) => u.id == userId)
+              .cast<dynamic>()
+              .firstOrNull;
           if (user == null) {
             if (state.status == AdminStatus.loading) return const LoadingView();
-            return ErrorView(message: 'Utilisateur introuvable.', onRetry: () => context.read<AdminCubit>().loadAll());
+            return ErrorView(
+                message: 'Utilisateur introuvable.',
+                onRetry: () => context.read<AdminCubit>().loadAll());
           }
           final isAdmin = user.role.name == 'admin';
           return ListView(
@@ -28,18 +34,31 @@ class AdminUserDetailPage extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(color: AppColors.surface, border: Border.all(color: AppColors.border), borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    border: Border.all(color: AppColors.border),
+                    borderRadius: BorderRadius.circular(16)),
                 child: Column(
                   children: [
                     CircleAvatar(
                       radius: 34,
-                      backgroundColor: isAdmin ? AppColors.warningSoft : AppColors.primarySoft,
-                      child: Icon(isAdmin ? Icons.admin_panel_settings : Icons.person, color: isAdmin ? AppColors.warning : AppColors.primaryDark, size: 30),
+                      backgroundColor: isAdmin
+                          ? AppColors.warningSoft
+                          : AppColors.primarySoft,
+                      child: Icon(
+                          isAdmin ? Icons.admin_panel_settings : Icons.person,
+                          color: isAdmin
+                              ? AppColors.warning
+                              : AppColors.primaryDark,
+                          size: 30),
                     ),
                     const SizedBox(height: 12),
-                    Text(user.fullName, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20)),
+                    Text(user.fullName,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w800, fontSize: 20)),
                     const SizedBox(height: 4),
-                    Text(isAdmin ? 'Administrateur' : 'Personnel', style: const TextStyle(color: AppColors.textSecondary)),
+                    Text(isAdmin ? 'Administrateur' : 'Personnel',
+                        style: const TextStyle(color: AppColors.textSecondary)),
                   ],
                 ),
               ),
@@ -59,11 +78,19 @@ class AdminUserDetailPage extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: AppColors.surface, border: Border.all(color: AppColors.border), borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(14)),
       child: Row(
         children: [
-          SizedBox(width: 110, child: Text(label, style: const TextStyle(color: AppColors.textSecondary))),
-          Expanded(child: Text(value, style: const TextStyle(fontWeight: FontWeight.w600))),
+          SizedBox(
+              width: 110,
+              child: Text(label,
+                  style: const TextStyle(color: AppColors.textSecondary))),
+          Expanded(
+              child: Text(value,
+                  style: const TextStyle(fontWeight: FontWeight.w600))),
         ],
       ),
     );

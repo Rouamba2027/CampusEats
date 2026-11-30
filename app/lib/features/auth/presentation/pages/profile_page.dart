@@ -11,9 +11,8 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthCubit>().state.user;
-    final displayName = user?.fullName.trim().isNotEmpty == true
-        ? user!.fullName
-        : 'Étudiant';
+    final displayName =
+        user?.fullName.trim().isNotEmpty == true ? user!.fullName : 'Étudiant';
     final initial = displayName.isNotEmpty ? displayName[0].toUpperCase() : 'E';
 
     return Scaffold(

@@ -72,7 +72,8 @@ class AdminJournalPage extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.receipt_long, color: AppColors.primaryDark, size: 20),
+                    const Icon(Icons.receipt_long,
+                        color: AppColors.primaryDark, size: 20),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(

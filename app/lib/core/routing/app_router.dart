@@ -148,12 +148,16 @@ GoRouter createRouter({
     routes: [
       GoRoute(path: '/', builder: (context, state) => const LandingPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
-      GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
-      GoRoute(path: '/staff-login', builder: (context, state) => const StaffLoginPage()),
+      GoRoute(
+          path: '/register', builder: (context, state) => const RegisterPage()),
+      GoRoute(
+          path: '/staff-login',
+          builder: (context, state) => const StaffLoginPage()),
       ShellRoute(
         builder: (context, state, child) => StudentShell(child: child),
         routes: [
-          GoRoute(path: '/accueil', builder: (context, state) => const HomePage()),
+          GoRoute(
+              path: '/accueil', builder: (context, state) => const HomePage()),
           GoRoute(
             path: '/menu',
             builder: (context, state) => const MenuPage(),
@@ -178,17 +182,25 @@ GoRouter createRouter({
               ),
             ],
           ),
-          GoRoute(path: '/history', builder: (context, state) => const HistoryPage()),
-          GoRoute(path: '/profile', builder: (context, state) => const ProfilePage()),
+          GoRoute(
+              path: '/history',
+              builder: (context, state) => const HistoryPage()),
+          GoRoute(
+              path: '/profile',
+              builder: (context, state) => const ProfilePage()),
         ],
       ),
       GoRoute(path: '/cart', builder: (context, state) => const CartPage()),
-      GoRoute(path: '/slots', builder: (context, state) => const SlotSelectionPage()),
+      GoRoute(
+          path: '/slots',
+          builder: (context, state) => const SlotSelectionPage()),
       GoRoute(
         path: '/order-confirmation',
         builder: (context, state) => const OrderConfirmationPage(),
       ),
-      GoRoute(path: '/notifications', builder: (context, state) => const NotificationsPage()),
+      GoRoute(
+          path: '/notifications',
+          builder: (context, state) => const NotificationsPage()),
       ShellRoute(
         builder: (context, state, child) => StaffShell(child: child),
         routes: [

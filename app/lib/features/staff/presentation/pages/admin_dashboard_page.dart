@@ -27,7 +27,8 @@ class AdminDashboardPage extends StatelessWidget {
       body: BlocBuilder<AdminCubit, AdminState>(
         builder: (context, state) {
           if (state.status == AdminStatus.loading && state.stats == null) {
-            return const LoadingView(message: 'Chargement du tableau de bord...');
+            return const LoadingView(
+                message: 'Chargement du tableau de bord...');
           }
           if (state.status == AdminStatus.error && state.stats == null) {
             return ErrorView(
@@ -43,19 +44,48 @@ class AdminDashboardPage extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 12,
                 children: [
-                  _StatCard(label: 'Commandes du jour', value: '${stats?.todayOrdersCount ?? 0}', icon: Icons.shopping_bag_outlined),
-                  _StatCard(label: 'CA estimé', value: CurrencyFormatter.formatFcfa(stats?.todayRevenue ?? 0), icon: Icons.monetization_on_outlined),
-                  _StatCard(label: 'Créneaux actifs', value: '${stats?.activeSlotsCount ?? 0}', icon: Icons.schedule),
-                  _StatCard(label: 'Personnel', value: '${stats?.staffCount ?? 0}', icon: Icons.people_outline),
+                  _StatCard(
+                      label: 'Commandes du jour',
+                      value: '${stats?.todayOrdersCount ?? 0}',
+                      icon: Icons.shopping_bag_outlined),
+                  _StatCard(
+                      label: 'CA estimé',
+                      value: CurrencyFormatter.formatFcfa(
+                          stats?.todayRevenue ?? 0),
+                      icon: Icons.monetization_on_outlined),
+                  _StatCard(
+                      label: 'Créneaux actifs',
+                      value: '${stats?.activeSlotsCount ?? 0}',
+                      icon: Icons.schedule),
+                  _StatCard(
+                      label: 'Personnel',
+                      value: '${stats?.staffCount ?? 0}',
+                      icon: Icons.people_outline),
                 ],
               ),
               const SizedBox(height: 20),
-              Text('Accès rapide', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+              Text('Accès rapide',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
-              _QuickLink(icon: Icons.restaurant_menu_outlined, label: 'Gérer les menus', onTap: () => context.go('/admin/menus')),
-              _QuickLink(icon: Icons.schedule_outlined, label: 'Gérer les créneaux', onTap: () => context.go('/admin/slots')),
-              _QuickLink(icon: Icons.people_outline, label: 'Gérer les utilisateurs', onTap: () => context.go('/admin/users')),
-              _QuickLink(icon: Icons.receipt_long_outlined, label: 'Voir les commandes', onTap: () => context.go('/admin/orders')),
+              _QuickLink(
+                  icon: Icons.restaurant_menu_outlined,
+                  label: 'Gérer les menus',
+                  onTap: () => context.go('/admin/menus')),
+              _QuickLink(
+                  icon: Icons.schedule_outlined,
+                  label: 'Gérer les créneaux',
+                  onTap: () => context.go('/admin/slots')),
+              _QuickLink(
+                  icon: Icons.people_outline,
+                  label: 'Gérer les utilisateurs',
+                  onTap: () => context.go('/admin/users')),
+              _QuickLink(
+                  icon: Icons.receipt_long_outlined,
+                  label: 'Voir les commandes',
+                  onTap: () => context.go('/admin/orders')),
             ],
           );
         },
@@ -68,7 +98,8 @@ class _StatCard extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
-  const _StatCard({required this.label, required this.value, required this.icon});
+  const _StatCard(
+      {required this.label, required this.value, required this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -86,9 +117,13 @@ class _StatCard extends StatelessWidget {
           children: [
             Icon(icon, color: AppColors.primaryDark),
             const SizedBox(height: 10),
-            Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+            Text(value,
+                style:
+                    const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
-            Text(label, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+            Text(label,
+                style: const TextStyle(
+                    color: AppColors.textSecondary, fontSize: 13)),
           ],
         ),
       ),
@@ -100,7 +135,8 @@ class _QuickLink extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  const _QuickLink({required this.icon, required this.label, required this.onTap});
+  const _QuickLink(
+      {required this.icon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +156,9 @@ class _QuickLink extends StatelessWidget {
             children: [
               Icon(icon, color: AppColors.primaryDark),
               const SizedBox(width: 12),
-              Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700))),
+              Expanded(
+                  child: Text(label,
+                      style: const TextStyle(fontWeight: FontWeight.w700))),
               const Icon(Icons.chevron_right, color: AppColors.textSecondary),
             ],
           ),

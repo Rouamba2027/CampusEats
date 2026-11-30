@@ -7,8 +7,8 @@
   "start": "node src/server.js",
   "dev": "node --watch src/server.js",
   "seed": "node src/seed.js",
-  "test": "node --test test/unit/**/*.test.js",
-  "test:integration": "node --test test/integration/**/*.test.js"
+  "test": "find src -name '*.test.js' -print0 | xargs -0 node --test",
+  "test:integration": "sh -c 'files=$(find test/integration -name \"*.test.js\" 2>/dev/null); if [ -n \"$files\" ]; then node --test test/integration/**/*.test.js; else echo \"No integration tests\"; fi'"
 },
   "keywords": [],
   "author": "",

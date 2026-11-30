@@ -55,7 +55,8 @@ class _HomePageState extends State<HomePage> {
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                   child: Row(
                     children: [
-                      const Icon(Icons.restaurant_menu, color: AppColors.primaryDark, size: 24),
+                      const Icon(Icons.restaurant_menu,
+                          color: AppColors.primaryDark, size: 24),
                       const SizedBox(width: 8),
                       Text(
                         'CampusEats',
@@ -77,7 +78,8 @@ class _HomePageState extends State<HomePage> {
                             borderRadius: BorderRadius.circular(22),
                             child: Container(
                               height: 44,
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16),
                               decoration: BoxDecoration(
                                 color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(22),
@@ -106,7 +108,10 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       Text(
                         'Bonjour $firstName',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium
+                            ?.copyWith(
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.5,
                             ),
@@ -114,10 +119,12 @@ class _HomePageState extends State<HomePage> {
                       const SizedBox(height: 12),
                       BlocBuilder<OrdersCubit, OrdersState>(
                         builder: (context, state) {
-                          final active = state.orders.where((o) =>
-                              o.status == OrderStatus.received ||
-                              o.status == OrderStatus.preparing ||
-                              o.status == OrderStatus.ready).toList();
+                          final active = state.orders
+                              .where((o) =>
+                                  o.status == OrderStatus.received ||
+                                  o.status == OrderStatus.preparing ||
+                                  o.status == OrderStatus.ready)
+                              .toList();
                           if (active.isEmpty) return const SizedBox.shrink();
                           final order = active.first;
                           return Column(
@@ -130,7 +137,8 @@ class _HomePageState extends State<HomePage> {
                                 style: TextButton.styleFrom(
                                   padding: EdgeInsets.zero,
                                   minimumSize: const Size(0, 36),
-                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
                                 ),
                                 child: const Text('Voir toutes mes commandes'),
                               ),
@@ -157,11 +165,13 @@ class _HomePageState extends State<HomePage> {
                     return SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
-                        child: Text(state.errorMessage ?? 'Erreur de chargement'),
+                        child:
+                            Text(state.errorMessage ?? 'Erreur de chargement'),
                       ),
                     );
                   }
-                  final dishes = _allDishes(state.menus.expand((m) => m.dishes).toList());
+                  final dishes =
+                      _allDishes(state.menus.expand((m) => m.dishes).toList());
                   final categories = _groupByCategory(dishes);
                   if (categories.isEmpty) {
                     return const SliverToBoxAdapter(
@@ -185,7 +195,10 @@ class _HomePageState extends State<HomePage> {
                                   children: [
                                     Text(
                                       entry.key,
-                                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
                                             fontWeight: FontWeight.w800,
                                           ),
                                     ),
@@ -203,8 +216,10 @@ class _HomePageState extends State<HomePage> {
                                   scrollDirection: Axis.horizontal,
                                   padding: const EdgeInsets.only(right: 20),
                                   itemCount: entry.value.length,
-                                  separatorBuilder: (_, __) => const SizedBox(width: 12),
-                                  itemBuilder: (context, i) => _DishCard(dish: entry.value[i]),
+                                  separatorBuilder: (_, __) =>
+                                      const SizedBox(width: 12),
+                                  itemBuilder: (context, i) =>
+                                      _DishCard(dish: entry.value[i]),
                                 ),
                               ),
                             ],
@@ -251,10 +266,17 @@ class _HomePageState extends State<HomePage> {
 
   String _categoryFor(Dish d) {
     final name = d.name.toLowerCase();
-    if (name.contains('salade') || name.contains('soupe') || name.contains('accras') || name.contains('entrée')) {
+    if (name.contains('salade') ||
+        name.contains('soupe') ||
+        name.contains('accras') ||
+        name.contains('entrée')) {
       return 'Entrées';
     }
-    if (name.contains('mangue') || name.contains('bissap') || name.contains('dessert') || name.contains('fruit') || name.contains('jus')) {
+    if (name.contains('mangue') ||
+        name.contains('bissap') ||
+        name.contains('dessert') ||
+        name.contains('fruit') ||
+        name.contains('jus')) {
       return 'Desserts';
     }
     return 'Plats';
@@ -314,7 +336,8 @@ class _ActiveOrderCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     'Retrait ${order.slot.label}',
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                    style: const TextStyle(
+                        color: AppColors.textSecondary, fontSize: 13),
                   ),
                 ],
               ),
@@ -381,12 +404,14 @@ class _DishCard extends StatelessWidget {
                     dish.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w700, fontSize: 14),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     CurrencyFormatter.formatFcfa(dish.priceFcfa),
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                    style: const TextStyle(
+                        color: AppColors.textSecondary, fontSize: 13),
                   ),
                 ],
               ),
@@ -401,7 +426,8 @@ class _DishCard extends StatelessWidget {
     return Container(
       color: AppColors.primarySoft,
       alignment: Alignment.center,
-      child: const Icon(Icons.restaurant, color: AppColors.primaryDark, size: 28),
+      child:
+          const Icon(Icons.restaurant, color: AppColors.primaryDark, size: 28),
     );
   }
 }

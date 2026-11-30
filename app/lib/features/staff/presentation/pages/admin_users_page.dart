@@ -16,7 +16,11 @@ class AdminUsersPage extends StatelessWidget {
       appBar: AppBar(
         leading: AdminShell.menuButton(),
         title: const Text('Utilisateurs'),
-        actions: [IconButton(onPressed: () => context.read<AdminCubit>().loadAll(), icon: const Icon(Icons.refresh))],
+        actions: [
+          IconButton(
+              onPressed: () => context.read<AdminCubit>().loadAll(),
+              icon: const Icon(Icons.refresh))
+        ],
       ),
       body: BlocBuilder<AdminCubit, AdminState>(
         builder: (context, state) {
@@ -24,10 +28,15 @@ class AdminUsersPage extends StatelessWidget {
             return const LoadingView(message: 'Chargement des utilisateurs...');
           }
           if (state.status == AdminStatus.error && state.staff.isEmpty) {
-            return ErrorView(message: state.errorMessage ?? 'Erreur', onRetry: () => context.read<AdminCubit>().loadAll());
+            return ErrorView(
+                message: state.errorMessage ?? 'Erreur',
+                onRetry: () => context.read<AdminCubit>().loadAll());
           }
           if (state.staff.isEmpty) {
-            return const EmptyView(icon: Icons.people_outline, title: 'Aucun utilisateur', subtitle: 'Le personnel/admin apparaîtra ici.');
+            return const EmptyView(
+                icon: Icons.people_outline,
+                title: 'Aucun utilisateur',
+                subtitle: 'Le personnel/admin apparaîtra ici.');
           }
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
@@ -41,28 +50,53 @@ class AdminUsersPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 child: Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(color: AppColors.surface, border: Border.all(color: AppColors.border), borderRadius: BorderRadius.circular(14)),
+                  decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      border: Border.all(color: AppColors.border),
+                      borderRadius: BorderRadius.circular(14)),
                   child: Row(
                     children: [
                       CircleAvatar(
-                        backgroundColor: isAdmin ? AppColors.warningSoft : AppColors.primarySoft,
-                        child: Icon(isAdmin ? Icons.admin_panel_settings : Icons.person, color: isAdmin ? AppColors.warning : AppColors.primaryDark),
+                        backgroundColor: isAdmin
+                            ? AppColors.warningSoft
+                            : AppColors.primarySoft,
+                        child: Icon(
+                            isAdmin ? Icons.admin_panel_settings : Icons.person,
+                            color: isAdmin
+                                ? AppColors.warning
+                                : AppColors.primaryDark),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(user.fullName, style: const TextStyle(fontWeight: FontWeight.w800)),
+                            Text(user.fullName,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w800)),
                             const SizedBox(height: 2),
-                            Text(user.email, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                            Text(user.email,
+                                style: const TextStyle(
+                                    color: AppColors.textSecondary,
+                                    fontSize: 13)),
                           ],
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(color: isAdmin ? AppColors.warningSoft : AppColors.primarySoft, borderRadius: BorderRadius.circular(99)),
-                        child: Text(isAdmin ? 'Admin' : 'Personnel', style: TextStyle(color: isAdmin ? AppColors.warning : AppColors.primaryDark, fontWeight: FontWeight.w700, fontSize: 12)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                            color: isAdmin
+                                ? AppColors.warningSoft
+                                : AppColors.primarySoft,
+                            borderRadius: BorderRadius.circular(99)),
+                        child: Text(isAdmin ? 'Admin' : 'Personnel',
+                            style: TextStyle(
+                                color: isAdmin
+                                    ? AppColors.warning
+                                    : AppColors.primaryDark,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 12)),
                       ),
                     ],
                   ),
@@ -98,20 +132,42 @@ class AdminUsersPage extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  TextFormField(controller: fullName, decoration: const InputDecoration(labelText: 'Nom complet'), validator: (v) => (v == null || v.trim().isEmpty) ? 'Requis' : null),
+                  TextFormField(
+                      controller: fullName,
+                      decoration:
+                          const InputDecoration(labelText: 'Nom complet'),
+                      validator: (v) =>
+                          (v == null || v.trim().isEmpty) ? 'Requis' : null),
                   const SizedBox(height: 10),
-                  TextFormField(controller: identifier, decoration: const InputDecoration(labelText: 'Identifiant')),
+                  TextFormField(
+                      controller: identifier,
+                      decoration:
+                          const InputDecoration(labelText: 'Identifiant')),
                   const SizedBox(height: 10),
-                  TextFormField(controller: email, decoration: const InputDecoration(labelText: 'Email'), validator: (v) => (v == null || !v.contains('@')) ? 'Email invalide' : null),
+                  TextFormField(
+                      controller: email,
+                      decoration: const InputDecoration(labelText: 'Email'),
+                      validator: (v) => (v == null || !v.contains('@'))
+                          ? 'Email invalide'
+                          : null),
                   const SizedBox(height: 10),
-                  TextFormField(controller: password, decoration: const InputDecoration(labelText: 'Mot de passe'), obscureText: true, validator: (v) => (v == null || v.length < 6) ? 'Min 6 caractères' : null),
+                  TextFormField(
+                      controller: password,
+                      decoration:
+                          const InputDecoration(labelText: 'Mot de passe'),
+                      obscureText: true,
+                      validator: (v) => (v == null || v.length < 6)
+                          ? 'Min 6 caractères'
+                          : null),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
                     value: role,
                     decoration: const InputDecoration(labelText: 'Rôle'),
                     items: const [
-                      DropdownMenuItem(value: 'staff', child: Text('Personnel')),
-                      DropdownMenuItem(value: 'admin', child: Text('Administrateur')),
+                      DropdownMenuItem(
+                          value: 'staff', child: Text('Personnel')),
+                      DropdownMenuItem(
+                          value: 'admin', child: Text('Administrateur')),
                     ],
                     onChanged: (v) => setDialogState(() => role = v ?? 'staff'),
                   ),
@@ -120,7 +176,9 @@ class AdminUsersPage extends StatelessWidget {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Annuler')),
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Annuler')),
             ElevatedButton(
               onPressed: () async {
                 if (!formKey.currentState!.validate()) return;

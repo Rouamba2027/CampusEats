@@ -17,7 +17,10 @@ class StaffOrderDetailPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Détail commande')),
       body: BlocBuilder<StaffCubit, StaffState>(
         builder: (context, state) {
-          final order = state.orders.where((o) => o.id == orderId).cast<Order?>().firstOrNull;
+          final order = state.orders
+              .where((o) => o.id == orderId)
+              .cast<Order?>()
+              .firstOrNull;
           if (order == null) {
             if (state.status == StaffStatus.loading) {
               return const LoadingView();
@@ -187,7 +190,8 @@ class _StatusChip extends StatelessWidget {
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
+      decoration:
+          BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
       child: Text(
         status.label,
         style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 12),

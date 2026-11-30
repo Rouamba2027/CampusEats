@@ -16,7 +16,9 @@ class AdminMenusPage extends StatelessWidget {
         leading: AdminShell.menuButton(),
         title: const Text('Menus'),
         actions: [
-          IconButton(onPressed: () => context.read<AdminCubit>().loadAll(), icon: const Icon(Icons.refresh)),
+          IconButton(
+              onPressed: () => context.read<AdminCubit>().loadAll(),
+              icon: const Icon(Icons.refresh)),
         ],
       ),
       body: BlocBuilder<AdminCubit, AdminState>(
@@ -25,10 +27,15 @@ class AdminMenusPage extends StatelessWidget {
             return const LoadingView(message: 'Chargement des menus...');
           }
           if (state.status == AdminStatus.error && state.menus.isEmpty) {
-            return ErrorView(message: state.errorMessage ?? 'Erreur', onRetry: () => context.read<AdminCubit>().loadAll());
+            return ErrorView(
+                message: state.errorMessage ?? 'Erreur',
+                onRetry: () => context.read<AdminCubit>().loadAll());
           }
           if (state.menus.isEmpty) {
-            return const EmptyView(icon: Icons.restaurant_menu, title: 'Aucun menu', subtitle: 'Les menus créés apparaîtront ici.');
+            return const EmptyView(
+                icon: Icons.restaurant_menu,
+                title: 'Aucun menu',
+                subtitle: 'Les menus créés apparaîtront ici.');
           }
           return ListView.separated(
             padding: const EdgeInsets.all(16),
@@ -49,27 +56,45 @@ class AdminMenusPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${menu.day} — ${menu.title}', style: const TextStyle(fontWeight: FontWeight.w800)),
+                          Text('${menu.day} — ${menu.title}',
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w800)),
                           const SizedBox(height: 4),
-                          Text('${menu.dishesCount} plat(s)', style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                          Text('${menu.dishesCount} plat(s)',
+                              style: const TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 13)),
                         ],
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: menu.isPublished ? AppColors.successSoft : AppColors.surfaceAlt,
+                        color: menu.isPublished
+                            ? AppColors.successSoft
+                            : AppColors.surfaceAlt,
                         borderRadius: BorderRadius.circular(99),
                       ),
                       child: Text(
                         menu.isPublished ? 'Publié' : 'Brouillon',
-                        style: TextStyle(color: menu.isPublished ? AppColors.success : AppColors.textSecondary, fontWeight: FontWeight.w700, fontSize: 12),
+                        style: TextStyle(
+                            color: menu.isPublished
+                                ? AppColors.success
+                                : AppColors.textSecondary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12),
                       ),
                     ),
                     IconButton(
                       tooltip: menu.isPublished ? 'Dépublier' : 'Publier',
-                      onPressed: () => context.read<AdminCubit>().togglePublish(menu.id),
-                      icon: Icon(menu.isPublished ? Icons.visibility : Icons.visibility_off, color: AppColors.primaryDark),
+                      onPressed: () =>
+                          context.read<AdminCubit>().togglePublish(menu.id),
+                      icon: Icon(
+                          menu.isPublished
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                          color: AppColors.primaryDark),
                     ),
                   ],
                 ),

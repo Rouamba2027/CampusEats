@@ -52,8 +52,7 @@ class StaffOrdersPage extends StatelessWidget {
                   items: slots
                       .map((s) => DropdownMenuItem(value: s, child: Text(s)))
                       .toList(),
-                  onChanged: (v) =>
-                      context.read<StaffCubit>().setSlotFilter(v),
+                  onChanged: (v) => context.read<StaffCubit>().setSlotFilter(v),
                 ),
               ),
               Expanded(
@@ -66,8 +65,7 @@ class StaffOrdersPage extends StatelessWidget {
                     : ListView.separated(
                         padding: const EdgeInsets.all(16),
                         itemCount: orders.length,
-                        separatorBuilder: (_, __) =>
-                            const SizedBox(height: 12),
+                        separatorBuilder: (_, __) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           final order = orders[index];
                           return InkWell(
@@ -145,7 +143,8 @@ class _StatusChip extends StatelessWidget {
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
+      decoration:
+          BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
       child: Text(
         status.label,
         style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 12),

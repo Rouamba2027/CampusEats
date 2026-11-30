@@ -10,7 +10,7 @@ class AdminSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: AdminShell.menuButton(),title: const Text('Paramètres')),
+          leading: AdminShell.menuButton(), title: const Text('Paramètres')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -61,7 +61,8 @@ class AdminSettingsPage extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Certains paramètres nécessitent des endpoints backend dédiés non disponibles dans le workspace actuel. Cette page sert de point d’intégration UX conforme à la maquette A21.',
-                    style: TextStyle(color: AppColors.textPrimary, fontSize: 13),
+                    style:
+                        TextStyle(color: AppColors.textPrimary, fontSize: 13),
                   ),
                 ),
               ],
