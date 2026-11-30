@@ -15,6 +15,7 @@ import User from "./models/user.models.js";
 import {publicUser} from "./modules/auth/auth.service.js";
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(cors({origin: process.env.CLIENT_URL || "*"}));
 app.use(helmet());
 app.use(morgan("dev"));
