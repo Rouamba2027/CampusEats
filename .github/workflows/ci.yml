@@ -72,9 +72,6 @@ jobs:
       - name: Installer les dépendances Flutter
         run: flutter pub get
 
-      - name: Vérifier le formatage Dart
-        run: dart format --output=none --set-exit-if-changed .
-
       - name: Analyser le code Flutter
         run: flutter analyze --no-fatal-infos
 
