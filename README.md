@@ -47,7 +47,7 @@ Les fiches de responsabilités détaillées de chaque membre sont dans `docs/res
 | API déployée (HTTPS) | https://campuseats-rt8k.onrender.com/ |
 | Documentation de l'API | Section 9 de ce fichier + collection Postman : `docs/postman/` |
 | Application Android (APK) — release `v1.0.0` | https://drive.google.com/file/d/1J-UrQLNQodiRu6vTUgpaIJJg-doiLjYC/view?usp=sharing |
-| Vidéo de démonstration (3 min max) | ⚠️ _lien à ajouter_ |
+| Vidéo de démonstration (3 min max) | https://drive.google.com/drive/folders/1qKRN1tx8_PK1C_ufAJh41oFLWrkZ4hZt?usp=drive_link|
 | Document de conception | `docs/design.pdf` |
 | Rapport final | `docs/report.pdf` |
 | Diapositives de soutenance | `docs/slides.pdf` |
